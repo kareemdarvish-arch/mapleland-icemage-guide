@@ -1010,6 +1010,207 @@ tr:hover td {
   font-size: 0.88rem;
 }
 
+/* Annotated Interactive WorldMap SVG Overlay */
+.wm-annotated-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+.wm-annotated-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.wm-annotated-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--gold);
+}
+.wm-canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  background: #060a12;
+  cursor: zoom-in;
+  direction: ltr;
+}
+.wm-canvas-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wm-overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wm-zoom-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(7, 11, 20, 0.9);
+  color: var(--gold);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  pointer-events: none;
+}
+.wm-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.wm-legend-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wm-node-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #070b14;
+  font-weight: 900;
+  font-size: 0.84rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.wm-legend-text .wm-kr-big {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+.wm-legend-text .wm-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Detailed Portal-by-Portal Visual Travel Steps */
+.route-transition-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.map-name-chip {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #bae6fd;
+}
+.map-name-chip.target-chip {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+.portal-dir-pill {
+  background: var(--gold-soft);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.npc-inline-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+.npc-inline-card img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.npc-inline-card strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #7dd3fc;
+}
+.step-minimap-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(6, 10, 18, 0.7);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.mini-map-thumb {
+  background: #060a12;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  text-align: center;
+  cursor: zoom-in;
+  max-width: 215px;
+  flex: 1 1 160px;
+}
+.mini-map-thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 92px;
+  margin: 0 auto 4px;
+  object-fit: contain;
+}
+.mini-map-thumb span {
+  display: block;
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: #fde68a;
+}
+.mini-arrow-mid {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--emerald);
+  padding: 4px 10px;
+  background: var(--emerald-soft);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.lightbox-visual-host .wm-canvas-wrap {
+  max-width: 960px;
+  cursor: default;
+}
+.lightbox-visual-host img.lightbox-plain-img {
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: #06080e;
+}
+
 /* Expensive Drops Showcase inside Map Cards */
 .drops-showcase {
   margin-top: 10px;

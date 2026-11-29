@@ -58,17 +58,51 @@ window.IL_STAGES = [
       minidungeons: []
     },
     travel: {
-      overview: "رحلة البداية من قرية الفطر (Mushroom Village) لميناء Southperry، ثم السفينة لقارة Victoria Island، ثم السير/التاكسي لمدينة السحرة Ellinia (엘리니아):",
-      worldMap: "assets/worldmaps/WorldMap000.png",
-      worldMapCaption: "خريطة جزيرة المبتدئين (Maple Island) — دايماً اتحرك لليمين لحد ميناء Southperry",
+      overview: "رحلة البداية المصورة من Mushroom Village لميناء Southperry، ثم السفينة لقارة Victoria Island، ثم التاكسي لمدينة السحرة Ellinia (엘리니아) للتحول الأول عند Lv.8!",
+      annotatedMaps: [
+        {
+          title: "خريطة جزيرة المبتدئين (WorldMap000) — دايماً اتحرك لليمين لحد Southperry!",
+          subtitle: "الساحر بيتحوّل عند Lv.8 + INT 20+ (قبل كل الوظائف التانية بلفلين!)",
+          image: "assets/worldmaps/WorldMap000.png",
+          width: 640,
+          height: 452,
+          paths: [
+            { points: [[140, 146], [189, 137], [301, 220], [370, 263], [396, 300]], color: "#38bdf8", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 140, y: 146, kr: "버섯마을", en: "Mushroom Town (البداية)", color: "#fbbf24", dx: 45, dy: -26 },
+            { num: 2, x: 189, y: 137, kr: "달팽이 사냥터", en: "Snail Fields (Lv.1–5)", color: "#38bdf8", dx: 70, dy: -16 },
+            { num: 3, x: 301, y: 220, kr: "암허스트", en: "Amherst (وسط الجزيرة + كويست Mai)", color: "#a855f7", dx: -10, dy: -32 },
+            { num: 4, x: 396, y: 300, kr: "사우스페리", en: "Southperry Port (السفينة عند Lv.8!)", color: "#10b981", dx: 20, dy: 28 }
+          ]
+        }
+      ],
+      extraImages: [
+        { src: "assets/blog/827_1.jpg", caption: "مدخل مكتبة السحرة Magic Library (마법도서관) أعلى شجرة Ellinia عند Grendel" }
+      ],
       routes: [
         {
-          title: "من Maple Island → Lith Harbor → Ellinia (للتحول الأول عند Lv.8)",
+          title: "الطريق بالتفصيل: من Mushroom Town → Southperry → Ellinia Magic Library (عند Lv.8)",
+          summaryTime: "تتحرك لليمين دايماً في الجزيرة — وفي Victoria تاخد Regular Cab لـ Ellinia",
           steps: [
-            "اتحرك دايماً ناحية اليمين: Mushroom Village ← Amherst (암허스트) ← The Field West of Southperry ← ميناء Southperry (사우스페리).",
-            "في Southperry كلّم القبطان واركب السفينة لـ Lith Harbor (리스항구) في قارة Victoria Island.",
-            "أول ما تنزل Lith Harbor: اركب التاكسي العادي (Regular Cab) لمدينة **Ellinia (엘리니아)** علطول (السحرة بياخدوا خصم على التاكسي لمدينتهم، أو امشي من بوابة الشمال لـ Henesys → Ellinia).",
-            "جوه مدينة Ellinia اطلع أعلى قمة الشجرة في النص/الشمال (فوق خالص) وادخل بوابة **Magic Library (마법도서관)** ← كلم **Grendel the Really Old (하인즈)** وتحوّل لـ Magician!"
+            {
+              fromKr: "버섯마을 → 암허스트", fromEn: "Mushroom Town → Amherst",
+              fromMinimap: "assets/maps/maple_amherst_minimap.png",
+              toMinimap: "assets/maps/maple_southperry_minimap.png",
+              portalHint: "البوابات اليمين على طول ← الميناء",
+              toKr: "사우스페리 (사선항구)", toEn: "Southperry Port (عند Lv.8)",
+              npcImg: "assets/npcs/shanks.png", npcName: "Shanks (قبطان السفينة في Southperry)",
+              text: "اقتل القواقع وانت ماشي لليمين لحد Amherst ← كمّل يمين لميناء Southperry. أول ما توصل **Lv.8 + Base INT 20+** كلّم الكابتن Shanks واركب السفينة لـ Lith Harbor (리스항구)!"
+            },
+            {
+              fromKr: "리스항구", fromEn: "Lith Harbor",
+              fromMinimap: "assets/maps/lith_harbor_minimap.png",
+              toMinimap: "assets/maps/ellinia_minimap.png",
+              portalHint: "Regular Cab (التاكسي العادي الأصفر)",
+              toKr: "엘리니아 (마법도서관)", toEn: "Ellinia Magic Library (Grendel)",
+              npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في نص Lith Harbor)",
+              text: "أول ما تنزل الميناء كلّم التاكسي العادي واختار **Ellinia (엘리니아)**. جوه المدينة اطلع فوق قمة الشجرة في النص وادخل **Magic Library** ← كلّم **Grendel (하인즈)** وتحوّل لـ Magician!"
+            }
           ]
         }
       ]
@@ -140,10 +174,6 @@ window.IL_STAGES = [
           render: "assets/maps/slime_tree_render.png",
           minimap: "assets/maps/hhg1_minimap.png",
           mobs: "Slime (Lv.6), Red Snail (Lv.4), Orange Mushroom (Lv.8)",
-          expensiveDrops: [
-            { name: "Sapphire Ore", krName: "사파이어 원석", icon: "assets/items/ore_sapphire.png", note: "للتصنيع وكويستات الكريستال + بيع للميزانية الأولى" },
-            { name: "Cape DEX 100%", krName: "망토 민첩 주문서 100%", icon: "assets/items/scroll_cape_dex_60.png", note: "بونص مجاني من Slimes" }
-          ],
           why: "في Slime Tree الوحش الوحيد هو Slime — بتجيب 1–2 ضربة بـ Energy Bolt / Magic Claw، وتجمع Squishy Liquid و Slime Bubble لكويست Icarus وممكن يقعلك Cape DEX 100% أو Sapphire Ores. وخلي بالك تقف على طرف المنصة وانت بتضرب Energy Bolt عشان متخبطش في المنصة!",
           moveSignal: "أول ما تجيب Lv.13–15 وتبدأ تموّت Slimes بضربة واحدة، انتقل لـ Pig Farm (☆) أو Caution Falling Down."
         },
@@ -156,9 +186,6 @@ window.IL_STAGES = [
           render: "assets/maps/pig_beach_render.png",
           minimap: "assets/maps/pig_beach_minimap.png",
           mobs: "Pig (Lv.7), Ribbon Pig (Lv.10)",
-          expensiveDrops: [
-            { name: "Mithril Ore", krName: "미스릴 원석", icon: "assets/items/ore_mithril.png", note: "مطلوب لدخول Horntail فبيتّباع بسهولة في الماركت!" }
-          ],
           why: "حسب مقالة 1192 و 827: Pig's Head مطلوبة لكويست الـ Sauna Robe وميثريل أور (Mithril Ore) مطلوبة لدخول Horntail فبتتباع بسعر حلو للميزانية! والـ Minidungeon فيه 30 غرفة فاضية من الزحمة تماماً.",
           moveSignal: "عند Lv.15–20 تقدر تنوّع بـ Caution Falling Down أو تدخل Ant Tunnel."
         },
@@ -185,8 +212,7 @@ window.IL_STAGES = [
           mobs: "Horny Mushroom (Lv.22), Zombie Mushroom (Lv.24 — Spear ATT 10%, Chaos 60%, Mithril/Emerald!)",
           expensiveDrops: [
             { name: "Chaos Scroll 60%", krName: "혼돈의 주문서 60%", icon: "assets/items/scroll_chaos.png", note: "أغلى دروب في Lv.20–30 (ملايين من Zombie Mushroom!)" },
-            { name: "Spear ATT 10%", krName: "창 공격력 주문서 10%", icon: "assets/items/scroll_gfa_10.png", note: "دروب غالي جداً ومطلوب للفرسان" },
-            { name: "Mithril Ore", krName: "미스릴 원석", icon: "assets/items/ore_mithril.png", note: "خامات مطلوبة دايماً في الماركت" }
+            { name: "Spear ATT 10%", krName: "창 공격력 주문서 10%", icon: "assets/items/scroll_gfa_10.png", note: "دروب غالي جداً ومطلوب للفرسان" }
           ],
           why: "على عكس الـ Night Lord اللي بيتعب في Mushroom Cave (☆)، الساحر معاه Magic Claw يضرب من فوق وينزل يلم الزومبي المتجمعين تحت بكل سهولة! ومن Zombie Mushroom بتاخد Ores و Spear 10% و Chaos Scroll 60% تبيعهم بملايين! (أما Ant Tunnel 1 6-man party ادخلها بس لو البارتي اتجمع في أقل من 3 دقايق).",
           moveSignal: "تقدر تبدّل مع Sahel 2 / Sand Hills (☆) لو زهقت، أو تلعب Kerning PQ من Lv.21 لـ 30."
@@ -211,30 +237,79 @@ window.IL_STAGES = [
       ]
     },
     travel: {
-      overview: "ازاي تروح خرائط Lv.8–30 جوه Victoria Island وتاجر السكرولات بتاع السحرة Elmos (엘모스) و Sahel:",
-      worldMap: "assets/worldmaps/WorldMap010.png",
-      worldMapCaption: "Victoria Island: Ellinia عاليمين (Grendel & Elmos & Slime Tree)، Henesys تحت، Kerning عالشمال، Sleepywood/Ant Tunnel في النص",
+      overview: "ازاي تروح خرائط Lv.8–30 جوه Victoria Island (Slime Tree, Elmos, Ant Tunnel ☆) وطريق سفينة Sahel 2:",
+      annotatedMaps: [
+        {
+          title: "خريطة 1: Victoria Island للسحرة (Ellinia + Elmos + Pig Farm ☆ + Ant Tunnel 2 ☆)",
+          subtitle: "اضغط للتكبير وشوف أماكن Elmos و Slime Tree و VIP Cab (10k) لـ Ant Tunnel!",
+          image: "assets/worldmaps/WorldMap010.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[444, 255], [472, 168], [462, 118]], color: "#fbbf24", dashed: false },
+            { points: [[444, 255], [506, 224]], color: "#38bdf8", dashed: false },
+            { points: [[444, 255], [273, 261]], color: "#10b981", dashed: true },
+            { points: [[292, 377], [342, 376]], color: "#a855f7", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 444, y: 255, kr: "엘리니아", en: "Ellinia (Grendel + VIP Cab 10k)", color: "#38bdf8", dx: -30, dy: -24 },
+            { num: 2, x: 472, y: 168, kr: "솟아오른나무 3 (엘모스) & 슬라임굴", en: "Slime Tree (8–15) + تاجر 100% Elmos أعلى 3!", color: "#fbbf24", dx: 70, dy: -16 },
+            { num: 3, x: 342, y: 376, kr: "돼지 농장 (☆)", en: "East Grass → Pig Farm ☆ (Lv.13–20)", color: "#a855f7", dx: 45, dy: 24 },
+            { num: 4, x: 273, y: 261, kr: "개미굴 2 (버섯 ☆) / 광장", en: "Ant Tunnel 2 ☆ (Lv.20–30) & VIP Cab", color: "#10b981", dx: 10, dy: -26 },
+            { num: 5, x: 506, y: 224, kr: "엘리니아 정거장 → 오르비스", en: "Station (سفينة Orbis ثم Ariant ← Sahel 2!)", color: "#38bdf8", dx: 10, dy: -28 }
+          ]
+        },
+        {
+          title: "خريطة 2: خريطة كهوف Sleepywood & Ant Tunnel Park (VIP Cab 10k بيوصّلك لنقطة 3 فوراً!)",
+          subtitle: "في Ant Tunnel 2 تلاقي بوابة Mushroom Growing Cave ☆، وفي Park تنزل الساعة 7 لـ Evil Eye 99!",
+          image: "assets/worldmaps/WorldMap012.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[216, 141], [214, 243], [234, 255], [245, 271], [236, 288], [261, 339], [277, 356], [302, 363]], color: "#fbbf24", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 216, y: 141, kr: "슬리피우드", en: "Sleepywood (تسليم Evil Eye 99)", color: "#fbbf24", dx: 55, dy: -16 },
+            { num: 2, x: 234, y: 255, kr: "개미굴 2 (버섯이 자라는 굴 ☆)", en: "Ant Tunnel 2 (Mushroom Cave ☆ Lv.20–30)", color: "#38bdf8", dx: 85, dy: -14 },
+            { num: 3, x: 302, y: 363, kr: "개미굴 광장 (VIP 택시)", en: "Ant Tunnel Park → نزل تحت لـ Evil Eye 1·2!", color: "#10b981", dx: 55, dy: 26 }
+          ]
+        }
+      ],
+      extraImages: [
+        { src: "assets/blog/868_2.png", caption: "فتحة الشجرة في قمة 솟아오른나무 3 المؤدية لتاجر السحرة السري Elmos" },
+        { src: "assets/blog/1160_1.jpg", caption: "فرق المشي 9 خرائط مقابل VIP Cab بـ 10k لـ Ant Tunnel Park و Evil Eye 99" }
+      ],
       routes: [
         {
-          title: "طريق Slime Tree و Elmos (تاجر Earring INT 100% & Wand/Staff 100%)",
+          title: "طريق Slime Tree و تاجر السحرة Elmos (Earring INT 100% بـ 35k)",
+          summaryTime: "أخرج من البوابة الشمالية فوق في Ellinia",
           steps: [
-            "Slime Tree (남쪽숲 나무던전 1): اخرج من Ellinia البوابة الشمال فوق ← امشي عند Tree Dungeon Forest Up North 1 (بوابة الشجرة).",
-            "تاجر السحرة السري Elmos (엘모스): اخرج شمال Ellinia ← ادخل Tree Dungeon ← اطلع 솟아오른나무 1 ← 2 ← 3. في قمة 3 فوق خالص ادخل فتحة الشجرة واضغط سهم لفوق (↑) تلاقي Elmos!",
-            "Elmos بيبيع Wand/Staff M.ATT 100% (70k) و Earring INT 100% (35k) — ده التاجر الرئيسي بتاعك في Victoria!"
-          ]
-        },
-        {
-          title: "طريق Ant Tunnel (개미굴 1·2) و Evil Eye 99 (تاكسي VIP بـ 10k)",
-          steps: [
-            "السريع (بـ 10,000 ميزو): اركب التاكسي الأسود VIP في Ellinia أو Lith Harbor يوديك مباشرة لـ Ant Tunnel Park (개미굴 광장).",
-            "المشي ببلاش: Sleepywood (بوابة اليمين) ← Ant Tunnel 1 ← Ant Tunnel 2 (فيها بوابة Mushroom Growing Cave ☆!) ← كمّل 9 خرائط لـ Ant Tunnel Park ← بوابة الساعة 7 لتحت تدخل Evil Eye Cave 1 (اللوحة في النص!)."
-          ]
-        },
-        {
-          title: "طريق Sahel 2 (Ariant) من Ellinia",
-          steps: [
-            "من أعلى يمين Ellinia اركب السفينة لـ Orbis (لو لفلك أقل من 70 اقعد جوه الكابينة عشان Crimson Balrog!).",
-            "في Orbis Station اختار رصيف <To Ariant> ← اخرج من مدينة Ariant لـ Sunset Road ← Sahel 1 ← Sahel 2 (جواها مدخل Minidungeon Sand Hills ☆)."
+            {
+              fromKr: "엘리니아", fromEn: "Ellinia (البوابة الشمال)",
+              fromMinimap: "assets/maps/ellinia_minimap.png",
+              toMinimap: "assets/maps/slime_tree_minimap.png",
+              portalHint: "شمال Ellinia ← Tree Dungeon 1 → Slime Tree",
+              toKr: "남쪽숲 나무던전 1 / 솟아오른나무 3", toEn: "Slime Tree & Elmos",
+              text: "لـ **Slime Tree**: اخرج من بوابة Ellinia الشمال وادخل فتحة الشجرة في Tree Dungeon Forest Up North 1. ولـ **Elmos**: كمل لفوق داخل 솟아오른나무 1 ← 2 ← **3**، في القمة فوق خالص ادخل الفتحة واضغط (↑) تشتري Wand M.ATT 100% (70k) و Earring INT 100% (35k)!"
+            },
+            {
+              fromKr: "엘리니아 / 슬리피우드", fromEn: "Ellinia أو Sleepywood",
+              fromMinimap: "assets/maps/sleepywood_minimap.png",
+              toMinimap: "assets/maps/ant_tunnel_2_minimap.png",
+              portalHint: "VIP Cab (10k) لـ Park أو مشي لـ Ant Tunnel 2",
+              toKr: "개미굴 2 (버섯 ☆) / 이블아이 굴", toEn: "Ant Tunnel 2 & Evil Eye Cave",
+              npcImg: "assets/npcs/vip_cab.png", npcName: "VIP Cab الأسود (10,000 ميزو)",
+              text: "للـ Farm في **Ant Tunnel 2 (Mushroom Cave ☆)**: ادخل بوابة يمين Sleepywood (Ant Tunnel 1 → **2**). ولـ **Evil Eye 99 (100 Mana Elixir)**: اركب VIP Cab بـ 10k من Ellinia ينزلك في Park ← انزل تحت لـ Cave 1 (اللوحة) ← Cave 2!"
+            },
+            {
+              fromKr: "엘리니아 정거장", fromEn: "Ellinia Station",
+              fromMinimap: "assets/maps/ellinia_station_minimap.png",
+              toMinimap: "assets/maps/sahel_2_minimap.png",
+              portalHint: "سفينة Orbis (اقعد جوه Cabin!) ← Ariant ← يمين لـ Sahel 2",
+              toKr: "사헬지대 2 (언덕 ☆)", toEn: "Sahel 2 (Ariant Desert)",
+              npcImg: "assets/mobs/crimson_balrog.png", npcName: "تحذير: ادخل Cabin في السفينة!",
+              text: "من أعلى يمين Ellinia اركب سفينة Orbis (واستخبى جوه الكابينة) ← من Orbis اركب سفينة Ariant ← اخرج شمال يمين توصل **Sahel 2** وبوابة Sand Hills ☆!"
+            }
           ]
         }
       ]
@@ -379,30 +454,77 @@ window.IL_STAGES = [
       ]
     },
     travel: {
-      overview: "ازاي تتنقل بين قارة Victoria و Ludibrium و Magatia و NLC لجمع كويستات الفلوس وخرائط 103호 و B-1:",
-      worldMap: "assets/worldmaps/WorldMap030.png",
-      worldMapCaption: "Ludus Lake: Ludibrium في النص ← انزل Eos Tower (الشمال: 100F, 94F, 44F Mirgel, 1F Omega Sector)",
+      overview: "ازاي توصل لمعامل Magatia (103, B-1, B-3) و أبراج Ludibrium (100F, 94F, Mirgel 44F) وطريق التحول التاني في Ellinia North Forest:",
+      annotatedMaps: [
+        {
+          title: "خريطة 1: Nihal Desert (WorldMap070) — طريق الجمل (Camel Cab) لـ Lab 103 و B-1/B-3",
+          subtitle: "في Magatia: المبنى الشمال Zenumist فيه Lab 103، والمبنى اليمين Alcadno فيه B-1 & B-3!",
+          image: "assets/worldmaps/WorldMap070.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[162, 275], [368, 97], [511, 94]], color: "#fbbf24", dashed: true },
+            { points: [[511, 94], [481, 280], [530, 280]], color: "#10b981", dashed: false },
+            { points: [[511, 94], [438, 345], [390, 384]], color: "#38bdf8", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 162, y: 275, kr: "아리안트", en: "Ariant (سفينة Orbis ← Camel Cab!)", color: "#fbbf24", dx: 0, dy: 28 },
+            { num: 2, x: 511, y: 94, kr: "마가티아", en: "Magatia Town (وصلت بالـ Camel Cab!)", color: "#fbbf24", dx: -30, dy: -26 },
+            { num: 3, x: 390, y: 384, kr: "제뉴미스트 103호", en: "Zenumist 103 (الأفضل لـ 30–42!)", color: "#38bdf8", dx: -45, dy: 24 },
+            { num: 4, x: 530, y: 280, kr: "알카드노 B-1 · B-3", en: "Alcadno B-1/B-3 (38–45!)", color: "#10b981", dx: 10, dy: -22 }
+          ]
+        },
+        {
+          title: "خريطة 2: Ludus Lake (WorldMap030) — Eos Tower 100F/94F + Mirgel 44F + NLC",
+          subtitle: "من شمال Ludibrium تدخل Eos Tower — استعمل Eos Activation Scrolls عند 71F & 41F توصل Mirgel 44F في ثانية!",
+          image: "assets/worldmaps/WorldMap030.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[340, 120], [185, 130], [160, 200], [160, 275], [160, 355]], color: "#fbbf24", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 340, y: 120, kr: "루디브리엄", en: "Ludibrium (سفينة Orbis)", color: "#fbbf24", dx: 0, dy: -26 },
+            { num: 2, x: 185, y: 130, kr: "에오스 탑 100층/94층", en: "Eos 100F & 94F (Doll's House + فارم!)", color: "#38bdf8", dx: -40, dy: -24 },
+            { num: 3, x: 160, y: 275, kr: "에오스 탑 44층 (미르겔)", en: "Eos 44F (Mirgel 34k! مش 66F!)", color: "#a855f7", dx: 85, dy: 0 },
+            { num: 4, x: 160, y: 355, kr: "지구방위본부", en: "Omega Sector (Dr. Kim Lv.35)", color: "#10b981", dx: 70, dy: 16 }
+          ]
+        }
+      ],
+      extraImages: [
+        { src: "assets/blog/1014_1.png", caption: "باب التحول التاني جوه 솟아오른나무 1 (بعد خروج شمال Ellinia)" },
+        { src: "assets/blog/868_4.png", caption: "Mirgel في Eos Tower 44F (أرخص تاجر Shoes Speed 100% و Earring INT 100%!)" }
+      ],
       routes: [
         {
-          title: "طريق Magatia (Lab 103, B-1, B-3) من Orbis",
+          title: "طريق التحول التاني + طريق Magatia (103, B-1) + Eos 44F + NLC",
+          summaryTime: "تأكد إن 67 SP للـ 1st Job خلصانين (0 SP) قبل كلام Grendel!",
           steps: [
-            "من Orbis Station اركب سفينة <To Ariant> ← من بوابة Ariant الشمال/خارج المدينة كلّم الـ **Camel Cab (الجمل)** عشان ينقلك Magatia فوراً (أو امشي في الصحراء).",
-            "جوه Magatia: مبنى **Zenumist** عالشمال فيه **Lab 101, 102, 103**؛ ومبنى **Alcadno** عاليمين فيه **Lab B-1, B-3, C-1, C-2**!"
-          ]
-        },
-        {
-          title: "طريق 2nd Job Mage (التحول التاني في Ellinia North Forest!)",
-          steps: [
-            "1) اتأكد إن باقي SP في 1st Job = **0**! كلم **Grendel** في Magic Library (أعلى شجرة Ellinia) وخد خطاب التوصية.",
-            "2) اخرج شمال Ellinia ← ادخل **The Tree That Grew 1 (솟아오른나무 1)** ← اضغط ↑ عند فتحة الشجرة في الخريطة توصل **Ellinia North Forest (엘리니아 북쪽숲)** ← اطلع لفوق خالص عند الجذع الضخم تلاقي الـ 2nd Job Instructor!",
-            "3) جوه قاعة الامتحان (خريطة رأسية طويلة!): فيه Horned Mushrooms و Curse Eyes — انزل من فوق لتحت بـ Magic Claw وخد **150+ Blue Potions** واجمع **30 Dark Marbles** ← كلم المراقب تخرج بـ **Proof of Hero** ← استعمل Town Return Scroll ارجع لـ Grendel واختار **Wizard (Ice/Lightning)**!"
-          ]
-        },
-        {
-          title: "طريق NLC (Subani GFA 60%) و Eos Tower 44F (Mirgel الأرخص)",
-          steps: [
-            "NLC: انزل Kerning City Subway Ticketing Booth ← اشترى تذكرة NLC ← اركب المترو توصل New Leaf City فوراً عند John Barricade.",
-            "Mirgel (44F): في Ludibrium انزل Eos Tower من 100F واستعمل Eos Activation Scrolls عند 71F و 41F توصل 44F في دقيقة (ارخص تاجر 100% Scrolls: Earring INT 100% بـ 34k و Shoes Speed 100% بـ 34k!)."
+            {
+              fromKr: "엘리니아 마법도서관", fromEn: "Ellinia Library (Grendel)",
+              fromMinimap: "assets/maps/ellinia_minimap.png",
+              toMinimap: "assets/maps/slime_tree_minimap.png",
+              portalHint: "شمال Ellinia ← 솟아오른나무 1 ← فتحة الشجرة",
+              toKr: "엘리니아 북쪽숲 (2차 전직)", toEn: "Ellinia North Forest (30 Marbles)",
+              text: "خد الرسالة من **Grendel** ← اخرج شمال Ellinia ← ادخل **솟아오른나무 1** ← فتحة الشجرة بالدور التاني ← جمع 30 Dark Marble ← ارجع لـ Grendel اختار **Wizard (Ice/Lightning)**!"
+            },
+            {
+              fromKr: "아리안트 / 사헬", fromEn: "Ariant أو Sahel",
+              fromMinimap: "assets/maps/sahel_1_minimap.png",
+              toMinimap: "assets/maps/lab_103_minimap.png",
+              portalHint: "Camel Cab → Magatia (شمال Zenumist = 103 | يمين = B-1)",
+              toKr: "연구소 103호 / B-1", toEn: "Lab 103 (30–42) & Lab B-1 (38–45)",
+              npcImg: "assets/npcs/camel_cab.png", npcName: "Camel Cab (الجمل)",
+              text: "كلّم الجمل **Camel Cab** ينزلك Magatia! المبنى الشمال **Zenumist** جواه **Lab 103** (فيها مكان آمن)، والمبنى اليمين **Alcadno** جواه **Lab B-1 & B-3**!"
+            },
+            {
+              fromKr: "커닝시티 / 루디브리엄", fromEn: "Kerning / Ludibrium",
+              fromMinimap: "assets/maps/kerning_city_minimap.png",
+              toMinimap: "assets/maps/nlc_minimap.png",
+              portalHint: "تذكرة مترو Kerning → NLC | و Eos 71F/41F → 44F",
+              toKr: "뉴리프시티 (NLC) / 44층", toEn: "NLC (GFA 60%) & Eos 44F (Mirgel)",
+              text: "من محطة مترو Kerning City اشترى تذكرة **NLC** لمهمة Subani (`GFA 60%` مضمون = 5~6.5M!). وفي Ludibrium انزل Eos Tower من 100F بالـ Activation Scrolls لحد **Mirgel في 44F**!"
+            }
           ]
         }
       ]
@@ -491,8 +613,7 @@ window.IL_STAGES = [
           mobs: "Lunar Pixie (Lv.45 — بيوقع Yellow Umbrella, Sapphire, Shoes Jump 10%!)",
           expensiveDrops: [
             { name: "Yellow Umbrella (Lv.40)", krName: "노란색 우산", icon: "assets/items/weapon_yellow_umbrella.png", note: "سلاح All-INT الدائم الأشهر (+52 M.ATT, 0 LUK)!" },
-            { name: "Shoes Jump 10%", krName: "신발 점프력 주문서 10%", icon: "assets/items/scroll_shoe_speed.png", note: "غالية جداً (~1.6M+!) ومطلوبة طول الوقت" },
-            { name: "Sapphire Ore", krName: "사파이어 원석", icon: "assets/items/ore_sapphire.png", note: "للتصنيع والبيع" }
+            { name: "Shoes Jump 10%", krName: "신발 점프력 주문서 10%", icon: "assets/items/scroll_shoe_speed.png", note: "غالية جداً (~1.6M+!) ومطلوبة طول الوقت" }
           ],
           why: "ممتازة من Lv.45 لـ 55 — فيها 26 Lunar Pixie وبتوقع Yellow Umbrella (اللي سعرها حلو للـ All-INT!) و Shoes Jump 10% (فوق 1.6M!). **تحذير مقالة 1192:** إياك تروح Cloud Park 6 (구름공원 6) عشان الـ Luster Pixie عندها مقاومة لكل العناصر (전 속성 반감)!",
           moveSignal: "أول ما توصل Lv.50 انقل على Red Light Garden 2 أو C-2."
@@ -508,7 +629,8 @@ window.IL_STAGES = [
           mobs: "Roid (54), Neo Huroid (58 — GFA 60%!), Homunculus (65 — Helm INT 60%!), Saitie (68)",
           expensiveDrops: [
             { name: "Gloves ATT 60% (GFA 60%)", krName: "장갑 공격력 주문서 60%", icon: "assets/items/scroll_gfa_60.png", note: "من Neo Huroid في C-2 (~5–6.5M ميزو!)" },
-            { name: "Helmet INT 60%", krName: "투구 지력 주문서 60%", icon: "assets/items/scroll_helm_int_60.png", note: "من Homunculus في 202 — مطلوب جداً لخوذة Zakum/Targa!" },
+            { name: "Helmet INT 60%", krName: "투구 지력 주문서 60%", icon: "assets/items/scroll_helm_int_60.png", note: "من Homunculus في 202 — مطلوب لـ Zakum/Targa!" },
+            { name: "Chaos Scroll 60%", krName: "혼돈의 주문서 60%", icon: "assets/items/scroll_chaos.png", note: "بتقع في Lab 201 (مؤكد في مقالة 596)!" },
             { name: "Earring LUK 10%", krName: "귀 장식 행운 주문서 10%", icon: "assets/items/scroll_ear_int_10.png", note: "من وحوش C-2" }
           ],
           why: "C-2 أرض مستقيمة تماماً وبتوقع GFA 60% و Earring LUK 10%. و **Lab 202** عليها Homunculus لوحده بتعمل EXP ممتاز مع دروب **Helmet INT 60%** (غال جداً!). ولو 202 زحمة، **Lab 201** فيها Homunculus + Saitie ومفيهاش وحوش Anti-Macro (بتجيب 540k–580k EXP/ساعة عند Lv.73)!",
@@ -523,9 +645,6 @@ window.IL_STAGES = [
           render: "assets/maps/forest_golem_render.png",
           minimap: "assets/maps/forest_golem_minimap.png",
           mobs: "3–6 لاعبين (محتاجين شخصية Knockback/Pull لمرحلة 3 + Mage للوحوش اللي ضد الفيزيكال!)",
-          expensiveDrops: [
-            { name: "Shining Altaire Earrings", krName: "빛나는 알테어 이어링", icon: "assets/items/ear_holy_crossring.png", note: "بتستلمها بـ 30 Altaire Fragment من نفس الـ PQ!" }
-          ],
           why: "الساحر مطلوب جداً في الـ Poisonous Mist PQ لأن فيه وحوش Physical Immune الساحر بس اللي بيضربها! الـ Run بتاخد 5 دقايق وبتدي 70,000 EXP + Altaire Fragments (20 = Altaire Earrings، 30 = Shining!). وده المحتوى الدائم في 2.0 اللي خلّى الحاجة لـ Dead Trees قليلة!",
           moveSignal: "لو لقيت بارتي بسرعة في Poisonous Mist، هو أسرع من قعدة Dead Trees القديمة بمراحل."
         },
@@ -551,30 +670,77 @@ window.IL_STAGES = [
       ]
     },
     travel: {
-      overview: "ازاي توصل Orbis (Red Light Garden 2 & Cloud Park 4) و Magatia (C-2/201/202) و El Nath (Alcaster) و Elin Forest PQ:",
-      worldMap: "assets/worldmaps/WorldMap020.png",
-      worldMapCaption: "Ossyria: Orbis (Red Light Garden 2 & Cloud Park 4) ← Orbis Tower (20F→1F) ← El Nath (Chief's Residence & Alcaster)",
+      overview: "ازاي توصل Orbis (Red Light Garden 2 & Cloud Park 4) و Magatia (C-2/201/202) و El Nath (Alcaster) و Elin Forest PQ بالصور:",
+      annotatedMaps: [
+        {
+          title: "خريطة 1: Orbis و El Nath (WorldMap020) — Red Light 2 (붉정2) و Cloud Park 4 (904) و Alcaster",
+          subtitle: "اضغط للتكبير: Orbis فيها حدائق السحاب فوق، وبرج 20F→1F ينزلك لـ El Nath عند Alcaster!",
+          image: "assets/worldmaps/WorldMap020.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[172, 58], [127, 94], [133, 161], [133, 235], [133, 296], [132, 361], [163, 334], [230, 355]], color: "#fbbf24", dashed: false },
+            { points: [[127, 94], [237, 97], [378, 227], [529, 201]], color: "#38bdf8", dashed: true }
+          ],
+          nodes: [
+            { num: 1, x: 172, y: 58, kr: "오르비스 정거장", en: "Orbis Station", color: "#fbbf24", dx: 55, dy: -16 },
+            { num: 2, x: 127, y: 94, kr: "오르비스 → 붉정 2", en: "Orbis → Red Light Garden 2 (مكسب صافي 50–70!)", color: "#fbbf24", dx: -40, dy: 18 },
+            { num: 3, x: 529, y: 201, kr: "구름공원 4 (904)", en: "Cloud Park 4 (دروب Yellow Umbrella!)", color: "#38bdf8", dx: -40, dy: -24 },
+            { num: 4, x: 230, y: 355, kr: "엘나스 (알케스터)", en: "El Nath (كويست Alcaster Lv.60 + Robeira!)", color: "#10b981", dx: 0, dy: -26 }
+          ]
+        },
+        {
+          title: "خريطة 2: Nihal Desert (WorldMap070) — طريق معامل C-2 & 201 & 202 في Magatia",
+          subtitle: "الخط الأخضر لـ Alcadno (C-2 بتاعت GFA 60%) والأزرق لـ Zenumist (201/202 بتاعت Helm INT 60% & Chaos!)",
+          image: "assets/worldmaps/WorldMap070.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[162, 275], [368, 97], [511, 94]], color: "#fbbf24", dashed: true },
+            { points: [[511, 94], [481, 280], [530, 280]], color: "#10b981", dashed: false },
+            { points: [[511, 94], [438, 345], [390, 384], [438, 424]], color: "#38bdf8", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 162, y: 275, kr: "아리안트", en: "Ariant (أو Camel Cab من Sahel 2)", color: "#fbbf24", dx: 0, dy: 28 },
+            { num: 2, x: 511, y: 94, kr: "마가티아", en: "Magatia Town", color: "#fbbf24", dx: -30, dy: -26 },
+            { num: 3, x: 530, y: 280, kr: "알카드노 C-2", en: "Lab C-2 (يمين المدينة — GFA 60%!)", color: "#10b981", dx: 15, dy: -24 },
+            { num: 4, x: 390, y: 384, kr: "제뉴미스트 201 · 202호", en: "Lab 201 & 202 (شمال المدينة — 투지 60%!)", color: "#38bdf8", dx: -50, dy: 24 }
+          ]
+        }
+      ],
+      extraImages: [
+        { src: "assets/blog/775_1.png", caption: "مسار Alcaster في El Nath Market (أنهيها عند Lv.60 عشان All Cure & Magic Rock!)" }
+      ],
       routes: [
         {
-          title: "طريق Red Light Garden 2 (붉정2) و Cloud Park 4 (904) في Orbis",
+          title: "طريق Red Light Garden 2 (붉정2) و المعامل (C-2/202) و Alcaster & Elin PQ",
+          summaryTime: "Orbis في النص للوصول لكل أماكن 45–70",
           steps: [
-            "من مدينة Orbis ادخل بوابة اليمين/أسفل لـ **Cloud Park 1 (구름공원 1)** ← **Stairway to the Sky 1** ← **Cloud Park 2 → 3 → 4 (904)**.",
-            "لـ **Red Light Garden 2 (붉정2)**: من Orbis ادخل **Walkway to the Sky / Three-Color Garden** وروح للبوابة الحمراء ← Red Light Garden 1 ← Red Light Garden 2!",
-            "ملاحظة: في أسفل Cloud Park 4 فيه البوابة السرية لبيت Spiruna لكويست Alcaster!"
-          ]
-        },
-        {
-          title: "طريق Poisonous Mist Forest PQ (엘린숲 — عبر Ludibrium Clocktower!)",
-          steps: [
-            "في Ludibrium ادخل **Helios Tower (البرج اللي عاليمين)** وانزل لآخر دور تحت، أو ادخل بوابة **Elin Forest (엘린숲)** عبر الـ Time Gate في Helios Tower 100F/99F (أو Dimensional Mirror في المدن!).",
-            "اتأكد إن معاك شخصية بتزق الوحوش (Archer/Infighter/Striker/Battle Mage) مع الساحر عشان مرحلة 3."
-          ]
-        },
-        {
-          title: "طريق Alcaster في El Nath (استعد من Lv.55–60!)",
-          steps: [
-            "انزل Orbis Tower من 20F لـ 1F (استعمل Magic Rock Activation Scrolls عشان متمشيش الـ 20 دور كل مرة!) توصل قرية El Nath ← كلم **Alcaster** في Market!",
-            "بما إنك رايح للـ 3rd Job عند Lv.70، اعمل كويست Alcaster من Lv.60 عشان تفتح متجر Summoning Rocks & All Cure & Magic Rocks وتوفر وقت وميزو!"
+            {
+              fromKr: "오르비스", fromEn: "Orbis Town",
+              fromMinimap: "assets/maps/orbis_minimap.png",
+              toMinimap: "assets/maps/red_light_2_minimap.png",
+              portalHint: "Walkway → Three-Color → البوابة الحمراء (أو Cloud Park 4 لـ 904)",
+              toKr: "붉은 빛의 정원 2 / 구름공원 4", toEn: "Red Light Garden 2 & Cloud Park 4",
+              text: "لـ **Red Light Garden 2**: اخرج من Orbis لـ Three-Color Garden ← ادخل البوابة الحمراء ← 1 ← **2**! ولـ **Cloud Park 4**: انزل سحاب Cloud Park 1 → 2 → 3 → **4** (تحتها بيت Spiruna لكويست Alcaster!)."
+            },
+            {
+              fromKr: "오르비스 → 엘나스", fromEn: "Orbis Tower 20F → El Nath",
+              fromMinimap: "assets/maps/orbis_minimap.png",
+              toMinimap: "assets/maps/el_nath_minimap.png",
+              portalHint: "انزل برج Orbis (Activation Scrolls عند 16F/8F)",
+              toKr: "엘나스 시장 (알케스터)", toEn: "El Nath Market (Alcaster Lv.60)",
+              npcImg: "assets/npcs/alcaster.png", npcName: "Alcaster (يبيع All Cure بـ 400!)",
+              text: "انزل Orbis Tower من 20F لـ 1F توصل El Nath. خلّص **كويست Alcaster Lv.60** عشان تفتح متجره الدائم للـ **All Cure & Summoning/Magic Rocks**!"
+            },
+            {
+              fromKr: "마가티아 / 루디브리엄", fromEn: "Magatia / Ludibrium",
+              fromMinimap: "assets/maps/magatia_town_minimap.png",
+              toMinimap: "assets/maps/magatia_c2_minimap.png",
+              portalHint: "Alcadno (يمين C-2) · Zenumist (شمال 201/202) · Helios (Elin PQ)",
+              toKr: "C-2 / 201·202 / 엘린숲 파퀘", toEn: "Magatia Labs & Poisonous Mist PQ",
+              text: "لـ **Poisonous Mist PQ (45–70)**: من أقصى يمين Ludibrium ادخل **Helios Tower** وانزل للمكتبة الزمنية. وللمعامل: **Alcadno (C-2)** و **Zenumist (201/202)** في Magatia."
+            }
           ]
         }
       ]
@@ -658,7 +824,7 @@ window.IL_STAGES = [
           expensiveDrops: [
             { name: "Steely Throwing-Knives", krName: "뇌전 수리검", icon: "assets/items/star_steely.png", note: "من Harp & Blood Harp — ملايين الميزو في الماركت!" },
             { name: "Raydon Staff (Lv.75)", krName: "레이든 스태프", icon: "assets/items/staff_raydon.png", note: "من Blood Harp — تقدر تلبسه أو تبيعه!" },
-            { name: "Helm DEX 10% & Ear DEX 100%", krName: "투지 10% · 귀민 100%", icon: "assets/items/scroll_helm_int_60.png", note: "دروب ثابت غالي من Blood Harp" }
+            { name: "Helmet DEX 10% (투지 10%)", krName: "투구 민첩 주문서 10%", icon: "assets/items/scroll_helm_int_60.png", note: "دروب غالي من Blood Harp في ها둥2" }
           ],
           why: "حسب مقالة 1192: جنة الـ Ice/Lightning Solo! عند M.ATT ~626+ و Ice Strike بتجيب 1–2 ضربة وتجمّدهم في الجو قبل ما يعملولك Darkness أو Weak! بتطلع **1.5M–1.8M EXP/ساعة** ومعاها أرباح 뇌전 수리검 (Steely) وسكرولات تغطي كل مصاريفك وزيادة!",
           moveSignal: "أهم نصيحة: لو الـ Harp عملك Darkness/Weak، حط All Cure في شريط الاختصارات. ولو بتضرب في 3–4 ضربات، ارجع Lab 201 لحد ما M.ATT يوصل 626+."
@@ -709,25 +875,88 @@ window.IL_STAGES = [
       ]
     },
     travel: {
-      overview: "التنقل في Lv.70–85 بيشمل طريق التحول التالت السري (Forest of Evil Energy 2 + Holy Stone Quiz) ثم السفر لـ Leafre (Sky Nest 2) و Herb Town (Red-Nose 2·3):",
-      worldMap: "assets/worldmaps/WorldMap050.png",
-      worldMapCaption: "Minar Forest (Leafre): يمين للـ Valley of the Antelope و Sky Nest 2 (ها둥2) عبر سفينة Orbis",
-      routes: [
+      overview: "التنقل في Lv.70–85 بيشمل طريق التحول التالت المصور (Ellinia Evil Energy Forest 2 + Bullet Taxi 45k لـ Sharp Cliff 2 Holy Ground)، ثم السفر لـ Sky Nest 2 و Red-Nose 2·3:",
+      annotatedMaps: [
         {
-          title: "طريق التحول التالت للـ Mage (Ellinia Forest of Evil Energy 2 + Holy Stone)",
-          steps: [
-            "1) تأكد إن باقي SP في 1st & 2nd = **0**! وجهّز 2× Refined Dark Crystal + 20 All Cures + Return Scrolls.",
-            "2) روح El Nath Chief's Residence كلم **Robeira (로베이라 — مدربة السحرة)** ← ارجع Ellinia كلم **Grendel (하인즈)**.",
-            "3) طريق Dimension Door بتاع الساحر (`사악한 기운의 숲 2`): Ellinia بوابة الساعة 5 تحت شمال ← South Field ← **Forest of Wisdom (지혜의 숲)** ← اقف في فتحة الشجرة في النص واضغط (↑) 3 مرات ← اطلع الحبل وادخل فوق شمال لـ Monkey Forest 1 → 2 → Evil Energy Forest 1 (الشجرة فوق يمين) → **Evil Energy Forest 2 (사악한 기운의 숲 2)** فتحة الشجرة فوق يمين!",
-            "4) قاتل **Grendel Clone Lv.80 (90,000 HP)**: حافظ على **Magic Guard شغال طول الوقت!** تجنّب الـ Tauromacis، فك الـ Skill Seal بـ All Cure، ولم **Black Charm** قبل ما تخرج! ارجع لـ Grendel (خد Necklace of Strength) ← ارجع لـ Robeira في El Nath.",
-            "5) اركب Bullet Taxi (45k) لـ Ice Valley 2 ← كلم Jeff ← Sharp Cliff 1 → 2 الباب الخشبي فوق يمين اضغط (↑) ← انزل لقاع Holy Ground واستعمل باحث الأسئلة الـ 60 في موقعنا عشان متخسرش Dark Crystal!"
+          title: "خريطة 1: الجرف الجليدي Sharp Cliff 2 (WorldMap021) — مكان Holy Stone للـ 3rd Job!",
+          subtitle: "بعد Bullet Taxi (45k) لـ Ice Valley 2 وكلام Jeff: امشي لـ Sharp Cliff 2 واضغط (↑) على الباب الخشبي فوق يمين!",
+          image: "assets/worldmaps/WorldMap021.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[99, 111], [124, 132]], color: "#10b981", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 99, y: 111, kr: "날카로운 절벽 1 (제프 후)", en: "Sharp Cliff 1 (بعد عبور Jeff)", color: "#38bdf8", dx: 95, dy: -16 },
+            { num: 2, x: 124, y: 132, kr: "날카로운 절벽 2 (설원의 성지)", en: "Sharp Cliff 2 → الباب الخشبي فوق يمين (Holy Stone!)", color: "#10b981", dx: 125, dy: 24 }
           ]
         },
         {
-          title: "طريق Sky Nest 2 (하둥2) في Leafre & Red-Nose 2 (빨코2) في Herb Town",
+          title: "خريطة 2: Leafre (WorldMap050) — طريق Sky Nest 2 (하둥2) & Mu Lung/Herb Town (WorldMap060)",
+          subtitle: "من Orbis Station رصيف <To Leafre> ← يمين فوق توصل Entrance of Sky Nest ← Sky Nest 1 ← 2 (뇌전 수리검!)",
+          image: "assets/worldmaps/WorldMap050.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[477, 75], [369, 100], [352, 173]], color: "#fbbf24", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 477, y: 75, kr: "리프레 (정거장)", en: "Leafre Town (من سفينة Orbis)", color: "#fbbf24", dx: -30, dy: -24 },
+            { num: 2, x: 369, y: 100, kr: "하늘 둥지 입구 (노만) → 하둥 2", en: "Entrance to Sky Nest (Norman) ← Sky Nest 1 → 2!", color: "#38bdf8", dx: -35, dy: 26 }
+          ]
+        },
+        {
+          title: "خريطة 3: طريق Red-Nose 2·3 & Treasure Island ☆ في Herb Town (WorldMap060)",
+          subtitle: "بالدولفين (10k من Aquarium) تنزل Herb Town وتمشي يسار على طول لحد Red-Nose 2 و 3!",
+          image: "assets/worldmaps/WorldMap060.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[458, 134], [498, 360], [339, 371], [238, 351], [173, 414], [143, 406], [118, 390]], color: "#fbbf24", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 498, y: 360, kr: "백초마을 (돌고래 10k)", en: "Herb Town (Dolphin من Aquarium)", color: "#38bdf8", dx: 20, dy: 28 },
+            { num: 2, x: 143, y: 406, kr: "빨간코 해적단 소굴 2 (보물섬 ☆)", en: "Red-Nose 2 + Treasure ☆ (Chaos!)", color: "#10b981", dx: 60, dy: -26 },
+            { num: 3, x: 118, y: 390, kr: "빨간코 해적단 소굴 3", en: "Red-Nose 3 (12 Captain!)", color: "#10b981", dx: -10, dy: -26 }
+          ]
+        }
+      ],
+      extraImages: [
+        { src: "assets/blog/552_1.png", caption: "1) طريق الخروج من شرق Ellinia لـ Evil Energy Forest 1 ← 2" },
+        { src: "assets/blog/552_2.png", caption: "2) مكان Dimension Door (차원의 문) في Evil Energy Forest 2 لقتال Grendel Clone!" },
+        { src: "assets/blog/848_1.jpg", caption: "3) الباب الخشبي في Sharp Cliff 2 فوق يمين المؤدي لـ Holy Ground!" },
+        { src: "assets/blog/868_5.png", caption: "مكان Norman في مدخل Sky Nest وانت طالع لـ Sky Nest 2" }
+      ],
+      routes: [
+        {
+          title: "خطوة بخطوة: التحول التالت عند Grendel Clone (Evil Forest 2) + Holy Ground",
+          summaryTime: "اتأكد إن معاك 2× Refined Dark Crystal + 45k تاكسي + All Cures!",
           steps: [
-            "Sky Nest 2 (하둥2): من Orbis Station رصيف <To Leafre> ← اخرج من Leafre البوابة اليمين فوق ← Minar Forest West Border ← Entrance to Sky Nest ← Sky Nest 1 ← **Sky Nest 2**!",
-            "Red-Nose Pirates 2·3: من Aquarium ادفع 10,000 ميزو للـ Dolphin يوصّلك رصيف Herb Town (أو انزل من Mu Lung) ← امشي يمين على طول توصل Red-Nose Pirate Den 1 → 2 → 3."
+            {
+              fromKr: "엘리니아 (동쪽 숲)", fromEn: "Ellinia (Robeira → Grendel)",
+              fromMinimap: "assets/maps/ellinia_minimap.png",
+              toMinimap: "assets/maps/sharp_cliff_1_minimap.png",
+              portalHint: "Evil Energy Forest 2 (Dimension Door — Magic Guard ON!)",
+              toKr: "사악한 기운의 숲 2 (검은 부적)", toEn: "Grendel Clone 90k HP → Black Charm",
+              text: "ابدأ عند **Robeira** في El Nath ← انزل لـ **Grendel** في Ellinia ← اخرج للـ **Evil Energy Forest 2** ← ادخل Dimension Door ← اقتل Grendel Clone وخد Black Charm ورجّعه لـ Grendel تاخد Necklace of Strength!"
+            },
+            {
+              fromKr: "엘나스 → 얼음골짜기 2", fromEn: "El Nath Bullet Taxi 45k",
+              fromMinimap: "assets/maps/el_nath_minimap.png",
+              toMinimap: "assets/maps/ice_valley_2_minimap.png",
+              portalHint: "Bullet Taxi (45k) ← حبل شمال فوق عند Jeff",
+              toKr: "날카로운 절벽 2 (설원의 성지)", toEn: "Sharp Cliff 2 → Holy Ground",
+              npcImg: "assets/npcs/danger_taxi.png", npcName: "Bullet Taxi 45k → Jeff",
+              text: "في El Nath اركب التاكسي بـ 45k لـ Ice Valley 2 ← اطلع عند Jeff ← كمل لـ Sharp Cliff 2 واضغط (↑) على الباب الخشبي فوق يمين ← سلّم Dark Crystal لـ Holy Stone واستعمل أداة الـ Quiz الـ 60 سؤال في موقعنا!"
+            },
+            {
+              fromKr: "리프레 / 아쿠아리움", fromEn: "Leafre / Aquarium",
+              fromMinimap: "assets/maps/leafre_minimap.png",
+              toMinimap: "assets/maps/sky_nest_2_minimap.png",
+              portalHint: "Leafre يمين فوق ← Sky Nest 2 | Dolphin 10k ← Red-Nose 2",
+              toKr: "하늘 둥지 2 / 빨코 2·3", toEn: "Sky Nest 2 & Red-Nose Pirates",
+              text: "لـ **Sky Nest 2 (ها둥2)**: من Leafre يمين فوق ← West Border ← Entrance to Sky Nest ← 1 ← **2**! ولـ **Red-Nose 2·3**: ادفع 10k للدولفين من Aquarium ينزلك Herb Town ← امشي يسار/يمين الكهوف لحد Den 2·3!"
+            }
           ]
         }
       ]
@@ -863,30 +1092,90 @@ window.IL_STAGES = [
       ]
     },
     travel: {
-      overview: "التنقل في Lv.85–120 بين Leafre، ماليزيا (Spinel)، Aqua Road (Squids)، و Corba (Temple of Time):",
-      worldMap: "assets/worldmaps/WorldMap166.png",
-      worldMapCaption: "خريطة ماليزيا (Spinel بـ 3,000 ميزو): Trend Zone Metropolis → Kampung Village → Fantasy Theme Park 3 → Spooky World",
+      overview: "التنقل في Lv.85–120 بالصور والأسهم: Leafre (Antelope Valley, Crossroad, Round Table ☆)، ماليزيا عبر Spinel (Baichrola & Gallopera)، قاع Aqua Road (Squids)، و Corba لـ Temple of Time!",
+      annotatedMaps: [
+        {
+          title: "خريطة 1: Leafre (WorldMap050) — Antelope Valley & Crossroad & Round Table ☆",
+          subtitle: "يمين/تحت لـ Forest of Crossroad (2.45M/hr!) و Valley of the Antelope (Ilbi!) و فوق يمين لـ Round Table ☆",
+          image: "assets/worldmaps/WorldMap050.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[477, 75], [369, 100], [352, 173], [454, 155]], color: "#a855f7", dashed: false },
+            { points: [[352, 173], [364, 238], [368, 297], [357, 354], [428, 394]], color: "#10b981", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 477, y: 75, kr: "리프레 (코르바 Lv.90+)", en: "Leafre (Corba يدخلك Temple of Time من 90+!)", color: "#fbbf24", dx: -30, dy: -24 },
+            { num: 2, x: 454, y: 155, kr: "불과 물의 전장 (원탁 ☆)", en: "Fire & Water → Round Table ☆ (Red Kentaurus!)", color: "#a855f7", dx: 40, dy: -20 },
+            { num: 3, x: 357, y: 354, kr: "숲의 갈림길 (숲갈)", en: "Forest: Crossroad (2.45M/hr بارتي!)", color: "#10b981", dx: -25, dy: 26 },
+            { num: 4, x: 428, y: 394, kr: "산양의 골짜기 (일비!)", en: "Valley of the Antelope (Ilbi + Daimon + Pinaka!)", color: "#10b981", dx: 55, dy: -24 }
+          ]
+        },
+        {
+          title: "خريطة 2: ماليزيا (WorldMap166) — عبر Spinel 3,000 ميزو لـ Baichrola & Gallopera!",
+          subtitle: "من Trend Zone يمين لـ Kampung (Ram لـ Targa) ثم انزل للـ Theme Park 3 و Spooky World Ent.",
+          image: "assets/worldmaps/WorldMap166.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[102, 246], [344, 136], [381, 113], [423, 108], [469, 110], [512, 128], [538, 161], [529, 253], [477, 271], [389, 275], [340, 307], [399, 355]], color: "#fbbf24", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 102, y: 246, kr: "트렌드 존 메트로폴리스", en: "Trend Zone (Spinel 3k)", color: "#fbbf24", dx: 45, dy: -26 },
+            { num: 2, x: 512, y: 128, kr: "캄풍 마을 (Ram)", en: "Kampung Village (5 كويستات Targa/Scarlion)", color: "#a855f7", dx: 0, dy: -24 },
+            { num: 3, x: 340, y: 307, kr: "판타지 테마파크 3", en: "Baichrola (Lv.87 — 뇌전 수리검!)", color: "#10b981", dx: -75, dy: 24 },
+            { num: 4, x: 399, y: 355, kr: "스푸키 월드 입구", en: "Gallopera (Lv.94 — GFA & 망지 10%!)", color: "#10b981", dx: 80, dy: 26 }
+          ]
+        },
+        {
+          title: "خريطة 3: قاع Aqua Road (WorldMap040) — طريق Squids في Deep Sea Gorge 2!",
+          subtitle: "من Orbis Tower للبحر ← Aquarium يمين تحت ← Gorge 1 ← 2 (Squids + كويست Nanuk GFA 10%!)",
+          image: "assets/worldmaps/WorldMap040.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[319, 188], [476, 179], [516, 251], [439, 249], [437, 319]], color: "#38bdf8", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 319, y: 188, kr: "아쿠아리움", en: "Aquarium Town (و Nanuk فوق شمال)", color: "#fbbf24", dx: -20, dy: -26 },
+            { num: 2, x: 437, y: 319, kr: "위험한 바다 협곡 2", en: "Deep Sea Gorge 2 (Squids 100–120!)", color: "#38bdf8", dx: -55, dy: 28 }
+          ]
+        }
+      ],
+      extraImages: [
+        { src: "assets/blog/1610_1.png", caption: "Spinel & Ram في Kampung Village بماليزيا" }
+      ],
       routes: [
         {
-          title: "طريق خرائط Leafre (Antelope Valley, Crossroad, Kentaurus)",
+          title: "مسارات Lv.85–120 بالخطوات والميني ماب (Leafre + ماليزيا + Squids + Corba)",
+          summaryTime: "احفظ الـ 3 طرق دول — هتقضي فيهم من 85 لحد 120!",
           steps: [
-            "من Orbis Station رصيف <To Leafre> توصل مدينة Leafre.",
-            "بوابة اليمين فوق: Minar Forest ← **Valley of the Antelope (산양의 골짜기)** (ومن أعلى شجرتها بتدخل Forest of the Priest في Lv.120!).",
-            "بوابة الشمال/تحت: **Forest of Crossroad (숲갈)** ← كمل للـ **Battlefield of Fire & Water** (مدخل Round Table ☆) و **Battlefield of Fire & Darkness (불어전 — بوابة Griffey)**."
-          ]
-        },
-        {
-          title: "طريق ماليزيا (Targa/Scarlion + Baichrola + Gallopera)",
-          steps: [
-            "من أي مدينة كلّم **Spinel (스피넬)** بـ 3,000 ميزو واختار ماليزيا ← توصل Trend Zone Metropolis.",
-            "امشي يمين على طول: Muddy Banks ← **Kampung Village** (فيها **Ram** أقصى اليمين للـ 5 كويستات) ← **Fantasy Theme Park 2 & 3 (Baichrola)** ← **Spooky World Entrance (Gallopera + Aldol)**."
-          ]
-        },
-        {
-          title: "طريق Squids (Aqua Road) و Temple of Time (Corba Lv.90+)",
-          steps: [
-            "Squids: من Orbis Tower انزل تحت 1F للبحر ← Aquarium (أو Dolphin من Herb Town بـ 10k) ← يمين/تحت لـ Deep Sea Gorge 1→2 ← **Dangerous Sea Gorge 2**.",
-            "Temple of Time: عند Lv.90+ كلّم **Corba (코르바)** في Leafre عشان يطيرك لمدخل Temple of Time وتبدأ كويستات الـ 999!"
+            {
+              fromKr: "리프레", fromEn: "Leafre",
+              fromMinimap: "assets/maps/leafre_minimap.png",
+              toMinimap: "assets/maps/valley_antelope_minimap.png",
+              portalHint: "يمين/تحت ← Minar Forest ← Antelope / Crossroad",
+              toKr: "산양의 골짜기 / 숲갈 / 원탁 ☆", toEn: "Antelope · Crossroad · Round Table ☆",
+              text: "من Leafre اخرج لـ **Forest of Crossroad (숲갈)** أو كمل للـ **Valley of the Antelope** (و من فوق تلاقي **Battlefield of Fire & Water** مدخل Round Table ☆)!"
+            },
+            {
+              fromKr: "أي مدينة (Spinel 3k)", fromEn: "Spinel → Malaysia",
+              fromMinimap: "assets/maps/malaysia_kampung_minimap.png",
+              toMinimap: "assets/maps/malaysia_spooky_ent_minimap.png",
+              portalHint: "يمين لـ Kampung ← انزل للـ Theme Park 3 ← Spooky",
+              toKr: "바이크롤라 (87) / 갤러페라 (94)", toEn: "Baichrola & Gallopera",
+              npcImg: "assets/npcs/spinel.png", npcName: "Spinel (بـ 3,000 ميزو)",
+              text: "كلم **Spinel** لـ ماليزيا ← امشي يمين عبر Muddy Banks (اعمل كويست Malek +10 Fame في 95!) ← Kampung (Ram) ← Theme Park 3 (`Baichrola`) ← Spooky World Ent. (`Gallopera`)!"
+            },
+            {
+              fromKr: "아쿠아리움 / 리프레", fromEn: "Aquarium & Leafre (Corba Lv.90+)",
+              fromMinimap: "assets/maps/aquarium_minimap.png",
+              toMinimap: "assets/maps/tot_three_doors_minimap.png",
+              portalHint: "تحت يمين Aquarium لـ Gorge 2 | Corba لـ ToT!",
+              toKr: "깊바협 2 / 시간의 신전", toEn: "Deep Sea Gorge 2 & Temple of Time",
+              npcImg: "assets/npcs/corba.png", npcName: "Corba (التنين في Leafre عند Lv.90+)",
+              text: "لـ **Squids**: اسبح من Aquarium يمين لتحت لـ Deep Sea Gorge 2 (ولم 150 Ink لكويست Nanuk Lv.95). ولـ **Temple of Time**: كلم **Corba** في محطة Leafre عند 90+ وابدأ الـ 999!"
+            }
           ]
         }
       ]
@@ -1033,25 +1322,78 @@ window.IL_STAGES = [
       ]
     },
     travel: {
-      overview: "طريق التحول الرابع (4th Job) للساحر عند Gritto في Forest of the Priest، والتنقل جوه Temple of Time و Neo Tokyo:",
-      worldMap: "assets/worldmaps/WorldMap080.png",
-      worldMapCaption: "Temple of Time: Memory Lane 1–5 → Road of Regrets 1–5 → Road to Oblivion 1–5 → Beyond Memory (☆)",
-      routes: [
+      overview: "طريق التحول الرابع (4th Job) المصوّر: ابدأ من Robeira في El Nath ← Antelope Valley ← شجرة Gritto ← Eos 44F/Tatamo + التنقل جوه Temple of Time (Regrets 3·4) & Neo Tokyo:",
+      annotatedMaps: [
         {
-          title: "طريق التحول الرابع للساحر (Arec/Robeira في El Nath → Gritto في Leafre!)",
-          steps: [
-            "1) **أهم تحذير (مقالة 1375):** متروحش Leafre علطول! ابدأ عند Lv.120 في El Nath Chief's Residence وكلم **Robeira (로베이라 — مدربة السحرة)** عشان تاخد خطاب التوصية!",
-            "2) سافر Leafre ← روح **Valley of the Antelope (산양의 골짜기)** ← اطلع أعلى الشجرة الخشب اللي فوق يمين (زي الصورة) واضغط (↑) عند الباب تدخل **Forest of the Priest (사제의 숲)**.",
-            "3) جوه كلم **Gritto (그리토 — مدرب السحرة الرابع)** وافتح كويست Hero's Potential.",
-            "4) الحل السريع (10M): روح Ludibrium Eos Tower 44F (مش 66F!) اشترى **Secret Spell Scroll** من Mirgel بـ 10,000,000 ميزو ← ارجع Leafre بدّله عند العمدة **Tatamo** بـ Heroic Pentagon + Heroic Star ← ارجع لـ **Gritto** ومبروك بقيت Arch Mage!",
-            "5) الحل المجاني (لو معاك بارتي): Manon في Blue Kentaurus Area → Manon's Forest (Heroic Pentagon)، و Griffey في Battlefield of Fire & Darkness → Griffey's Forest (Heroic Star)."
+          title: "خريطة 1: Leafre (WorldMap050) — طريق Valley of the Antelope → شجرة Gritto (4th Job)",
+          subtitle: "تحذير: لازم تكلم Robeira في El Nath الأول عند Lv.120 قبل ما تطلع الشجرة في Antelope Valley!",
+          image: "assets/worldmaps/WorldMap050.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[477, 75], [369, 100], [352, 173], [364, 238], [368, 297], [357, 354], [428, 394]], color: "#10b981", dashed: false },
+            { points: [[357, 354], [172, 167]], color: "#fbbf24", dashed: true }
+          ],
+          nodes: [
+            { num: 1, x: 477, y: 75, kr: "리프레 (타타모 & 코르바)", en: "Leafre (Tatamo 10M استبدال + Corba للـ ToT!)", color: "#fbbf24", dx: -30, dy: -24 },
+            { num: 2, x: 428, y: 394, kr: "산양의 골짜기 → 사제의 숲", en: "Valley Antelope (الشجرة فوق يمين) → Gritto!", color: "#10b981", dx: 55, dy: -24 },
+            { num: 3, x: 172, y: 167, kr: "남겨진 용의 둥지 (부활 ☆)", en: "Restoring Memory ☆ (Skelegons 30 غرفة!)", color: "#fbbf24", dx: 65, dy: -22 }
           ]
         },
         {
-          title: "التنقل في Neo Tokyo (من 27 نوفمبر) و Hidden Portals في Temple of Time",
+          title: "خريطة 2: Temple of Time (WorldMap080) — طريقك من Memory لـ Regrets 3·4 و Oblivion 1·2",
+          subtitle: "تأكد من Magic Accuracy ≥ 143 لـ Regrets 3 و استخدم البوابات السرية في الأدوار!",
+          image: "assets/worldmaps/WorldMap080.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[61, 400], [149, 320], [281, 274], [346, 286], [410, 289], [468, 317], [512, 275], [459, 255], [390, 238], [263, 193], [175, 187], [164, 143], [229, 113], [315, 134]], color: "#38bdf8", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 61, y: 400, kr: "시간의 신전 입구", en: "Entrance (من Corba)", color: "#fbbf24", dx: 65, dy: -16 },
+            { num: 2, x: 346, y: 286, kr: "추억의 길 1~5", en: "Memory Lane 1→5", color: "#a855f7", dx: 0, dy: 28 },
+            { num: 3, x: 390, y: 238, kr: "후회의 길 3·4 (명중 143!)", en: "Regrets 3·4 (Blizzard + Piece of Time + Red Craven)", color: "#38bdf8", dx: 0, dy: -26 },
+            { num: 4, x: 315, y: 134, kr: "망각의 길 1~2", en: "Oblivion 1–2 (ضعف ثلج!)", color: "#10b981", dx: -30, dy: -26 }
+          ]
+        }
+      ],
+      extraImages: [
+        { src: "assets/blog/1375_2.png", caption: "1) الفتحة السرية أعلى شجرة Valley of the Antelope المؤدية لـ Forest of the Priest (Gritto)" },
+        { src: "assets/blog/1375_3.png", caption: "2) Gritto جوه Forest of the Priest (مدرب الـ 4th Job للـ Arch Mage!)" },
+        { src: "assets/blog/1377_3.png", caption: "3) Mirgel في Eos Tower 44F (شراء Secret Spell Scroll بـ 10M — مش 66F!)" },
+        { src: "assets/blog/1377_4.png", caption: "4) العمدة Tatamo في Leafre (تحوّل Secret Spell Scroll إلى Heroic Pentagon & Star)" }
+      ],
+      routes: [
+        {
+          title: "خطوة بخطوة: التحول الرابع Arch Mage (Robeira → Gritto → Mirgel 44F → Tatamo → Gritto!)",
+          summaryTime: "أهم تنبيه: متنساش Robeira في El Nath الأول و Tatamo قبل الرجوع لـ Gritto!",
           steps: [
-            "خرائط Temple of Time الـ 4 أدوار ضخمة — استعمل دايماً الـ **Hidden Portals** في نص الدور 1 و 3 + Teleport عشان متفوتش ولا رسبون!",
-            "لـ **Neo Tokyo Part 1**: سافر بـ Spinel لـ Zipangu (Mushroom Shrine / 버섯신사) وكلم المرشد/Spinel بتاعت Neo Tokyo لدخول الخرائط الجديدة (Lv.132+)."
+            {
+              fromKr: "엘나스 장로의 관저 (로베이라)", fromEn: "El Nath Chief's Residence (Robeira)",
+              fromMinimap: "assets/maps/el_nath_minimap.png",
+              toMinimap: "assets/maps/valley_antelope_minimap.png",
+              portalHint: "خد التوصية من Robeira ← سافر Leafre ← Valley of Antelope",
+              toKr: "사제의 숲 (그리토)", toEn: "Forest of the Priest (Gritto)",
+              text: "1) اتأكد إن 151 SP للـ 3rd Job كلهم متوزعين (0 SP باقي) ← كلم **Robeira** في El Nath ← سافر Leafre ← ادخل Valley of the Antelope واطلع أعلى شجرة اليمين فوق ادخل **Forest of the Priest** وكلم **Gritto**!"
+            },
+            {
+              fromKr: "에오스 탑 44층 (미르겔)", fromEn: "Eos Tower 44F (Mirgel 10M)",
+              fromMinimap: "assets/maps/eos_44_minimap.png",
+              toMinimap: "assets/maps/leafre_minimap.png",
+              portalHint: "اشتري Secret Spell Scroll (10M) ← بدّل عند Tatamo",
+              toKr: "타타모 (리프레) → 그리토", toEn: "Tatamo → ارجع لـ Gritto!",
+              npcImg: "assets/npcs/tatamo.png", npcName: "Tatamo (عمدة Leafre) — استبدل عنده الأول!",
+              text: "2) انزل Ludibrium Eos Tower **44F** (استعمل Activation Scroll عند 41F!) اشتري Secret Spell Scroll من Mirgel بـ **10,000,000 ميزو** (أو اقتل Manon/Griffey) ← بدّلها عند **Tatamo** في Leafre ← ارجع لـ **Gritto** ومبروك بقيت **Arch Mage**!"
+            },
+            {
+              fromKr: "시간의 신전 / 쇼와", fromEn: "Temple of Time / Mushroom Shrine",
+              fromMinimap: "assets/maps/tot_regrets_3_minimap.png",
+              toMinimap: "assets/maps/showa_minimap.png",
+              portalHint: "Hidden Portals (ToT) / Spinel → Zipangu (Neo Tokyo 1)",
+              toKr: "후3·4 / 망1·2 / 네오도쿄", toEn: "Regrets 3·4 · Oblivion 1·2 · Neo Tokyo",
+              npcImg: "assets/npcs/spinel.png", npcName: "Spinel → Zipangu لـ Neo Tokyo Part 1 (27 نوفمبر)",
+              text: "في Temple of Time استعمل الـ **Hidden Portals** في نص الدور 1 و 3 لتتخطى الممرات الضخمة. ولـ **Neo Tokyo Part 1** (للبوسات والـ Silver Coins فقط): كلم Spinel روح Zipangu (Mushroom Shrine)!"
+            }
           ]
         }
       ]
@@ -1062,7 +1404,7 @@ window.IL_STAGES = [
         { slot: "Staff/Wand Lv.108–110", name: "Dragon Wand (110 LUK) / Dragon Staff (113 LUK)", icon: "assets/items/staff_dragon.png", desc: "أقوى أسلحة قابلة للتداول (Tradeable) قبل Reverse Aeas Hand — بس انتبه لـ +113 LUK." },
         { slot: "Overall & Gear Lv.100–120", name: "Gyeonrangpo → Baruna/Vajra + Siar + Var Shoes", icon: "assets/items/overall_blue_baruna.png", desc: "طقم Lv.120 النهائي للمشي مع Reverse Staff." },
         { slot: "Pendants (2 Slots!)", name: "Horntail Necklace (+22) + Mark of Naricain (+5)", icon: "assets/items/pendant_horntail.png", desc: "بعد باتش 27 أكتوبر الاتنين مع بعض يدوك +27 All Stats وماتريال M.ATT عظيم!" },
-        { slot: "4th Job Books", name: "Blizzard 20/30 · Chain Lightning 20/30 · Infinity · MW 20", icon: "assets/items/magic_rock.png", desc: "في 2.0 الـ Mastery Books بتتداول مرة واحدة (1-time trade) — افتح السكيل الأساسي لنوع لعبك الأول!" }
+        { slot: "4th Job Books", name: "Blizzard 20/30 · Chain Lightning 20/30 · Infinity · MW 20", icon: "assets/items/mastery_book.png", desc: "في 2.0 الـ Mastery Books بتتداول مرة واحدة (1-time trade) — افتح السكيل الأساسي لنوع لعبك الأول!" }
       ]
     },
     questIds: ["q-4th-job-archmage", "q-4th-mage-skills", "q-tot-roadclear"]
@@ -1167,22 +1509,60 @@ window.IL_STAGES = [
       ]
     },
     travel: {
-      overview: "ازاي تدخل Beyond Memory (☆) من Oblivion 4، وتتأكد من مسارات End-Game Bosses و Temple of Time:",
-      worldMap: "assets/worldmaps/WorldMap080.png",
-      worldMapCaption: "Temple of Time: طريقك للـ Lv.200 من Oblivion 1 → 2 → 3 → 4 (مدخل Beyond Memory ☆) → 5 (Lyka)",
-      routes: [
+      overview: "ازاي تدخل Beyond Memory (☆) من Oblivion 4، وتتأكد من أسرع مسارات Temple of Time & Deep Sea Gorge 2 للـ Lv.200:",
+      annotatedMaps: [
         {
-          title: "دخول Beyond Memory (☆) في Road to Oblivion 4",
-          steps: [
-            "بعد ما تخلص كويستات الـ 999 في Memory Lane 1–5 و Road of Regrets 1–5 و Oblivion 1–3، ادخل **Road to Oblivion 4**.",
-            "جوه Oblivion 4 تلاقي بوابة الـ Minidungeon **Beyond Memory (기억이 닿지 않는 곳 ☆)** — بتديك غرفة خاصة للـ Party أو Solo من غير خناقة على المكان!"
+          title: "خريطة End-Game (WorldMap080) — طريقك للـ Lv.200 في Oblivion 2 · 4 · Beyond Memory ☆ · 5 (Lyka!)",
+          subtitle: "شرط Oblivion 4 هو 172 Magic Accuracy! وبوابة Beyond Memory ☆ جوه Oblivion 4 تديك Instance خاص بدون زحمة!",
+          image: "assets/worldmaps/WorldMap080.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[315, 134], [396, 141], [449, 167], [512, 165]], color: "#10b981", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 315, y: 134, kr: "망각의 길 1~2", en: "Oblivion 1–2 (ضعف ثلج + Piece of Time)", color: "#38bdf8", dx: -35, dy: -26 },
+            { num: 2, x: 449, y: 167, kr: "망각의 길 4 (기억이 닿지 않는 곳 ☆)", en: "Oblivion 4 (172 Acc!) & مدخل Beyond Memory ☆", color: "#10b981", dx: 20, dy: 28 },
+            { num: 3, x: 512, y: 165, kr: "망각의 길 5 (라이카 Boss)", en: "Oblivion 5 (Lyka Boss — Chaos 60%!)", color: "#fbbf24", dx: 45, dy: -22 }
           ]
         },
         {
-          title: "الرحلة السريعة لـ Temple of Time و Deep Sea Gorge 2",
+          title: "خريطة 2: Aqua Road (WorldMap040) — بديل Big Bang 20 + 940 M.ATT في Deep Sea Gorge 2",
+          subtitle: "من Aquarium يمين لتحت توصل Deep Sea Gorge 2 (بارتي Gobies & Bonefish بأقل صرف MP!)",
+          image: "assets/worldmaps/WorldMap040.png",
+          width: 640,
+          height: 470,
+          paths: [
+            { points: [[319, 188], [476, 179], [516, 251], [439, 249], [437, 319]], color: "#38bdf8", dashed: false }
+          ],
+          nodes: [
+            { num: 1, x: 319, y: 188, kr: "아쿠아리움", en: "Aquarium Town", color: "#fbbf24", dx: -20, dy: -26 },
+            { num: 2, x: 437, y: 319, kr: "위험한 바다 협곡 2 (깊바협2)", en: "Deep Sea Gorge 2 (Big Bang 20 + 940 M.ATT!)", color: "#38bdf8", dx: -55, dy: 28 }
+          ]
+        }
+      ],
+      routes: [
+        {
+          title: "دخول Beyond Memory (☆) من Oblivion 4 + اختصار Teleport Rock & Deep Sea Gorge 2",
+          summaryTime: "أنتهى مشوار الـ 999 هنا — افتح Teleport Rock و Mystic Door!",
           steps: [
-            "خليك دايماً شايل **High-Efficiency Teleport Rock** أو صاحب معاك Priest بـ Mystic Door في Oblivion 2·4 (مش هيشتغلوا غير لما تخلص الـ 999!).",
-            "لـ Deep Sea Gorge 2: اسبح من Aquarium يمين/تحت في دقيقتين بالـ Speed Gear والـ Swim/Mount."
+            {
+              fromKr: "망각의 길 1~3", fromEn: "Oblivion 1–3 (بعد الـ 999)",
+              fromMinimap: "assets/maps/tot_oblivion_1_minimap.png",
+              toMinimap: "assets/maps/tot_oblivion_4_minimap.png",
+              portalHint: "بوابة Beyond Memory ☆ جوه Oblivion 4",
+              toKr: "망각의 길 4 / 기억이 닿지 않는 곳 ☆", toEn: "Oblivion 4 & Beyond Memory ☆",
+              npcImg: "assets/npcs/corba.png", npcName: "Corba / Priest Mystic Door / Teleport Rock",
+              text: "بعد ما تخلص الـ 999 في Oblivion 1–3 وتجيب 172 Magic Acc، ادخل **Oblivion 4** (أو بوابة **Beyond Memory ☆** الخاصة اللي جواها) واعمل Blizzard Solo/Leech لحد Lv.200!"
+            },
+            {
+              fromKr: "아쿠아리움", fromEn: "Aquarium Town",
+              fromMinimap: "assets/maps/aquarium_minimap.png",
+              toMinimap: "assets/maps/dangerous_gorge_2_minimap.png",
+              portalHint: "يمين تحت East Sea ← Gorge 1 → 2 (بسرعة تحت المية)",
+              toKr: "위험한 바다 협곡 2 (깊바협2)", toEn: "Deep Sea Gorge 2 (Big Bang 20)",
+              text: "لـ **깊바협2**: البس Speed Gear واسبح من Aquarium يمين لتحت لحد Deep Sea Gorge 2 واستمتع بالبارتي لو معاك **Big Bang 20 + 940 M.ATT**!"
+            }
           ]
         }
       ]

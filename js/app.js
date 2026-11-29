@@ -131,6 +131,177 @@
     `;
   }
 
+  let wmUid = 0;
+
+  function buildWorldMapSvgOverlay(wm, idPrefix) {
+    const W = wm.width || 640;
+    const H = wm.height || 470;
+    const paths = wm.paths || [];
+    const nodes = wm.nodes || [];
+
+    const defsHtml = paths
+      .map((p, idx) => {
+        const c = p.color || "#38bdf8";
+        return `
+          <marker id="wm-arrow-${idPrefix}-${idx}" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${esc(c)}" stroke="#070b14" stroke-width="1.2" />
+          </marker>
+        `;
+      })
+      .join("");
+
+    const linesHtml = paths
+      .map((p, idx) => {
+        const pts = (p.points || []).map((pt) => `${pt[0]},${pt[1]}`).join(" ");
+        const c = p.color || "#38bdf8";
+        const dash = p.dashed ? 'stroke-dasharray="7 5"' : "";
+        return `
+          <polyline points="${pts}" fill="none" stroke="rgba(6, 10, 18, 0.9)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" ${dash} />
+          <polyline points="${pts}" fill="none" stroke="${esc(c)}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" ${dash} marker-end="url(#wm-arrow-${idPrefix}-${idx})" />
+        `;
+      })
+      .join("");
+
+    const nodesHtml = nodes
+      .map((n) => {
+        const c = n.color || "#fbbf24";
+        const label = `${n.num}. ${n.kr}`;
+        const pillW = Math.min(225, Math.max(82, label.length * 8.6 + 20));
+        const pillH = 22;
+        const rawCx = n.x + (n.dx || 0);
+        const rawCy = n.y + (n.dy !== undefined ? n.dy : -26);
+        const rx = Math.max(6, Math.min(W - pillW - 6, rawCx - pillW / 2));
+        const ry = Math.max(6, Math.min(H - pillH - 6, rawCy - pillH / 2));
+        const lx = rx + pillW / 2;
+        const ly = ry + pillH / 2;
+
+        return `
+          <line x1="${n.x}" y1="${n.y}" x2="${lx}" y2="${ly}" stroke="${esc(c)}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.85" />
+          <circle cx="${n.x}" cy="${n.y}" r="12" fill="rgba(7,11,20,0.88)" stroke="${esc(c)}" stroke-width="2.5" />
+          <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="11.5" font-weight="900">${esc(n.num)}</text>
+          <rect x="${rx}" y="${ry}" width="${pillW}" height="${pillH}" rx="6" fill="rgba(7, 11, 20, 0.94)" stroke="${esc(c)}" stroke-width="1.6" />
+          <text x="${lx}" y="${ry + 15}" text-anchor="middle" fill="#fde68a" font-family="Cairo, sans-serif" font-size="11" font-weight="800">${esc(label)}</text>
+        `;
+      })
+      .join("");
+
+    return `
+      <svg class="wm-overlay-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+        <defs>${defsHtml}</defs>
+        ${linesHtml}
+        ${nodesHtml}
+      </svg>
+    `;
+  }
+
+  function renderAnnotatedWorldMap(wm) {
+    wmUid += 1;
+    const svgHtml = buildWorldMapSvgOverlay(wm, wmUid);
+    const legendHtml = (wm.nodes || [])
+      .map(
+        (n) => `
+      <div class="wm-legend-item">
+        <span class="wm-node-dot" style="background:${esc(n.color || "#fbbf24")};">${esc(n.num)}</span>
+        <div class="wm-legend-text">
+          <span class="wm-kr-big">${esc(n.kr)}</span>
+          <span class="wm-sub">${esc(n.en)}</span>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+
+    return `
+      <div class="wm-annotated-card">
+        <div class="wm-annotated-head">
+          <div>
+            <h3>🗺️ ${esc(wm.title)}</h3>
+            ${wm.subtitle ? `<p style="margin:2px 0 0;font-size:0.86rem;color:var(--text-muted);">${esc(wm.subtitle)}</p>` : ""}
+          </div>
+          <span class="map-badge badge-primary">اضغط على الخريطة للتكبير بالأسهم</span>
+        </div>
+        <div class="wm-canvas-wrap" data-wm-title="${esc(wm.title)}" data-wm-sub="${esc(wm.subtitle || "")}">
+          <img src="${esc(wm.image)}" alt="${esc(wm.title)}" />
+          ${svgHtml}
+          <span class="wm-zoom-hint">🔍 تكبير الخريطة والخطوط</span>
+        </div>
+        <div class="wm-legend-grid">${legendHtml}</div>
+      </div>
+    `;
+  }
+
+  function renderDetailedRoutes(routes) {
+    if (!routes || !routes.length) return "";
+    return routes
+      .map(
+        (route) => `
+      <div class="route-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <h4 style="margin:0;color:var(--gold);font-size:1.02rem;">📍 ${esc(route.title)}</h4>
+          ${route.summaryTime ? `<span class="q-tag q-must">${esc(route.summaryTime)}</span>` : ""}
+        </div>
+        <div class="route-steps">
+          ${(route.steps || [])
+            .map((st, idx) => {
+              if (typeof st === "string") {
+                return `
+                  <div class="route-step">
+                    <span class="step-num">${idx + 1}</span>
+                    <div>${rich(st)}</div>
+                  </div>
+                `;
+              }
+              return `
+                <div class="route-step">
+                  <span class="step-num">${idx + 1}</span>
+                  <div style="flex:1;">
+                    <div class="route-transition-bar">
+                      <span class="map-name-chip">${esc(st.fromKr)} (${esc(st.fromEn)})</span>
+                      <span class="portal-dir-pill">◀ ${esc(st.portalHint)} ◀</span>
+                      <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
+                    </div>
+                    <div>${rich(st.text)}</div>
+                    ${
+                      st.npcImg
+                        ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.77rem;color:var(--text-muted);">اضغط على الشخصية أو ادخل البوابة</span></div></div>`
+                        : ""
+                    }
+                    ${
+                      st.fromMinimap || st.toMinimap
+                        ? `
+                          <div class="step-minimap-pair">
+                            ${
+                              st.fromMinimap
+                                ? `<div class="mini-map-thumb" data-src="${esc(st.fromMinimap)}" data-title="خريطة الانطلاق: ${esc(st.fromKr)}" data-caption="${esc(st.fromEn)} — اضغط للتكبير"><img src="${esc(st.fromMinimap)}" alt="${esc(st.fromEn)}" /><span>من: ${esc(st.fromKr)} 🔍</span></div>`
+                                : ""
+                            }
+                            <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
+                            ${
+                              st.toMinimap
+                                ? `<div class="mini-map-thumb" data-src="${esc(st.toMinimap)}" data-title="الخريطة التالية: ${esc(st.toKr)}" data-caption="${esc(st.toEn)} — اضغط للتكبير"><img src="${esc(st.toMinimap)}" alt="${esc(st.toEn)}" /><span>إلى: ${esc(st.toKr)} 🔍</span></div>`
+                                : ""
+                            }
+                          </div>
+                        `
+                        : ""
+                    }
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+        ${
+          route.screenshot
+            ? `<div style="margin-top:10px;">${renderFigure(route.screenshot, route.screenshotCaption || route.title, route.title, route.title)}</div>`
+            : ""
+        }
+      </div>
+    `
+      )
+      .join("");
+  }
+
   // =========================================================================
   // HEADER META 2.0 + STAGE STEPPER + STAGE CARD
   // =========================================================================
@@ -315,7 +486,7 @@
             ${
               sp.expensiveDrops && sp.expensiveDrops.length
                 ? `<div class="drops-showcase">
-                    <div class="drops-showcase-title">💰 أشهر الدروبات الغالية في المكان ده:</div>
+                    <div class="drops-showcase-title">💰 الدروبات الغالية فقط (الجاكبوت) في الخريطة دي:</div>
                     <div class="drops-grid">
                       ${sp.expensiveDrops
                         .map(
@@ -398,35 +569,27 @@
 
   function renderStageSubtabTravel(stage) {
     const t = stage.travel || {};
-    const routesHtml = (t.routes || [])
-      .map(
-        (r) => `
-      <div class="route-card">
-        <h4 style="margin:0 0 8px;color:var(--gold);">${esc(r.title)}</h4>
-        <div class="route-steps">
-          ${(r.steps || [])
-            .map(
-              (s, i) => `
-            <div class="route-step">
-              <span class="step-num">${i + 1}</span>
-              <div>${rich(s)}</div>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-    `
-      )
-      .join("");
+    const annotatedHtml = (t.annotatedMaps || []).map((wm) => renderAnnotatedWorldMap(wm)).join("");
+    const fallbackMapHtml =
+      !annotatedHtml && t.worldMap
+        ? `<div style="margin:12px 0 18px;">${renderFigure(t.worldMap, t.worldMapCaption || t.overview, "WorldMap", stage.shortTitle)}</div>`
+        : "";
+    const extraHtml =
+      t.extraImages && t.extraImages.length
+        ? `<div class="grid-2" style="margin:12px 0 16px;gap:12px;">
+            ${t.extraImages.map((img) => renderFigure(img.src, img.caption, img.caption, stage.shortTitle)).join("")}
+          </div>`
+        : "";
 
     return `
       <div class="callout callout-info">
-        <strong>🧭 مسار التنقل في المرحلة دي:</strong>
+        <strong>🧭 مسار التنقل المصوّر في المرحلة دي (اضغط على الخريطة أو الميني ماب للتكبير):</strong>
         <div>${rich(t.overview)}</div>
       </div>
-      ${t.worldMap ? `<div style="margin:12px 0 18px;">${renderFigure(t.worldMap, t.worldMapCaption || t.overview, "WorldMap", stage.shortTitle)}</div>` : ""}
-      ${routesHtml}
+      ${annotatedHtml}
+      ${fallbackMapHtml}
+      ${extraHtml}
+      ${renderDetailedRoutes(t.routes || [])}
     `;
   }
 
@@ -549,8 +712,13 @@
         reg.region,
         reg.krRegion,
         reg.worldMapCaption,
+        ...(reg.annotatedMaps || []).flatMap((wm) => [wm.title, wm.subtitle, ...(wm.nodes || []).flatMap((n) => [n.kr, n.en])]),
         ...(reg.extraImages || []).map((x) => x.caption),
-        ...(reg.routes || []).flatMap((r) => [r.title, ...(r.steps || [])])
+        ...(reg.routes || []).flatMap((r) => [
+          r.title,
+          r.summaryTime || "",
+          ...(r.steps || []).map((s) => (typeof s === "string" ? s : `${s.fromKr} ${s.fromEn} ${s.portalHint} ${s.toKr} ${s.toEn} ${s.text}`))
+        ])
       ]
         .join(" ")
         .toLowerCase();
@@ -563,42 +731,28 @@
 
     const cardsHtml = filtered.length
       ? filtered
-          .map(
-            (reg) => `
-          <div class="panel-box" id="${esc(reg.id)}">
-            <h3>🗺️ ${esc(reg.region)} <span class="kr-tag">${esc(reg.krRegion)}</span></h3>
-            ${reg.worldMap ? `<div style="margin-bottom:14px;">${renderFigure(reg.worldMap, reg.worldMapCaption || reg.region, reg.region, reg.region)}</div>` : ""}
-            ${
-              reg.extraImages && reg.extraImages.length
-                ? `<div class="grid-2" style="margin-bottom:14px;gap:12px;">
-                    ${reg.extraImages.map((img) => renderFigure(img.src, img.caption, img.caption, reg.region)).join("")}
-                  </div>`
-                : ""
-            }
-            ${(reg.routes || [])
-              .map(
-                (r) => `
-              <div class="route-card" style="margin-bottom:10px;">
-                <h4 style="margin:0 0 8px;color:var(--gold);">${esc(r.title)}</h4>
-                <div class="route-steps">
-                  ${(r.steps || [])
-                    .map(
-                      (s, idx) => `
-                    <div class="route-step">
-                      <span class="step-num">${idx + 1}</span>
-                      <div>${rich(s)}</div>
-                    </div>
-                  `
-                    )
-                    .join("")}
-                </div>
+          .map((reg) => {
+            const annotatedHtml = (reg.annotatedMaps || []).map((wm) => renderAnnotatedWorldMap(wm)).join("");
+            const fallbackMap =
+              !annotatedHtml && reg.worldMap
+                ? `<div style="margin-bottom:14px;">${renderFigure(reg.worldMap, reg.worldMapCaption || reg.region, reg.region, reg.region)}</div>`
+                : "";
+            return `
+              <div class="panel-box" id="${esc(reg.id)}">
+                <h3>🗺️ ${esc(reg.region)} <span class="kr-tag">${esc(reg.krRegion)}</span></h3>
+                ${annotatedHtml}
+                ${fallbackMap}
+                ${
+                  reg.extraImages && reg.extraImages.length
+                    ? `<div class="grid-2" style="margin-bottom:14px;gap:12px;">
+                        ${reg.extraImages.map((img) => renderFigure(img.src, img.caption, img.caption, reg.region)).join("")}
+                      </div>`
+                    : ""
+                }
+                ${renderDetailedRoutes(reg.routes || [])}
               </div>
-            `
-              )
-              .join("")}
-          </div>
-        `
-          )
+            `;
+          })
           .join("")
       : '<div class="callout callout-warn">مفيش خريطة أو طريق مطابق لبحثك! جرب تبحث بكلمة زي: Orbis أو Elmos أو 44F أو Spinel أو Tot أو Leafre.</div>';
 
@@ -1352,19 +1506,45 @@
 
   function openLightbox(src, title, caption) {
     const modal = document.getElementById("lightboxModal");
-    const img = document.getElementById("lightboxImg");
+    const host = document.getElementById("lightboxVisualHost");
     const titleEl = document.getElementById("lightboxTitle");
     const capEl = document.getElementById("lightboxCaption");
-    if (!modal || !img) return;
-    img.src = src;
-    img.alt = title || caption || "";
+    if (!modal || !host) return;
+    host.innerHTML = `<img class="lightbox-plain-img" src="${esc(src)}" alt="${esc(caption || title || "")}" />`;
     if (titleEl) titleEl.textContent = title || "معاينة الصورة";
     if (capEl) capEl.textContent = caption || "";
     modal.hidden = false;
   }
 
+  function openAnnotatedMapLightbox(canvasWrapEl) {
+    const modal = document.getElementById("lightboxModal");
+    const host = document.getElementById("lightboxVisualHost");
+    const titleEl = document.getElementById("lightboxTitle");
+    const capEl = document.getElementById("lightboxCaption");
+    if (!modal || !host) return;
+
+    const cloneWrap = canvasWrapEl.cloneNode(true);
+    const zoomHint = cloneWrap.querySelector(".wm-zoom-hint");
+    if (zoomHint) zoomHint.remove();
+
+    host.innerHTML = "";
+    host.appendChild(cloneWrap);
+
+    const card = canvasWrapEl.closest(".wm-annotated-card");
+    const legend = card?.querySelector(".wm-legend-grid");
+    if (legend) {
+      host.appendChild(legend.cloneNode(true));
+    }
+
+    if (titleEl) titleEl.textContent = canvasWrapEl.dataset.wmTitle || "خريطة العالم والطريق";
+    if (capEl) capEl.textContent = canvasWrapEl.dataset.wmSub || "";
+    modal.hidden = false;
+  }
+
   function closeLightbox() {
     const modal = document.getElementById("lightboxModal");
+    const host = document.getElementById("lightboxVisualHost");
+    if (host) host.innerHTML = "";
     if (modal) modal.hidden = true;
   }
 
@@ -1390,6 +1570,19 @@
 
     // Global delegated clicks
     document.body.addEventListener("click", (e) => {
+      const wmCanvas = e.target.closest(".wm-canvas-wrap");
+      if (wmCanvas && !wmCanvas.closest("#lightboxVisualHost")) {
+        openAnnotatedMapLightbox(wmCanvas);
+        return;
+      }
+
+      const miniThumb = e.target.closest(".mini-map-thumb");
+      if (miniThumb) {
+        const src = miniThumb.dataset.src || miniThumb.querySelector("img")?.getAttribute("src");
+        if (src) openLightbox(src, miniThumb.dataset.title, miniThumb.dataset.caption);
+        return;
+      }
+
       const fig = e.target.closest(".zoomable-figure");
       if (fig) {
         openLightbox(fig.dataset.src, fig.dataset.title, fig.dataset.caption);

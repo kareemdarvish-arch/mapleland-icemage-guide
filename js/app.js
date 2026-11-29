@@ -9,6 +9,7 @@
   const TRAVEL_ATLAS = window.IL_TRAVEL_ATLAS || [];
   const GEAR_DATA = window.IL_GEAR_DATA || {};
   const QUESTS = window.IL_QUESTS || [];
+  const MAP_ROUTES = window.IL_MAP_ROUTES || {};
   const CHARLIE_TABLE = window.IL_CHARLIE_TABLE || [];
   const FAME_SUMMARY = window.IL_FAME_SUMMARY || [];
   const TOOLS_DATA = window.IL_TOOLS_DATA || {};
@@ -230,6 +231,63 @@
     `;
   }
 
+  function renderRouteStepsHtml(steps) {
+    if (!steps || !steps.length) return "";
+    return `
+      <div class="route-steps">
+        ${steps
+          .map((st, idx) => {
+            if (typeof st === "string") {
+              return `
+                <div class="route-step">
+                  <span class="step-num">${idx + 1}</span>
+                  <div>${rich(st)}</div>
+                </div>
+              `;
+            }
+            return `
+              <div class="route-step">
+                <span class="step-num">${idx + 1}</span>
+                <div style="flex:1;min-width:0;">
+                  <div class="route-transition-bar">
+                    <span class="map-name-chip">${esc(st.fromKr)} (${esc(st.fromEn)})</span>
+                    <span class="portal-dir-pill">◀ ${esc(st.portalHint)} ◀</span>
+                    <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
+                  </div>
+                  <div>${rich(st.text)}</div>
+                  ${
+                    st.npcImg
+                      ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.77rem;color:var(--text-muted);">اضغط على الشخصية أو ادخل البوابة</span></div></div>`
+                      : ""
+                  }
+                  ${
+                    st.fromMinimap || st.toMinimap
+                      ? `
+                        <div class="step-minimap-pair">
+                          ${
+                            st.fromMinimap
+                              ? `<div class="mini-map-thumb" data-src="${esc(st.fromMinimap)}" data-title="خريطة الانطلاق: ${esc(st.fromKr)}" data-caption="${esc(st.fromEn)} — اضغط للتكبير"><img src="${esc(st.fromMinimap)}" alt="${esc(st.fromEn)}" /><span>من: ${esc(st.fromKr)} 🔍</span></div>`
+                              : ""
+                          }
+                          <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
+                          ${
+                            st.toMinimap
+                              ? `<div class="mini-map-thumb" data-src="${esc(st.toMinimap)}" data-title="الخريطة التالية: ${esc(st.toKr)}" data-caption="${esc(st.toEn)} — اضغط للتكبير"><img src="${esc(st.toMinimap)}" alt="${esc(st.toEn)}" /><span>إلى: ${esc(st.toKr)} 🔍</span></div>`
+                              : ""
+                          }
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
   function renderDetailedRoutes(routes) {
     if (!routes || !routes.length) return "";
     return routes
@@ -240,57 +298,7 @@
           <h4 style="margin:0;color:var(--gold);font-size:1.02rem;">📍 ${esc(route.title)}</h4>
           ${route.summaryTime ? `<span class="q-tag q-must">${esc(route.summaryTime)}</span>` : ""}
         </div>
-        <div class="route-steps">
-          ${(route.steps || [])
-            .map((st, idx) => {
-              if (typeof st === "string") {
-                return `
-                  <div class="route-step">
-                    <span class="step-num">${idx + 1}</span>
-                    <div>${rich(st)}</div>
-                  </div>
-                `;
-              }
-              return `
-                <div class="route-step">
-                  <span class="step-num">${idx + 1}</span>
-                  <div style="flex:1;">
-                    <div class="route-transition-bar">
-                      <span class="map-name-chip">${esc(st.fromKr)} (${esc(st.fromEn)})</span>
-                      <span class="portal-dir-pill">◀ ${esc(st.portalHint)} ◀</span>
-                      <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
-                    </div>
-                    <div>${rich(st.text)}</div>
-                    ${
-                      st.npcImg
-                        ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.77rem;color:var(--text-muted);">اضغط على الشخصية أو ادخل البوابة</span></div></div>`
-                        : ""
-                    }
-                    ${
-                      st.fromMinimap || st.toMinimap
-                        ? `
-                          <div class="step-minimap-pair">
-                            ${
-                              st.fromMinimap
-                                ? `<div class="mini-map-thumb" data-src="${esc(st.fromMinimap)}" data-title="خريطة الانطلاق: ${esc(st.fromKr)}" data-caption="${esc(st.fromEn)} — اضغط للتكبير"><img src="${esc(st.fromMinimap)}" alt="${esc(st.fromEn)}" /><span>من: ${esc(st.fromKr)} 🔍</span></div>`
-                                : ""
-                            }
-                            <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
-                            ${
-                              st.toMinimap
-                                ? `<div class="mini-map-thumb" data-src="${esc(st.toMinimap)}" data-title="الخريطة التالية: ${esc(st.toKr)}" data-caption="${esc(st.toEn)} — اضغط للتكبير"><img src="${esc(st.toMinimap)}" alt="${esc(st.toEn)}" /><span>إلى: ${esc(st.toKr)} 🔍</span></div>`
-                                : ""
-                            }
-                          </div>
-                        `
-                        : ""
-                    }
-                  </div>
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
+        ${renderRouteStepsHtml(route.steps || [])}
         ${
           route.screenshot
             ? `<div style="margin-top:10px;">${renderFigure(route.screenshot, route.screenshotCaption || route.title, route.title, route.title)}</div>`
@@ -454,16 +462,43 @@
     `;
   }
 
+  function renderMapRouteGuide(routeGuide) {
+    if (!routeGuide) return "";
+    const wmHtml = routeGuide.worldMap
+      ? `<div style="margin-top:10px;">${renderFigure(routeGuide.worldMap, routeGuide.worldMapCaption || routeGuide.fromWhere, "WorldMap", routeGuide.fromWhere)}</div>`
+      : "";
+    const extraHtml = routeGuide.extraShot
+      ? `<div style="margin-top:10px;">${renderFigure(routeGuide.extraShot, routeGuide.extraCaption || routeGuide.fromWhere, routeGuide.fromWhere, routeGuide.fromWhere)}</div>`
+      : "";
+    return `
+      <details open class="map-route-details">
+        <summary class="map-route-summary">
+          <div class="map-route-title-wrap">
+            <span class="map-route-kicker">🧭 الطريق التفصيلي لهنا من المكان اللي انت فيه حالياً (بالصور):</span>
+            <strong>${esc(routeGuide.fromWhere)}</strong>
+          </div>
+          ${routeGuide.timeNote ? `<span class="q-tag q-must">${esc(routeGuide.timeNote)}</span>` : ""}
+        </summary>
+        <div class="map-route-body">
+          ${renderRouteStepsHtml(routeGuide.steps || [])}
+          ${wmHtml}
+          ${extraHtml}
+        </div>
+      </details>
+    `;
+  }
+
   function renderStageSubtabMaps(stage) {
     const m = stage.maps || {};
     const spots = m.huntingSpots || [];
     const minis = m.minidungeons || [];
 
     const spotsHtml = spots
-      .map((sp) => {
+      .map((sp, spIdx) => {
         const badgeCls =
           sp.badgeType === "mini" ? "badge-mini" : sp.badgeType === "party" ? "badge-party" : "badge-primary";
         const mediaCls = sp.render && sp.minimap ? "two-col" : "";
+        const routeGuide = sp.routeGuide || MAP_ROUTES[`${stage.id}#${spIdx}`];
         return `
         <div class="map-card">
           <div class="map-card-head">
@@ -509,6 +544,7 @@
                 : ""
             }
             <div style="margin-top:6px;"><strong>💡 ليه الساحر بيتألق هنا؟</strong> ${rich(sp.why)}</div>
+            ${renderMapRouteGuide(routeGuide)}
             <div class="callout callout-tip" style="margin:10px 0 0;padding:8px 11px;">
               <strong>🚦 إشارة النقل للخريطة اللي بعدها:</strong>
               <div>${rich(sp.moveSignal)}</div>
@@ -643,6 +679,10 @@
     if (!container || !STAGES.length) return;
     const stage = STAGES[state.stageIdx] || STAGES[0];
 
+    if (!SUBTABS.some((t) => t.id === state.subtab)) {
+      state.subtab = "build";
+    }
+
     const subtabsHtml = SUBTABS.map(
       (t) => `
       <button type="button" class="subtab-btn ${t.id === state.subtab ? "active" : ""}" data-subtab="${t.id}">
@@ -685,7 +725,7 @@
       <div class="subtabs-bar" role="tablist">
         ${subtabsHtml}
       </div>
-      <div class="subtab-panel active">
+      <div class="subtab-panel active" style="display:block;">
         ${bodyHtml}
       </div>
       <div class="stage-footer-nav">

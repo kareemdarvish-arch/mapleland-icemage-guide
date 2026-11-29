@@ -462,8 +462,11 @@ a:hover {
   border-color: var(--ice);
 }
 
-.subtab-panel {
-  display: block;
+.subtab-panel,
+.subtab-panel.active {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   padding: 22px 24px;
 }
 
@@ -1270,6 +1273,65 @@ tr:hover td {
   font-size: 0.74rem;
   color: var(--text-muted);
   margin-top: 1px;
+}
+
+/* Inline Detailed Photo Route inside Each Leveling Map Card */
+.map-route-details {
+  margin-top: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.05);
+  overflow: hidden;
+}
+.map-route-summary {
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(56, 189, 248, 0.11);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  list-style: none;
+}
+.map-route-summary::-webkit-details-marker {
+  display: none;
+}
+.map-route-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.map-route-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ice);
+}
+.map-route-summary strong {
+  font-size: 0.87rem;
+  color: #fde68a;
+}
+.map-route-body {
+  padding: 10px 12px 12px;
+}
+.map-route-body .route-steps {
+  margin: 0;
+}
+.map-route-body .route-step {
+  padding: 8px 10px;
+  font-size: 0.84rem;
+}
+.map-route-body .map-name-chip {
+  font-size: 0.82rem;
+  padding: 3px 8px;
+}
+.map-route-body .mini-map-thumb {
+  flex: 1 1 135px;
+  max-width: 195px;
+}
+.map-route-body .mini-map-thumb img {
+  max-height: 78px;
 }
 
 /* Footer */

@@ -685,7 +685,7 @@
       <div class="subtabs-bar" role="tablist">
         ${subtabsHtml}
       </div>
-      <div class="subtab-panel">
+      <div class="subtab-panel active">
         ${bodyHtml}
       </div>
       <div class="stage-footer-nav">

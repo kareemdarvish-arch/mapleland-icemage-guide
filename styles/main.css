@@ -463,11 +463,8 @@ a:hover {
 }
 
 .subtab-panel {
-  display: none;
-  padding: 22px 24px;
-}
-.subtab-panel.active {
   display: block;
+  padding: 22px 24px;
 }
 
 /* Reusable Blocks */

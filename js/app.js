@@ -467,14 +467,22 @@
     const wmHtml = routeGuide.worldMap
       ? `<div style="margin-top:10px;">${renderFigure(routeGuide.worldMap, routeGuide.worldMapCaption || routeGuide.fromWhere, "WorldMap", routeGuide.fromWhere)}</div>`
       : "";
-    const extraHtml = routeGuide.extraShot
-      ? `<div style="margin-top:10px;">${renderFigure(routeGuide.extraShot, routeGuide.extraCaption || routeGuide.fromWhere, routeGuide.fromWhere, routeGuide.fromWhere)}</div>`
+    const galleryItems =
+      Array.isArray(routeGuide.extraShots) && routeGuide.extraShots.length
+        ? routeGuide.extraShots
+        : routeGuide.extraShot
+        ? [{ src: routeGuide.extraShot, caption: routeGuide.extraCaption || routeGuide.fromWhere }]
+        : [];
+    const extraHtml = galleryItems.length
+      ? `<div class="map-route-gallery ${galleryItems.length > 1 ? "multi" : ""}">${galleryItems
+          .map((shot) => renderFigure(shot.src, shot.caption || routeGuide.fromWhere, routeGuide.fromWhere, shot.caption || routeGuide.fromWhere))
+          .join("")}</div>`
       : "";
     return `
       <details open class="map-route-details">
         <summary class="map-route-summary">
           <div class="map-route-title-wrap">
-            <span class="map-route-kicker">🧭 الطريق التفصيلي لهنا من المكان اللي انت فيه حالياً (بالصور):</span>
+            <span class="map-route-kicker">🧭 الطريق التفصيلي لهنا من المكان اللي انت فيه حالياً (خطوة بخطوة بالصور):</span>
             <strong>${esc(routeGuide.fromWhere)}</strong>
           </div>
           ${routeGuide.timeNote ? `<span class="q-tag q-must">${esc(routeGuide.timeNote)}</span>` : ""}

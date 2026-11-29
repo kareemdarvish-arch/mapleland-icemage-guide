@@ -1348,6 +1348,15 @@ tr:hover td {
 .map-route-body .mini-map-thumb img {
   max-height: 78px;
 }
+.map-route-gallery {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.map-route-gallery.multi {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
 
 /* Tiered Map Hierarchy: Solo Best -> Party Option -> Collapsed Extras */
 .tier-section {

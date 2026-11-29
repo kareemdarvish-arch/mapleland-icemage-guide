@@ -519,7 +519,7 @@ a:hover {
   font-size: 0.9rem;
   border-right: 4px solid;
 }
-.callout strong {
+.callout > strong:first-child {
   display: block;
   margin-bottom: 3px;
 }

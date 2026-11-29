@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل Ice/Lightning Mage الكامل — MapleLand 2.0 (Lv.0 → Lv.200)</title>
+  <meta name="description" content="أكبر وأدق دليل عربي مصري لتلفيل ساحر الثلج والبرق Ice/Lightning Mage (썬콜) في MapleLand 2.0 من لفل 0 لحد 200 بالخرائط والصور والتنقل بين القارات والجير والكويستات — أحدث بيانات 29 نوفمبر 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="assets/items/staff_crimson_arcanon.png" alt="Crimson Arcanon" class="pixel-art" />
+        </div>
+        <div class="brand-text">
+          <h1>دليل Ice/Lightning Mage الكامل <span class="badge-20">MapleLand 2.0</span></h1>
+          <p class="brand-sub">ساحر الثلج والبرق (썬콜) من لفل 0 لحد 200 بالشرح المصري المفصل — خرائط، تنقل بين القارات، جير M.ATT، ومهمات (تحديث 29 نوفمبر 2026)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="level-jump-box" title="اكتب لفلك الحالي عشان تروح للمرحلة بتاعتك علطول">
+          <label for="levelJumpInput">لفلك الحالي:</label>
+          <input id="levelJumpInput" type="number" min="0" max="200" placeholder="0 - 200" />
+          <button id="levelJumpBtn" type="button" class="btn-gold-sm">وديني مرحلتي</button>
+        </div>
+        <div class="progress-pill" id="questProgressPill">
+          <span class="pill-dot"></span>
+          <span id="questProgressText">المهمات: 0 / 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Top Navigation -->
+    <nav class="main-nav" aria-label="الأقسام الرئيسية">
+      <button class="nav-btn active" data-view="stages">❄️ مراحل التلفيل (0 → 200)</button>
+      <button class="nav-btn" data-view="travel">🧭 أطلس التنقل والخرائط</button>
+      <button class="nav-btn" data-view="gear">🪄 الجير والـ 100% Scrolls</button>
+      <button class="nav-btn" data-view="quests">📜 كل المهمات والـ Checklist</button>
+      <button class="nav-btn" data-view="tools">🧮 أدوات الساحر (EXP + LUK + دقة + Quiz 3rd Job)</button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <!-- VIEW 1: STAGES (0 -> 200) -->
+    <section id="view-stages" class="view-section active">
+      <!-- 2.0 Core Rules Banner (Collapsible) -->
+      <details class="banner-20" id="patch20Summary" open>
+        <summary>
+          <span class="banner-title">⚡ أهم قواعد وتعديلات MapleLand 2.0 لساحر الثلج والبرق (تحديث 29 نوفمبر 2026 — اضغط للطي/الفتح)</span>
+          <span class="banner-hint">تحديثات نهاية نوفمبر 2026</span>
+        </summary>
+        <div class="banner-grid" id="patch20Grid"></div>
+      </details>
+
+      <!-- 8-Stage Stepper -->
+      <div class="stage-stepper-wrap">
+        <div class="stage-stepper" id="stageStepper" role="tablist" aria-label="مراحل التلفيل"></div>
+      </div>
+
+      <!-- Active Stage Container -->
+      <article id="stageContent" class="stage-card"></article>
+    </section>
+
+    <!-- VIEW 2: FULL TRAVEL & MAP ATLAS -->
+    <section id="view-travel" class="view-section"></section>
+
+    <!-- VIEW 3: FULL GEAR & SCROLLS -->
+    <section id="view-gear" class="view-section"></section>
+
+    <!-- VIEW 4: MASTER QUEST TRACKER -->
+    <section id="view-quests" class="view-section"></section>
+
+    <!-- VIEW 5: TOOLS (EXP 1-200 + ALL-INT/LUK + MAGIC ACC + 5-MIN TEST + 3RD JOB QUIZ) -->
+    <section id="view-tools" class="view-section"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>كل بيانات التلفيل، السكيلات، الكويستات، الجير، الميني دنجنز، وحسابات الخبرة مسحوبة بالكامل من أحدث مقالات <strong>MapleLand 2.0 (تحديث 29 نوفمبر 2026)</strong> على <a href="https://tamagotch.tistory.com/category/Game/%EB%A9%94%EC%9D%B4%ED%94%8C%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener">tamagotch.tistory.com</a>.</p>
+      <p class="footer-note">تنبيه: الدليل مبني 100% على أنظمة MapleLand 2.0 الدائمة (المهام، الخرائط، الميني دنجن، الـ PQs، والدروبات الدائمة) بدون الاعتماد على إيفنتات مؤقتة، وضريبة الـ Free Market / 거래소 في 2.0 ثابتة 5% — راجع الأسعار والـ Tooltip قبل الشراء أو التبديل.</p>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-head">
+        <h3 id="lightboxTitle">معاينة الخريطة</h3>
+        <button id="lightboxClose" type="button" class="lightbox-close" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data/meta20.js"></script>
+  <script src="js/data/stages.js"></script>
+  <script src="js/data/travel.js"></script>
+  <script src="js/data/gear.js"></script>
+  <script src="js/data/quests.js"></script>
+  <script src="js/data/tools.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

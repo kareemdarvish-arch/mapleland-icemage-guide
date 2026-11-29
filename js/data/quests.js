@@ -16,6 +16,12 @@ window.IL_QUESTS = [
     rewards: ["EXP سريعة توصلّك لـ Lv.8 في 15 دقيقة", "فتح بوابة السفر لقارة Victoria Island"],
     image: "assets/maps/maple_southperry_render.png",
     imageCaption: "خريطة ميناء Southperry — أول ما توصل Lv.8 اركب السفينة لـ Lith Harbor",
+    dialogueChoices: [
+      { npc: "Heena (히나) / Sera", pick: "✅ «نعم، أريد دخول عالم مابل / أو كويستات البداية»", note: "بتاخد التفاحة وبوشنات البداية — اخرج يمين فوراً" },
+      { npc: "Mai (마이 في Amherst)", pick: "✅ خلّص كويستات التدريب الخفيفة فقط ← خُد السلاح والبوشنات", note: "سيب القتال التقيل لأول ما تبقى Lv.8 وتمشي" },
+      { npc: "Shanks (샹크스 في Southperry)", pick: "✅ «أريد الإبحار إلى Victoria Island (빅토리아 아일랜드)» — 150 ميزو", note: "⚠️ إوعى تركب قبل Lv.8 + Base INT 20، وإوعى تفضل بعد Lv.8 عشان متضيعش MaxMP!" },
+      { npc: "Regular Cab (في Lith Harbor)", pick: "✅ «Ellinia (엘리니아)» (~120 ميزو بخصم المبتدئ 90%!)", note: "أول ما تنزل Ellinia اطلع قمة الشجرة للـ 1st Job قبل ما تبقى Lv.9" }
+    ],
     steps: [
       "امشي دايماً ناحية اليمين واعمِل كويستات Mai (마이) و Lucas في Amherst عشان تاخد سلاح مبتدئ و Red Potion بسرعة.",
       "وزّع كل نقط الـ **AP في INT** بس (ماتضغطش Auto-Assign!). لازم عند Lv.8 يكون Base INT ≥ 20.",
@@ -41,9 +47,12 @@ window.IL_QUESTS = [
     rewards: ["التحول لـ Magician +1 SP", "Wooden Wand / خصم على البوشنات المبدئية"],
     image: "assets/blog/827_1.jpg",
     imageCaption: "أعلى شجرة في Ellinia Magic Library — عند Grendel (하인즈)",
+    dialogueChoices: [
+      { npc: "Grendel the Really Old (하인즈)", pick: "✅ «نعم، أريد أن أصبح ساحراً (네, 마법사가 되겠습니다)»", note: "شرطها Base INT ≥ 20 عند Lv.8 بالظبط (لازم تقبل أول سؤالين في الحوار وتضغط Yes في التاكيد الأخير!)." }
+    ],
     steps: [
-      "ادخل بوابة أعلى قمة في نص مدينة Ellinia للـ Magic Library.",
-      "كلّم **Grendel the Really Old (하인즈)** ووافق على التحول لـ Magician.",
+      "ادخل بوابة أعلى قمة في نص مدينة Ellinia للـ Magic Library (`마법도서관`).",
+      "كلّم **Grendel the Really Old (하인즈)** واختار الموافقة على التحول إلى **Magician (`마법사`)**.",
       "رتّب أول نقطك بالترتيب الصح: **Energy Bolt 1 → Improved MP Recovery 5 → Improved MaxMP Increase 10 (MAX الأول!) → Magic Claw 20**."
     ]
   },
@@ -227,6 +236,11 @@ window.IL_QUESTS = [
     rewards: ["Proof of Hero (영웅의 증거) → التحول لـ Ice/Lightning Wizard", "+1 SP البداية للـ 2nd Job + فتح Teleport & Thunderbolt!"],
     image: "assets/blog/1014_1.png",
     imageCaption: "خريطة مدخل التحول التاني للـ Magician: مخرج شمال Ellinia → 솟아오른나무 1 (الفتحة في الشجرة زي الصورة!)",
+    dialogueChoices: [
+      { npc: "1) Grendel (في المكتبة عند Lv.30)", pick: "✅ «أريد التقدم للتحول الثاني (2차 전직을 하고 싶습니다)»", note: "لازم تكون خلّصت كل الـ 67 SP (باقي = 0) عشان يديك الرسالة." },
+      { npc: "2) مدرب السحرة (فتحة شجرة 솟아오른나무 1)", pick: "✅ «أريد دخول ساحة الاختبار (시험장으로 들어가겠습니다)»", note: "هيدخلك الغرفة تجمع 30 Dark Marble من الوحوش ← ارجعله تاخد Proof of Hero!" },
+      { npc: "3) Grendel — ⚠️ أخطر اختيار دائم في اللعبة!!", pick: "✅ «위자드 (썬, 콜) / Wizard (Ice/Lightning)» — الثلج والبرق!", note: "❌ إوعى تختار 위자드(불,독) (Fire/Poison) أو 클레릭 (Cleric) بالغلط — التحول دائم ومش بيتبدّل!" }
+    ],
     steps: [
       "أول ما توصل Lv.30 وتتأكد إن الـ **Remaining SP = 0**، كلم **Grendel** في مكتبة Ellinia وخد رسالة التوصية (متخافش: في الأول بيديك الرسالة).",
       "اخرج من **البوابة الشمالية فوق** في Ellinia ← ادخل **솟아오른나무 1** (خريطة الشجرة العمودية اللي فيها Elmos فوق!) ← في الدور التاني ادخل فتحة الشجرة واضغط (↑) تكلم مدرب السحرة!",
@@ -487,6 +501,13 @@ window.IL_QUESTS = [
     rewards: ["Necklace of Strength + Proof of Wisdom", "**التحول التالت لـ Mage (I/L)** + 1 SP", "فتح **Element Amplification (+150%!)** و **Ice Strike (ضربة 6 وحوش!)**"],
     image: "assets/blog/552_2.png",
     imageCaption: "مكان Dimension Door (차원의 문) للسحرة: Ellinia → Evil Energy Forest 2 (사악한 기운의 숲 2) عاليمين!",
+    dialogueChoices: [
+      { npc: "1) Robeira (로베이라 في El Nath)", pick: "✅ «أريد تحدي امتحان التحول الثالث (3차 전직 시험)»", note: "لازم كل الـ 121 SP للـ 2nd Job متوزعة (SP = 0)." },
+      { npc: "2) Grendel (في مكتبة Ellinia)", pick: "✅ «قبول اختبار القوة (힘의 시험)» ← وبعد قتل النسخة: تسليم Black Charm", note: "اقبل التحدي، ادخل Evil Energy Forest 2، اقتل Grendel Clone وخد Necklace of Strength." },
+      { npc: "3) Jeff (제프 في Ice Valley 2)", pick: "✅ «أريد العبور إلى Sharp Cliff (날카로운 절벽으로 보내주세요)»", note: "من غير الحوار ده مع Jeff مش هتعدي السلم الجليدي! البس Eisen!" },
+      { npc: "4) Holy Stone (설원의 성지 في Sharp Cliff 2)", pick: "✅ أعطِ «1 Refined Dark Crystal» ← حل الـ 5 أسئلة (استعمل تاب Tools Quiz هنا!)", note: "كل غلط بيتعوض بكريستال جديد — استخدم أداة Quiz 3rd Job عندنا عشان 5/5 من أول مرة!" },
+      { npc: "5) Robeira (العودة لـ El Nath)", pick: "✅ تسليم Necklace of Wisdom ← «التحول إلى Mage (Ice/Lightning / 메이지(썬,콜))»", note: "بتاخد +1 SP و 5 AP وترجعلك قوة العنصر والـ Ice Strike!" }
+    ],
     steps: [
       "1) روح El Nath Chief's Residence كلم **Robeira (로베이라)** ← انزل Victoria كلم **Grendel** في مكتبة Ellinia ← تاخد مهمة القوة!",
       "2) اخرج من بوابة Ellinia اليمين فوق ← **Evil Energy Forest 1 → Evil Energy Forest 2** ← ادخل الـ **Dimension Door** ← اقتل **Grendel Clone (Lv.80, 90,000 HP, يضرب Magic!)** (شغّل Magic Guard!) ← هات **Black Charm (검은 부적)** وسلمه لـ Grendel تاخد Necklace of Strength!",
@@ -656,6 +677,12 @@ window.IL_QUESTS = [
     rewards: ["التحول لـ **Arch Mage (Ice/Lightning / 아크메이지(썬,콜))** + 3 SP!", "فتح شجرة السكيلات الرابعة (+10x قوة في الصيد والـ Farm!)"],
     image: "assets/blog/1377_3.png",
     imageCaption: "خريطة Mirgel في Eos Tower 44F (انتبه 44F مش 66F!) لشراء Secret Spell Scroll بـ 10M ميزو",
+    dialogueChoices: [
+      { npc: "1) Robeira (في El Nath أولاً عند Lv.120)", pick: "✅ «طلب توصية التحول الرابع (4차 전직 추천서)»", note: "⚠️ لو رحت Leafre قبل كلام Robeira، الشجرة مش هتديك التحول!" },
+      { npc: "2) Mirgel (في Eos Tower 44F) — اختيار الـ 10M الذكي", pick: "✅ شراء «Secret Spell Scroll (비밀의 주술서)» بـ 10,000,000 ميزو", note: "البديل المجاني هو قتل Manon & Griffey بنفسك — بس الـ 10M بتخلص في 3 دقايق!" },
+      { npc: "3) Tatamo (عمدة Leafre)", pick: "✅ «استبدال Secret Spell Scroll (비밀의 주술서 교환)» → Heroic Pentagon & Star", note: "إوعى تطلع لـ Gritto بالسكرول نفسه — لازم تبدّله عند Tatamo الأول!" },
+      { npc: "4) Gritto (그리토 في Forest of the Priest)", pick: "✅ «التحول إلى Arch Mage (Ice/Lightning / 아크메이지(썬,콜))»", note: "بعد التحول بيتفتحلك فورا Chain Lightning 1 و Mana Reflection 1 و Maple Warrior & Hero's Will!" }
+    ],
     steps: [
       "1) **تحذير مقالة 1375:** متسافرش Leafre فاضي! روح الأول El Nath Chief's Residence كلم **Robeira** خد خطاب التوصية!",
       "2) روح Leafre ← امشي لـ **Valley of the Antelope (산양의 골짜기)** ← اطلع أعلى شجرة الخشب فوق يمين (صورة 1375_2) ادخل **Forest of the Priest** ← كلم **Gritto (그리토)**.",
@@ -667,21 +694,94 @@ window.IL_QUESTS = [
     id: "q-4th-mage-skills",
     stageId: "stage-6",
     level: "Lv.120+",
-    title: "كويستات سكيلات الـ 4th Job للساحر: Blizzard · Ifrit (النار!) · Infinity · Mana Ref.",
-    krTitle: "4차 스킬북 퀘스트: 블리자드(제니스) · 이프리트(아이스데몬5!) · 인피니티",
-    npc: "Gritto · Jenn (Leafre) · El Nath NPCs · Horntail/Zakum",
-    location: "Leafre / Aqua Road (Pianus) / El Nath / Temple of Time",
-    priority: "مهم جداً: Blizzard ثم Ifrit ثم Chain Lightning!",
+    title: "مهمة فتح Blizzard (블리자드) + Chain Lightning & Mana Reflection & Big Bang!",
+    krTitle: "4차 스킬 퀘스트: 샤모스의 과거 → 블리자드(늑대의 심장) & 빅뱅/체라 북",
+    npc: "Robeira → Wiz (Helios) → Grendel → Shammos (El Nath)",
+    location: "El Nath Chief Residence ↔ Helios Tower Library ↔ Ellinia",
+    priority: "إجباري لفتح Blizzard (سلاح الفارم والـ Leech!)",
     priorityType: "must",
-    materials: ["**Ifrit (الاستدعاء!):** يحتاج رفع **Ice Demon 5** الأول + تجميع خامات الكويست (انتبه: Ice/Lightning بياخد Ifrit مش Elquines!)", "**Blizzard (20/30 Mastery Book):** من Zakum أو السوق (اسأل عليه بعد Blizzard 1!)", "**Chain Lightning & Big Bang (20/30):** دروبات Zakum / Horntail / Skeletal / السوق", "**Summoning/Magic Rocks:** من شوب Alcaster اللي فتحته في Lv.60!"],
-    rewards: ["**Blizzard**: مسح خرائط بالكامل 1–2 hits (مع 600–940 M.ATT)", "**Ifrit**: وحش نار استدعاء مابيتأثرش بمناعة التلج (ضروري لخرائط الثلج!)", "**Big Bang 20 + 940 M.ATT**: وحش التلفيل لـ 깊바협2 في Lv.135+!"],
+    materials: [
+      "**Chain Lightning & Mana Reflection:** يفتحان تلقائياً بالتحول الرابع (بس محتاجين Mastery Book 20/30 من السوق/البوسات)!",
+      "**لـ Blizzard (تمهيد Shammos + كتاب السكيل):** كلام متبادل مع Robeira / Wiz / Grendel / Shammos + تسليم **Wolf's Heart (늑대의 심장)** (نادر جداً من Lycanthrope — اشتريه من السوق أسرع بمراحل!)",
+      "**Big Bang (20/30):** يفتح بالـ Mastery Books فقط (من Pianus / Dark Wyvern / السوق — لبارتي 깊바협2!)",
+      "**Magic Rocks:** من شوب Alcaster في El Nath بـ 4k–5k ميزو"
+    ],
+    rewards: [
+      "**Blizzard (블리자드):** أقوى ضربة شاشة للـ Solo و Regrets 3 و Oblivion 4 و Leech!",
+      "**Chain Lightning:** ضرب حتى 6 وحوش متصلين بدون حرق مانا Blizzard",
+      "**Big Bang 20 + 940 M.ATT:** شرط دخول بارتي 깊바협2 السريع!"
+    ],
     image: "assets/blog/1375_2.png",
-    imageCaption: "باب الغابة السري أعلى Valley of the Antelope للـ 4th Job والـ Skill Quests عند Gritto",
+    imageCaption: "شجرة Forest of the Priest أعلى Valley of the Antelope (للمهمات عند Gritto)",
+    dialogueChoices: [
+      { npc: "1) Robeira (في El Nath Market/Chief Residence)", pick: "✅ «أسأل عن ماضي Shammos (샤모스의 과거 / روبيرا الكتاب)»", note: "ده شرط إجباري قبل ما Shammos يفتحلك مهمة مهارات الـ 4th Ultimate!" },
+      { npc: "2) Wiz (مكتبة Helios Tower بـ Ludibrium) & Grendel (Ellinia)", pick: "✅ «أعطني الكتاب / التحقيق في سر Shammos» ثم ارجع كذا مرة بين Grendel و Shammos", note: "خلّص كل حوارات الـ 'أكمل الاستماع' عند Shammos لحد ما يطلب قلب الذئب." },
+      { npc: "3) Shammos (في El Nath Chief Residence)", pick: "✅ تسليم «Wolf's Heart (늑대의 심장)» ← مبروك فتح Blizzard!", note: "تقدر تشتري Wolf's Heart من الماركت/메랜지지 بدل ما تضيع ساعات على Lycanthrope!" }
+    ],
     steps: [
-      "أول ما تتحول: افتح **Blizzard 1** و **Chain Lightning** من خلال كويستات Gritto (حسب نظام السيرفر والـ Mastery Books الحالية في 2.0).",
-      "أهم لقطة محدش ياخد باله منها: ساحر Ice/Lightning بياخد استدعاء النار **Ifrit** (مش Elquines ده بتاع F/P!) — وعشان تفتح كويست Ifrit لازم ترفع **Ice Demon لحد Lv.5** الأول!",
-      "اشتري رزمة **Magic Rocks** و **Summoning Rocks** من Alcaster في El Nath بـ 4k–5k وشيلهم في شنطة Usable على طول.",
-      "لو لسه معاك SP وعايز توفر نقط: **Maple Warrior 19 = +10% All Stats** (نفس قوة Lv.20 تماماً وبتوفر 11 SP تحطهم في Big Bang أو Mastery!)."
+      "أول ما تتحول Arch Mage عند Gritto، بتلاقي **Chain Lightning** و **Mana Reflection** مفتوحين تلقائياً! (ارفعهم بالـ Mastery Books 20/30 لما يتوفروا).",
+      "افتح **Blizzard** بسلسلة ماضي **Shammos**: كلّم **Robeira** (El Nath) ← سافر **Helios Tower Library** (Ludibrium) كلّم **Wiz** ← كلّم **Grendel** (Ellinia) ← ارجع لـ **Shammos** (El Nath) وبعد حوار الرايح جاي سلّمه **Wolf's Heart (늑대의 심장)**!",
+      "للـ **Big Bang Lv.20/30** (عشان 깊바협2): بتشتري Mastery Book 20 & 30 من السوق (دروب Pianus/Dark Wyvern) وتفتحه مباشرة!",
+      "اشتري رزمة **Magic Rocks** من Alcaster في El Nath (محتاجه للـ Summons والـ Infinity/Will)."
+    ]
+  },
+  {
+    id: "q-4th-skill-icedemon-ifrit",
+    stageId: "stage-6",
+    level: "Lv.120+",
+    title: "مهمات فتح Ice Demon ثم وحش النار Ifrit (이프리트 — مش Elquines!)",
+    krTitle: "아이스 데몬 (고대의 빙석) → 이프리트 퀘스트 (타나토스 파티 필요!)",
+    npc: "Gritto → Alcaster (El Nath) → Huckle (Orbis Tower) → Flo (Ludi)",
+    location: "Leafre (Blue Kentaurus) → El Nath → Orbis Tower → Ludibrium Thanatos",
+    priority: "أساسي لضرب وحوش مناعة الثلج!",
+    priorityType: "must",
+    materials: [
+      "**1) لفتح Ice Demon (شرط أساسي قبل Ifrit!):** Storybook **Frozen Book of Ice** (من Blue Kentaurus أو السوق) + **30 G.Phantom Watch Ice Pieces** + **2 Refined Orihalcon** + **1 Moon Rock**",
+      "**2) لفتح Ifrit (بعد تعلم Ice Demon):** **50 Firebomb Flame** + **10 Red Kentaurus Flame** + **10 Small Fire Feather** (Blood Harp) + معادن مصهورة (Orihalcon / Adamantium / Mithril)",
+      "**⚠️ شرط غرفة Thanatos:** لازم معاك **ساحر 4th Job تاني في البارتي** (Fire/Poison أو I/L) عشان تدخلوا بوابة Thanatos سوا!"
+    ],
+    rewards: [
+      "فتح مهارة **Ice Demon** (تحويل مناعة وحش أو إبطاء)",
+      "فتح وحش الاستدعاء القوي **Ifrit (이프리트)** — بيضرب نار للوحوش المقاومة للثلج ويساعدك في Oblivion و Bosses!"
+    ],
+    dialogueChoices: [
+      { npc: "1) Gritto (في Forest of the Priest)", pick: "✅ «أريد فك لغز كتاب الجليد (고대의 빙석 — بعد دروب Frozen Book)»", note: "هيبعتك لـ G.Phantom Watch تجيب 30 ثلجة + 2 Orihalcon + Moon Rock ← يفتح Ice Demon." },
+      { npc: "2) Alcaster (El Nath) & Huckle (Orbis Tower)", pick: "✅ «بدء مهمة استدعاء عنصر النار المعاكس (Ifrit — بعد فتح Ice Demon)»", note: "ساحر الثلج I/L بياخد استدعاء النار **Ifrit** (ماتدورش على Elquines ده بتاع F/P!)." },
+      { npc: "3) بوابة Thanatos (Ludi Lost Time)", pick: "✅ ادخل بـ Key مع شريك **4th Job Arch Mage** آخر في البارتي ← اقتلوا 2 Thanatos!", note: "لوحدك الباب مش هيفتح! هات صاحبك F/P أو I/L وادخلوا تخلصوها في 5 دقايق." }
+    ],
+    steps: [
+      "جيب كتاب **Frozen Book of Ice (`얼어붙은 얼음의 책`)** من Blue Kentaurus (أو اشتريه من السوق) وكلم **Gritto** ← جمّع 30 Ice Piece من G.Phantom Watch + 2 Orihalcon + Moon Rock لتفتح **Ice Demon**.",
+      "أول ما تتعلم **Ice Demon**، روح لـ **Alcaster** (El Nath) و **Huckle** (Orbis Tower) لبداية سلسلة **Ifrit** (خامات نار من Firebomb & Red Kentaurus & Blood Harp + معادن).",
+      "وصل عند **Flo** في Ludibrium وجيب المفتاح من Gatekeeper ← اتفق مع أي **Arch Mage تاني** في نفس البارتي ادخلوا بوابة **Thanatos** واقتلوا الـ 2 Thanatos ← ارجع افتح **Ifrit**!"
+    ]
+  },
+  {
+    id: "q-4th-skill-infinity-mw-will",
+    stageId: "stage-6",
+    level: "Lv.120–140+",
+    title: "مهمات حماية Tylus لـ Infinity + فك السحر Hero's Will + قاعدة MW 19!",
+    krTitle: "인피니티 (타일러스 호위 10분) · 굳은 의지 (피아누스) · 용사19 절약법",
+    npc: "Tylus (El Nath) · Cartion / Robeira (El Nath)",
+    location: "El Nath Chief Residence ↔ Aqua Road (Pianus)",
+    priority: "مهم جداً للـ Bosses و الـ Blizzard!",
+    priorityType: "must",
+    materials: [
+      "**لـ Infinity:** كويست حماية NPC **Tylus (타일러스)** 10 دقايق من Lycanthropes (جيب معاك حد يساعدك أو اضرب Blizzard/Ice Strike)",
+      "**لـ Hero's Will (`굳은 의지`):** **10 Refined Mithril** + **1 Pianus Miniature (`피아누스 미니어쳐`)** من بوس Pianus (أو اشتريه)"
+    ],
+    rewards: [
+      "**Infinity (`인피니티`):** صفر استهلاك MP مؤقتاً + أقصى ضرر سحري",
+      "**Hero's Will (`용사의 의지`):** يفك السحر/الـ Seduce القاتل في Horntail و Zakum & Pink Bean!",
+      "**قاعدة Maple Warrior 19:** يدي **+10% All Stats** بالظبط زي Lv.20 — فتقدر توقف MW على 19 وتوفر نقط SP للـ Big Bang!"
+    ],
+    dialogueChoices: [
+      { npc: "1) Tylus (타일러스 في El Nath Chief Residence)", pick: "✅ «أقبل حماية Tylus (타일러스를 호위한다)» — 10 دقايق", note: "احمي Tylus 10 دقايق جوه الغرفة من الوحوش عشان ميموتش وتاخد كتاب Infinity!" },
+      { npc: "2) Cartion / Robeira (كويست 굳은 의지 لـ Hero's Will)", pick: "✅ تسليم «10 Refined Mithril + 1 Pianus Miniature»", note: "مهمة إجبارية لو هتدخل بوسات Horntail / Chaos Zakum / Pink Bean عشان تفك الـ Seduce!" }
+    ],
+    steps: [
+      "**Infinity:** كلّم **Tylus** في مبنى El Nath واقبل مهمة الحماية ← هات صديق أو بارتي سريع يحمي Tylus لمدة 10 دقايق ضد موجات Lycanthropes ← خد كتاب **Infinity**.",
+      "**Hero's Will:** خلّص كويست **굳은 의지** بتسليم **10 Refined Mithril** و **Pianus Miniature** (من بوس الكهف في قاع Aqua Road) لفتح فك السحر!",
+      "**حيلة SP ذهبية:** **Maple Warrior** عند Lv.19 و Lv.20 الاتنين بيدوك +10% All Stats — ارفعه 19 فقط (أو حسب حد الماستري بوك) ووفّر نقط لـ Big Bang!"
     ]
   },
   {

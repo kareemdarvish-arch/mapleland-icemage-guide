@@ -1442,6 +1442,129 @@ tr:hover td {
   border-top: 1px solid var(--border);
 }
 
+/* Exact NPC Job Advancement Choice Guides */
+.choice-guide-box {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.42);
+}
+.choice-guide-title {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #6ee7b7;
+  margin-bottom: 8px;
+}
+.choice-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.choice-guide-row {
+  background: rgba(7, 11, 20, 0.68);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 0.85rem;
+}
+.choice-npc {
+  font-weight: 800;
+  color: var(--ice);
+  font-size: 0.82rem;
+}
+.choice-pick {
+  margin-top: 3px;
+  font-weight: 800;
+  color: #fde68a;
+}
+.choice-note {
+  margin-top: 3px;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+/* Universal Arabic AI Prompt Copy Widget */
+.ai-prompt-box {
+  margin-top: 14px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(56, 189, 248, 0.06));
+  overflow: hidden;
+}
+.ai-prompt-box.compact {
+  margin-top: 10px;
+}
+.ai-prompt-bar {
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ai-prompt-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 230px;
+}
+.ai-prompt-head strong {
+  font-size: 0.87rem;
+  color: #e9d5ff;
+}
+.ai-prompt-head span {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+.btn-ai-copy {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.15s ease;
+}
+.btn-ai-copy:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.btn-ai-copy.copied {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.ai-prompt-preview {
+  border-top: 1px solid rgba(168, 85, 247, 0.25);
+  background: rgba(7, 11, 20, 0.6);
+}
+.ai-prompt-preview summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #c4b5fd;
+  list-style: none;
+}
+.ai-prompt-preview summary::-webkit-details-marker {
+  display: none;
+}
+.ai-prompt-pre {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);

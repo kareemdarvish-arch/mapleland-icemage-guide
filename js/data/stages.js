@@ -116,7 +116,7 @@ window.IL_STAGES = [
         { slot: "الدرع الواقي", name: "معدات المبتدئين → Pan Lid (عند Lv.10+)", icon: "assets/items/shield_pan_lid.png", desc: "أول ما تنزل Victoria ابدأ جمع/اشتري Pan Lid (냄비 뚜껑 — Lv.10 Common Shield بدون شروط!)." }
       ]
     },
-    questIds: ["q-maple-island-start"]
+    questIds: ["q-maple-island-start", "q-1st-job-mage"]
   },
 
   // =========================================================================
@@ -1485,7 +1485,7 @@ window.IL_STAGES = [
         { slot: "4th Job Books", name: "Blizzard 20/30 · Chain Lightning 20/30 · Infinity · MW 20", icon: "assets/items/mastery_book.png", desc: "في 2.0 الـ Mastery Books بتتداول مرة واحدة (1-time trade) — افتح السكيل الأساسي لنوع لعبك الأول!" }
       ]
     },
-    questIds: ["q-4th-job-archmage", "q-4th-mage-skills", "q-tot-roadclear"]
+    questIds: ["q-4th-job-archmage", "q-4th-mage-skills", "q-4th-skill-icedemon-ifrit", "q-4th-skill-infinity-mw-will", "q-tot-roadclear"]
   },
 
   // =========================================================================
@@ -1659,6 +1659,6 @@ window.IL_STAGES = [
         { slot: "Account Buff", name: "Empress's Blessing Lv.24 (شخصية Cygnus Lv.120)", icon: "assets/items/shield_esther.png", desc: "ارفع Flame Wizard لـ Lv.120 في نفس الحساب تاخد +24 M.ATT و +10% HP/MP مجانية!" }
       ]
     },
-    questIds: ["q-tot-roadclear", "q-4th-mage-skills", "q-cygnus-blessing"]
+    questIds: ["q-tot-roadclear", "q-4th-mage-skills", "q-4th-skill-icedemon-ifrit", "q-4th-skill-infinity-mw-will", "q-cygnus-blessing"]
   }
 ];

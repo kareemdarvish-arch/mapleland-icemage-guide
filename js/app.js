@@ -121,6 +121,66 @@
     el.textContent = `المهمات: ${done} / ${total}`;
   }
 
+  // Reusable Arabic AI Prompt Assistant (stores prompts cleanly per deterministic key)
+  const AI_PROMPT_STORE = new Map();
+
+  function fallbackCopyText(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyAiPrompt(promptKey, btnEl) {
+    const text = AI_PROMPT_STORE.get(promptKey);
+    if (!text) return;
+    const markCopied = () => {
+      if (!btnEl) return;
+      if (!btnEl.dataset.origText) btnEl.dataset.origText = btnEl.textContent;
+      btnEl.textContent = "✅ اتنسخ! الصقه في ChatGPT أو Gemini";
+      btnEl.classList.add("copied");
+      setTimeout(() => {
+        btnEl.textContent = btnEl.dataset.origText;
+        btnEl.classList.remove("copied");
+      }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+        fallbackCopyText(text);
+        markCopied();
+      });
+    } else {
+      fallbackCopyText(text);
+      markCopied();
+    }
+  }
+
+  function renderAiPromptWidget(key, headline, promptText, compact = false) {
+    AI_PROMPT_STORE.set(key, promptText);
+    return `
+      <div class="ai-prompt-box ${compact ? "compact" : ""}">
+        <div class="ai-prompt-bar">
+          <div class="ai-prompt-head">
+            <strong>🤖 ${esc(headline)}</strong>
+            <span>لو عايز شرح أطول بالتفصيل الممل: انسخ البرومبت العربي ده واسأل ChatGPT أو Gemini فوراً</span>
+          </div>
+          <button type="button" class="btn-ai-copy" data-ai-key="${esc(key)}">📋 انسخ برومبت الشرح الممل للـ AI</button>
+        </div>
+        <details class="ai-prompt-preview">
+          <summary>👁️ اعرض نص البرومبت الجاهز ▾</summary>
+          <pre class="ai-prompt-pre">${esc(promptText)}</pre>
+        </details>
+      </div>
+    `;
+  }
+
   function renderFigure(src, caption, alt = "", title = "", lazy = true) {
     if (!src) return "";
     return `
@@ -346,6 +406,39 @@
     const prioClass =
       q.priorityType === "must" ? "q-must" : q.priorityType === "warn" ? "q-warn" : "q-opt";
     const stageObj = STAGES.find((s) => s.id === q.stageId);
+    const choicesHtml =
+      q.dialogueChoices && q.dialogueChoices.length
+        ? `<div class="choice-guide-box">
+            <div class="choice-guide-title">🎯 الاختيارات المطلوبة بالظبط جوه حوارات الـ NPC (عشان متغلطش):</div>
+            <div class="choice-guide-list">
+              ${q.dialogueChoices
+                .map(
+                  (c) => `
+                <div class="choice-guide-row">
+                  <div class="choice-npc">🗣️ ${esc(c.npc)}</div>
+                  <div class="choice-pick">${rich(c.pick)}</div>
+                  ${c.note ? `<div class="choice-note">${rich(c.note)}</div>` : ""}
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>`
+        : "";
+
+    const questPrompt = [
+      `أنا بلعب MapleLand 2.0 بشخصية Ice/Lightning Mage (${stageObj ? stageObj.levelRange : q.level}) وعايز أعمل مهمة: "${q.title}" (${q.krTitle}).`,
+      `الـ NPCs: ${q.npc} | المكان: ${q.location}.`,
+      `المتطلبات الموجودة في الدليل: ${(q.materials || []).join(" ، ")}.`,
+      q.dialogueChoices && q.dialogueChoices.length
+        ? `الاختيارات المذكورة: ${q.dialogueChoices.map((c) => `${c.npc} -> ${c.pick}`).join(" | ")}.`
+        : "",
+      `الخطوات المختصرة: ${(q.steps || []).join(" ثم ")}.`,
+      `مطلوب منك تشرحلي المهمة دي باللهجة المصرية بالتفصيل الممل: أوصل للـ NPC إزاي خطوة بخطوة من أقرب مدينة؟ إيه كل رسالة/زر بالظبط اللي أضغط عليه بالعربي والكوري والإنجليزي؟ إزاي أجمع أو أشتري المواد بأقل تكلفة؟ وإيه الغلطات أو الأفخاخ اللي أتجنبها؟`
+    ]
+      .filter(Boolean)
+      .join("\n");
+
     return `
       <div class="quest-card ${isDone ? "completed" : ""}" data-quest-id="${esc(q.id)}">
         <div class="quest-head">
@@ -364,6 +457,7 @@
           ${stageObj ? ` · ⏱️ ${esc(stageObj.levelRange)}` : ""}
         </div>
         ${q.image ? `<div style="margin:10px 0;">${renderFigure(q.image, q.imageCaption || q.title, q.title, q.title)}</div>` : ""}
+        ${choicesHtml}
         <div class="grid-2" style="gap:10px;margin-top:8px;">
           <div class="callout callout-info" style="margin:0;">
             <strong>📦 المتطلبات والمواد:</strong>
@@ -394,6 +488,7 @@
               </div>`
             : ""
         }
+        ${renderAiPromptWidget(`quest_${q.id}`, "برومبت AI لشرح المهمة دي بالتفصيل الممل", questPrompt, true)}
       </div>
     `;
   }
@@ -423,6 +518,48 @@
     `
       )
       .join("");
+
+    const jobQuests = (stage.questIds || [])
+      .map((id) => QUEST_MAP.get(id))
+      .filter((q) => q && q.dialogueChoices && q.dialogueChoices.length);
+
+    const jobChoicesBanner = jobQuests.length
+      ? `<div class="panel-box" style="margin-top:16px;border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.06);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;color:#6ee7b7;">🎓 مهمات التحول والاختيارات الإجبارية للمرحلة</h3>
+            <button type="button" class="subtab-btn btn-open-stage-quests">📜 افتح تبويب المهمات كامل بالصور</button>
+          </div>
+          ${jobQuests
+            .map(
+              (jq) => `
+            <div style="margin-top:8px;">
+              <strong style="color:#fde68a;font-size:0.9rem;">${esc(jq.title)}</strong>
+              <div class="choice-guide-list" style="margin-top:6px;">
+                ${jq.dialogueChoices
+                  .map(
+                    (c) => `
+                  <div class="choice-guide-row">
+                    <div class="choice-npc">🗣️ ${esc(c.npc)}</div>
+                    <div class="choice-pick">${rich(c.pick)}</div>
+                    ${c.note ? `<div class="choice-note">${rich(c.note)}</div>` : ""}
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>`
+      : "";
+
+    const buildPrompt = [
+      `أنا بلعب MapleLand 2.0 بكلاس Ice/Lightning Mage وحالياً في: "${stage.fullTitle}" (${stage.jobTitle}).`,
+      `قاعدة الستات (AP): ${b.statRule}`,
+      `ترتيب السكيلات (SP): ${(b.skillRoutes || []).map((r) => `${r.name}: ${(r.sequence || []).map((s) => `${s.skill} (${s.sp})`).join(" ← ")}`).join(" | ")}.`,
+      `لو سمحت اشرحلي باللهجة المصرية بالتفصيل الممل: ازاي أوزع نقط الـ AP والـ SP في كل لفل جوه المرحلة دي بالترتيب؟ ليه اخترنا ترتيب السكيلات ده بالتحديد؟ لو هتحوّل في المرحلة دي إيه الخطوات والاختيارات اللي أضغطها عشان ماغلطش؟ وإيه أسلوب اللعب الأمثل بمهاراتي في المرحلة دي؟`
+    ].join("\n");
 
     return `
       <div class="callout callout-info">
@@ -459,6 +596,8 @@
             </div>`
           : ""
       }
+      ${jobChoicesBanner}
+      ${renderAiPromptWidget(`build_${stage.id}`, `برومبت AI لشرح بيلد ${stage.shortTitle} بالتفصيل الممل`, buildPrompt)}
     `;
   }
 
@@ -502,6 +641,23 @@
       sp.badgeType === "mini" ? "badge-mini" : sp.badgeType === "party" ? "badge-party" : "badge-primary";
     const mediaCls = sp.render && sp.minimap ? "two-col" : "";
     const routeGuide = sp.routeGuide || MAP_ROUTES[`${stageId}#${spIdx}`];
+    const routeSummary = routeGuide
+      ? `${routeGuide.fromWhere} — الخطوات: ${(routeGuide.steps || []).map((s) => (typeof s === "string" ? s : s.text)).join(" | ")}`
+      : "";
+    const dropsText =
+      sp.expensiveDrops && sp.expensiveDrops.length
+        ? `الدروبات الغالية: ${sp.expensiveDrops.map((d) => `${d.name} (${d.note || ""})`).join("، ")}.`
+        : "";
+    const mapPrompt = [
+      `أنا بلعب MapleLand 2.0 بكلاس Ice/Lightning Mage في لفل ${sp.levelRec} ورايح خريطة التلفيل: "${sp.name}" (${sp.krName}).`,
+      `الوحوش: ${sp.mobs}.`,
+      routeSummary ? `الطريق الموجود في الدليل: ${routeSummary}.` : "",
+      dropsText,
+      `مطلوب منك تشرحلي باللهجة المصرية بالتفصيل الممل: (1) إزاي أمشي خطوة بخطوة من مكاني لحد جوه الخريطة دي بالظبط بكل بوابة أو تاكسي أو سفينة عشان متوهش؟ (2) إيه أحسن وقفة (Safe Spot أو روتيشن منصات) للـ Ice/Lightning Mage هناك؟ (3) إيه شروط الـ M.ATT والـ Magic Accuracy والـ Potions المطلوبة عشان مكسبش أوفر صرف وموتش؟ (4) إمتى أنقل للخريطة اللي بعدها؟`
+    ]
+      .filter(Boolean)
+      .join("\n");
+
     return `
       <div class="map-card tier-${esc(tier)}">
         ${sp.soloOrder ? `<div class="solo-order-strip">${esc(sp.soloOrder)}</div>` : ""}
@@ -553,6 +709,7 @@
             <strong>🚦 إشارة النقل للخريطة اللي بعدها:</strong>
             <div>${rich(sp.moveSignal)}</div>
           </div>
+          ${renderAiPromptWidget(`map_${stageId}_${spIdx}`, "برومبت AI لشرح الخريطة والطريق بالتفصيل الممل", mapPrompt, true)}
         </div>
       </div>
     `;
@@ -686,6 +843,8 @@
           </div>`
         : "";
 
+    const travelPrompt = `أنا بلعب MapleLand 2.0 بكلاس Ice/Lightning Mage في ${stage.shortTitle} (${stage.levelRange}).\nملخص السفر للمرحلة: ${t.overview}\nمسارات التنقل الأساسية: ${(t.routes || []).map((r) => r.title).join(" ، ")}.\nاشرحلي باللهجة المصرية بالتفصيل الممل كل طرق السفر والتنقل بين المدن والخرائط والاختصارات (تكاسي، سفن، بوابات سرية، وتحذير الكابينة لو تحت Lv.70) للمرحلة دي خطوة بخطوة بدون ما أتوه.`;
+
     return `
       <div class="callout callout-info">
         <strong>🧭 مسار التنقل المصوّر في المرحلة دي (اضغط على الخريطة أو الميني ماب للتكبير):</strong>
@@ -695,6 +854,7 @@
       ${fallbackMapHtml}
       ${extraHtml}
       ${renderDetailedRoutes(t.routes || [])}
+      ${renderAiPromptWidget(`stage_travel_${stage.id}`, `برومبت AI لخريطة السفر في ${stage.shortTitle}`, travelPrompt)}
     `;
   }
 
@@ -717,6 +877,8 @@
       )
       .join("");
 
+    const gearPrompt = `أنا بلعب MapleLand 2.0 بكلاس Ice/Lightning Mage في ${stage.shortTitle} (${stage.levelRange}).\nتوصية الجير الأساسية: ${g.priorityTip}\nالقطع المرشحة: ${(g.items || []).map((x) => `${x.slot}: ${x.name}`).join(" | ")}.\nاشرحلي باللهجة المصرية بالتفصيل الممل: أشتري إيه الأول بالميزانية بتاعتي؟ إزاي أتعامل مع شروط الـ LUK (All-INT vs Normal-INT)؟ أجيب كل قطعة منين بالظبط (مهمة دائمة ولا Free Market ولا Monster Drop)؟ وإزاي أسكرل القطع دي بسكرولات 100%/60%/10% بأذكى طريقة بدون ما أضيع ميزو؟`;
+
     return `
       <div class="callout callout-tip">
         <strong>🪄 أولوية ترقية الجير في المرحلة دي:</strong>
@@ -725,6 +887,7 @@
       <div class="gear-grid">
         ${itemsHtml}
       </div>
+      ${renderAiPromptWidget(`stage_gear_${stage.id}`, `برومبت AI لخطة جير وتسكريل ${stage.shortTitle}`, gearPrompt)}
     `;
   }
 
@@ -859,6 +1022,12 @@
                     : ""
                 }
                 ${renderDetailedRoutes(reg.routes || [])}
+                ${renderAiPromptWidget(
+                  `atlas_${reg.id}`,
+                  `برومبت AI لشرح التنقل في ${reg.region.split("(")[0].trim()} بالتفصيل الممل`,
+                  `أنا بلعب MapleLand 2.0 بكلاس Ice/Lightning Mage وعايز أسافر جوه منطقة: ${reg.region} (${reg.krRegion}).\nالمسارات المذكورة: ${(reg.routes || []).map((r) => `${r.title}: ${(r.steps || []).map((s) => (typeof s === "string" ? s : s.text)).join(" ← ")}`).join("\n")}.\nاشرحلي باللهجة المصرية بالتفصيل الممل إزاي أوصل لكل نقطة في المنطقة دي من المدن الرئيسية، إيه أماكن البوابات والـ NPCs والتكاسي السرية بالتحديد، وإزاي أرجع بأسرع طريقة؟`,
+                  true
+                )}
               </div>
             `;
           })
@@ -983,6 +1152,11 @@
             <tbody>${prioHtml}</tbody>
           </table>
         </div>
+        ${renderAiPromptWidget(
+          "master_gear_plan",
+          "برومبت AI لاستشارة الجير والـ 100%/60% Scrolls بالتفصيل",
+          `أنا بلعب MapleLand 2.0 بساحر Ice/Lightning Mage وعايز خطة تفصيلية للجير من Lv.8 لحد Lv.200: إمتى أمشي All-INT وإمتى أحط نقط في LUK؟ إزاي أجيب Zakum Helmet و Icarus Cape و Sauna Robe و Yellow Umbrella و Reverse Aeas Hand؟ واشتري إيه من Elmos و Barun و Mirgel 44F بـ 100% Scrolls وإيه أشتريه جاهز من الماركت؟ اشرحلي باللهجة المصرية بالتفصيل الممل وبأمثلة أرقام M.ATT و LUK.`
+        )}
       </div>
 
       <div class="panel-box">
@@ -1563,6 +1737,11 @@
         </div>
         <div id="quizListContainer"></div>
       </div>
+      ${renderAiPromptWidget(
+        "tools_advisor",
+        "برومبت AI لمساعدة الحسابات + امتحان الـ 3rd Job + فحص الجير",
+        `أنا بلعب MapleLand 2.0 بساحر Ice/Lightning Mage، اشرحلي باللهجة المصرية بالتفصيل الممل: (1) إزاي أحسب إجمالي الـ LUK المطلوب لأي سلاح مع Zakum Helmet و Maple Warrior 19 و Horntail/Naricain بدون ما أضيع نقطة Base INT واحدة؟ (2) إزاي أحسب Magic Accuracy المطلوبة (143 لـ Regrets 3 و 172 لـ Oblivion 4) بالمعادلة الدقيقة؟ (3) إيه فخوخ امتحان التحول التالت Holy Stone الـ 5 أسئلة عشان مأخسرش Dark Crystal؟`
+      )}
     `;
 
     updateExpCalcOutput();
@@ -1695,6 +1874,21 @@
       const fig = e.target.closest(".zoomable-figure");
       if (fig) {
         openLightbox(fig.dataset.src, fig.dataset.title, fig.dataset.caption);
+        return;
+      }
+
+      const aiCopyBtn = e.target.closest(".btn-ai-copy");
+      if (aiCopyBtn) {
+        copyAiPrompt(aiCopyBtn.dataset.aiKey, aiCopyBtn);
+        return;
+      }
+
+      const openQuestsBtn = e.target.closest(".btn-open-stage-quests");
+      if (openQuestsBtn) {
+        state.subtab = "quests";
+        saveUiState();
+        renderActiveStage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 

@@ -138,8 +138,24 @@ window.IL_MAP_ROUTES = {
   },
 
   "stage-1#4": {
-    fromWhere: "من Ant Tunnel 2 / Victoria Island (Lv.21–30) ← Sahel 2 / Sand Hills (☆) أو Kerning PQ",
-    timeNote: "سفينة Orbis (جوه الكابينة!) ← Ariant | أو تاكسي لـ Kerning",
+    fromWhere: "من Ant Tunnel 2 / Victoria Island (لو حابب جروب عند Lv.21–30) ← Kerning City PQ",
+    timeNote: "Regular Cab لـ Kerning City عند Lakelis",
+    steps: [
+      {
+        fromKr: "개미굴 / 헤네시스 / 엘리니아", fromEn: "Ant Tunnel أو أي مدينة في Victoria",
+        fromMinimap: "assets/maps/ant_tunnel_2_minimap.png",
+        toMinimap: "assets/maps/kerning_city_minimap.png",
+        portalHint: "Return Scroll ← Regular Cab → Kerning City ← Lakelis",
+        toKr: "커닝시티 파티 퀘스트 (Lakelis)", toEn: "Kerning City PQ (Lv.21–30)",
+        npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab لـ Kerning City (في النص عند Lakelis)",
+        text: "ارجع Victoria بـ Return Scroll ← اركب **Regular Cab** لمدينة **Kerning City** ← اجمع بارتي 4 لاعبين من Lv.21 لـ 30 وكلم **Lakelis** في وسط المدينة!"
+      }
+    ]
+  },
+
+  "stage-1#5": {
+    fromWhere: "من Ant Tunnel 2 / Ellinia (بديل إضافي Lv.21–30 لو السيرفر زحمة) ← Sahel 2 & Sand Hills (☆)",
+    timeNote: "سفينة Orbis (جوه الكابينة!) ← Ariant",
     steps: [
       {
         fromKr: "개미굴 → 엘리니아 정거장", fromEn: "Ant Tunnel → Ellinia Station",
@@ -148,16 +164,15 @@ window.IL_MAP_ROUTES = {
         portalHint: "سفينة Orbis (ادخل Cabin!) ← رصيف Ariant",
         toKr: "오르비스 정거장 → 아리안트", toEn: "Orbis → Ariant Port",
         npcImg: "assets/mobs/crimson_balrog.png", npcName: "تحذير مهم: استخبى جوه الـ Cabin في السفينة!",
-        text: "لـ **Sahel 2**: ارجع لـ **Ellinia** ← اطلع يمين فوق لـ **Ellinia Station** ← اركب سفينة **Orbis** (*وأول ما تطلع ادخل باب الكابينة `Cabin` عشان Crimson Balrog مايقتلكش!*) ← في **Orbis** اركب سفينة **Ariant**."
+        text: "ارجع لـ **Ellinia** ← اطلع يمين فوق لـ **Ellinia Station** ← اركب سفينة **Orbis** (*وأول ما تطلع ادخل باب الكابينة `Cabin` عشان Crimson Balrog مايقتلكش!*) ← في **Orbis** اركب سفينة **Ariant**."
       },
       {
         fromKr: "아리안트 → 사헬지대 1", fromEn: "Ariant Town → Sahel 1",
         fromMinimap: "assets/maps/sahel_1_minimap.png",
         toMinimap: "assets/maps/sahel_2_minimap.png",
         portalHint: "أقصى يمين Ariant ← الصحراء ← يمين لـ Sahel 2 (وبوابة ☆)",
-        toKr: "사헬지대 2 (언덕 ☆) / 커닝 파퀘", toEn: "Sahel 2 / Sand Hills ☆",
-        npcImg: "assets/npcs/camel_cab.png", npcName: "أو للـ Kerning PQ: كلّم Lakelis في Kerning!",
-        text: "من **Ariant** اخرج يمين للصحراء لـ **Sahel 1 ← Sahel 2** (وفوق المنصة بوابة **☆ Hill of Sandstorms**). ولـ **Kerning PQ** عند Lv.21+: ارجع Victoria واركب Regular Cab لـ **Kerning City** عند NPC **Lakelis**!"
+        toKr: "사헬지대 2 / 모래바람 부는 언덕 (☆)", toEn: "Sahel 2 & Hill of Sandstorms ☆",
+        text: "من **Ariant** اخرج يمين للصحراء لـ **Sahel 1 ← Sahel 2** (وفوق المنصة بوابة **☆ Hill of Sandstorms** — 35 غرفة فاضية)."
       }
     ]
   },
@@ -245,16 +260,31 @@ window.IL_MAP_ROUTES = {
   },
 
   "stage-2#3": {
-    fromWhere: "من Eos Tower 94F / Ludibrium (أو Victoria Island) ← East Rocky Mountain 6 / Drumming Bunny ☆ / Ludi PQ",
-    timeNote: "أعلى Eos لـ PQ / تحت 94F لـ Bunny ☆ / تاكسي Perion",
+    fromWhere: "من Magatia / Eos Tower (لو حابب جروب Ludi PQ عند Lv.35–50) ← Eos Tower 101F",
+    timeNote: "سفينة Orbis → Ludibrium ← Eos Tower أعلى دور 101F",
     steps: [
       {
-        fromKr: "에오스탑 94층 / 100층", fromEn: "Eos 94F / 100F",
+        fromKr: "마가티아 / 루디브리엄", fromEn: "Magatia / Ludibrium",
+        fromMinimap: "assets/maps/ludibrium_minimap.png",
+        toMinimap: "assets/maps/eos_100_minimap.png",
+        portalHint: "شمال غرب Ludibrium ← Eos 100F ← اطلع البوابة اليمين فوق لـ 101F",
+        toKr: "에오스탑 101층 (루디 파퀘)", toEn: "Eos Tower 101F (Ludi PQ)",
+        text: "من **Ludibrium Town** امشي شمال غرب لـ **Eos Tower 100F** ← اطلع المنصة فوق يمين تدخل صالة **101F (Ludi PQ)** واجمع 6 لاعبين Lv.35–50!"
+      }
+    ]
+  },
+
+  "stage-2#4": {
+    fromWhere: "من Victoria Island أو Eos Tower (بديل إضافي لو 103/B-1 زحمة) ← East Rocky 6 / Drumming Bunny ☆",
+    timeNote: "تحت 94F لـ Bunny ☆ / أو Regular Cab لـ Perion",
+    steps: [
+      {
+        fromKr: "에오스탑 94층 / 100층", fromEn: "Eos Tower 94F",
         fromMinimap: "assets/maps/eos_94_minimap.png",
         toMinimap: "assets/maps/eos_100_minimap.png",
-        portalHint: "اطلع لـ 101F لـ Ludi PQ | أو انزل 76~90F لـ Drumming Bunny ☆",
-        toKr: "101층 파퀘 / 북치는 토끼 (☆)", toEn: "Ludi PQ (101F) & Drumming Bunny ☆",
-        text: "لو أنت في **Eos Tower**: اطلع فوق 100F لـ **101F (Ludi PQ)** من Lv.35+. ولو عايز غرفة **☆ Drumming Bunny (`북치는 토끼의 은신처 ☆`)**: انزل تحت 94F لمسار 76–90F واضغط `(↑)` على بوابة Minidungeon ☆!"
+        portalHint: "انزل أدوار 76~90F ← بوابة ☆ Minidungeon (↑)",
+        toKr: "북치는 토끼의 은신처 (☆ — 25 غرفة)", toEn: "Drumming Bunny Hideout (☆)",
+        text: "انزل تحت 94F لمسار 76–90F في **Eos Tower** واضغط `(↑)` على بوابة **☆ Minidungeon** لدخول 25 غرفة خاصة للـ Drumming Bunny (Chaos 60%)!"
       },
       {
         fromKr: "페리온 (فيكتوريا)", fromEn: "Perion (Victoria Island)",
@@ -263,7 +293,7 @@ window.IL_MAP_ROUTES = {
         portalHint: "Regular Cab لـ Perion ← اخرج البوابة اليمين لـ East Rocky 1 → 6",
         toKr: "동쪽바위산 6", toEn: "East Rocky Mountain 6",
         npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab → Perion",
-        text: "لو في Victoria وعايز **East Rocky Mountain 6**: اركب **Regular Cab** لمدينة **Perion** ← اخرج البوابة **اليمين** وامشي عبر East Rocky 1→5 لـ **East Rocky Mountain 6**!"
+        text: "ولو في Victoria وعايز **East Rocky Mountain 6**: اركب **Regular Cab** لمدينة **Perion** ← اخرج البوابة **اليمين** وامشي عبر East Rocky 1→5 لـ **East Rocky Mountain 6**!"
       }
     ]
   },
@@ -530,7 +560,7 @@ window.IL_MAP_ROUTES = {
   },
 
   "stage-5#1": {
-    fromWhere: "من Valley of the Antelope أو Leafre Town ← Forest of Crossroad (숲갈) & Round Table (☆)",
+    fromWhere: "من Valley of the Antelope أو Leafre Town (لو حابب جروب/بارتي) ← Forest of Crossroad (숲갈)",
     timeNote: "خريطة أو اتنين في غابة Minar!",
     steps: [
       {
@@ -539,15 +569,7 @@ window.IL_MAP_ROUTES = {
         toMinimap: "assets/maps/forest_crossroad_minimap.png",
         portalHint: "اطلع يسار/فوق من Antelope Valley (أو يمين تحت من Leafre)",
         toKr: "숲의 갈림길 (숲갈 — بارتي 2.45M/hr)", toEn: "Forest: Crossroad (숲갈)",
-        text: "لو أنت في **Valley of the Antelope**: اخرج من البوابة **اليسار/العلوية** ترجع مباشرة لـ **Forest: Crossroad (`숲의 갈림길`)** (مفترق طرق Minar Forest)!"
-      },
-      {
-        fromKr: "숲의 갈림길", fromEn: "Forest: Crossroad (لو رايح Round Table ☆)",
-        fromMinimap: "assets/maps/forest_crossroad_minimap.png",
-        toMinimap: "assets/maps/round_table_minimap.png",
-        portalHint: "الفرع الشمال/يمين لـ Battlefield of Fire & Water ← بوابة ☆ (↑)",
-        toKr: "원탁 (☆ — 30 غرفة 붉은 켄타우로스)", toEn: "Round Table Minidungeon (☆)",
-        text: "لو عايز تدخل **Round Table (☆ 30 غرفة للـ Red Kentaurus)**: خد البوابة اللي بتطلع شمال-يمين لـ **Battlefield of Fire & Water** ومنها اضغط `(↑)` على بوابة **☆ Minidungeon**!"
+        text: "لو أنت في **Valley of the Antelope**: اخرج من البوابة **اليسار/العلوية** ترجع مباشرة لـ **Forest: Crossroad (`숲의 갈림길`)** وانضم لبارتي في الدور التاني والتالت!"
       }
     ]
   },
@@ -602,6 +624,21 @@ window.IL_MAP_ROUTES = {
         portalHint: "من Crossroad شمال-يمين نحو Red/Dark Kentaurus → 좌2",
         toKr: "불과 어둠의 전장 (좌2)", toEn: "Battlefield of Fire & Darkness Left 2",
         text: "لو أنت في **Leafre** وعايز **Fire & Darkness Left 2 (`불어전 좌2`)**: امشي من Crossroad جهة مناطق الـ Kentaurus (**Battlefield of Fire & Darkness**) وخُد المنصة الشمال (`좌2`)!"
+      }
+    ]
+  },
+
+  "stage-5#4": {
+    fromWhere: "من Forest of Crossroad / Leafre (بديل 30 غرفة فاضية) ← Round Table of Kentaurus (☆)",
+    timeNote: "بوابة شمال يمين من Crossroad ← Battlefield of Fire & Water",
+    steps: [
+      {
+        fromKr: "숲의 갈림길", fromEn: "Forest: Crossroad",
+        fromMinimap: "assets/maps/forest_crossroad_minimap.png",
+        toMinimap: "assets/maps/round_table_minimap.png",
+        portalHint: "الفرع الشمال/يمين لـ Battlefield of Fire & Water ← بوابة ☆ (↑)",
+        toKr: "켄타우로스의 원탁 (☆ — 30 غرفة)", toEn: "Round Table Minidungeon (☆)",
+        text: "من **Forest: Crossroad** خد البوابة اللي بتطلع **شمال-يمين** لـ **Battlefield of Fire & Water** ومنها اقف في بوابة النجمة **☆ Minidungeon** واضغط `(↑)`! (خليك في دور Red/Black Kentaurus فقط)."
       }
     ]
   },

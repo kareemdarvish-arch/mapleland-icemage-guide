@@ -488,76 +488,112 @@
     `;
   }
 
-  function renderStageSubtabMaps(stage) {
-    const m = stage.maps || {};
-    const spots = m.huntingSpots || [];
-    const minis = m.minidungeons || [];
-
-    const spotsHtml = spots
-      .map((sp, spIdx) => {
-        const badgeCls =
-          sp.badgeType === "mini" ? "badge-mini" : sp.badgeType === "party" ? "badge-party" : "badge-primary";
-        const mediaCls = sp.render && sp.minimap ? "two-col" : "";
-        const routeGuide = sp.routeGuide || MAP_ROUTES[`${stage.id}#${spIdx}`];
-        return `
-        <div class="map-card">
-          <div class="map-card-head">
-            <div>
-              <h4>${esc(sp.name)}</h4>
-              <span class="kr-tag">${esc(sp.krName)}</span> · <span style="font-size:0.8rem;color:var(--gold);font-weight:700;">${esc(sp.levelRec)}</span>
-            </div>
-            <span class="map-badge ${badgeCls}">${esc(sp.badge)}</span>
+  function renderHuntingSpotCard(stageId, sp, spIdx) {
+    const tier = sp.tier || "solo";
+    const badgeCls =
+      sp.badgeType === "mini" ? "badge-mini" : sp.badgeType === "party" ? "badge-party" : "badge-primary";
+    const mediaCls = sp.render && sp.minimap ? "two-col" : "";
+    const routeGuide = sp.routeGuide || MAP_ROUTES[`${stageId}#${spIdx}`];
+    return `
+      <div class="map-card tier-${esc(tier)}">
+        ${sp.soloOrder ? `<div class="solo-order-strip">${esc(sp.soloOrder)}</div>` : ""}
+        <div class="map-card-head">
+          <div>
+            <h4>${esc(sp.name)}</h4>
+            <span class="kr-tag">${esc(sp.krName)}</span> · <span style="font-size:0.8rem;color:var(--gold);font-weight:700;">${esc(sp.levelRec)}</span>
           </div>
+          <span class="map-badge ${badgeCls}">${esc(sp.badge)}</span>
+        </div>
+        ${
+          sp.render || sp.minimap
+            ? `<div class="map-media-grid ${mediaCls}">
+                ${sp.render ? renderFigure(sp.render, `صورة الخريطة: ${sp.name}`, sp.name, sp.name) : ""}
+                ${sp.minimap ? renderFigure(sp.minimap, "الميني ماب (W)", `${sp.name} Minimap`, sp.name) : ""}
+              </div>`
+            : ""
+        }
+        <div class="map-card-body">
+          <div><strong>👾 الوحوش والدروب:</strong> ${rich(sp.mobs)}</div>
           ${
-            sp.render || sp.minimap
-              ? `<div class="map-media-grid ${mediaCls}">
-                  ${sp.render ? renderFigure(sp.render, `صورة الخريطة: ${sp.name}`, sp.name, sp.name) : ""}
-                  ${sp.minimap ? renderFigure(sp.minimap, "الميني ماب (W)", `${sp.name} Minimap`, sp.name) : ""}
+            sp.expensiveDrops && sp.expensiveDrops.length
+              ? `<div class="drops-showcase">
+                  <div class="drops-showcase-title">💰 الدروبات الغالية فقط (الجاكبوت) في الخريطة دي:</div>
+                  <div class="drops-grid">
+                    ${sp.expensiveDrops
+                      .map(
+                        (d) => `
+                      <div class="drop-chip">
+                        <div class="drop-icon-box">
+                          <img src="${esc(d.icon)}" alt="${esc(d.name)}" class="pixel-art" loading="lazy" />
+                        </div>
+                        <div class="drop-info">
+                          <div class="drop-name">${esc(d.name)}</div>
+                          ${d.krName ? `<span class="drop-kr">${esc(d.krName)}</span>` : ""}
+                          ${d.note ? `<div class="drop-note">${esc(d.note)}</div>` : ""}
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
                 </div>`
               : ""
           }
-          <div class="map-card-body">
-            <div><strong>👾 الوحوش والدروب:</strong> ${rich(sp.mobs)}</div>
-            ${
-              sp.expensiveDrops && sp.expensiveDrops.length
-                ? `<div class="drops-showcase">
-                    <div class="drops-showcase-title">💰 الدروبات الغالية فقط (الجاكبوت) في الخريطة دي:</div>
-                    <div class="drops-grid">
-                      ${sp.expensiveDrops
-                        .map(
-                          (d) => `
-                        <div class="drop-chip">
-                          <div class="drop-icon-box">
-                            <img src="${esc(d.icon)}" alt="${esc(d.name)}" class="pixel-art" loading="lazy" />
-                          </div>
-                          <div class="drop-info">
-                            <div class="drop-name">${esc(d.name)}</div>
-                            ${d.krName ? `<span class="drop-kr">${esc(d.krName)}</span>` : ""}
-                            ${d.note ? `<div class="drop-note">${esc(d.note)}</div>` : ""}
-                          </div>
-                        </div>
-                      `
-                        )
-                        .join("")}
-                    </div>
-                  </div>`
-                : ""
-            }
-            <div style="margin-top:6px;"><strong>💡 ليه الساحر بيتألق هنا؟</strong> ${rich(sp.why)}</div>
-            ${renderMapRouteGuide(routeGuide)}
-            <div class="callout callout-tip" style="margin:10px 0 0;padding:8px 11px;">
-              <strong>🚦 إشارة النقل للخريطة اللي بعدها:</strong>
-              <div>${rich(sp.moveSignal)}</div>
-            </div>
+          <div style="margin-top:6px;"><strong>💡 ليه الساحر بيتألق هنا؟</strong> ${rich(sp.why)}</div>
+          ${renderMapRouteGuide(routeGuide)}
+          <div class="callout callout-tip" style="margin:10px 0 0;padding:8px 11px;">
+            <strong>🚦 إشارة النقل للخريطة اللي بعدها:</strong>
+            <div>${rich(sp.moveSignal)}</div>
           </div>
         </div>
-      `;
-      })
-      .join("");
+      </div>
+    `;
+  }
+
+  function renderStageSubtabMaps(stage) {
+    const m = stage.maps || {};
+    const indexed = (m.huntingSpots || []).map((sp, spIdx) => ({ sp, spIdx }));
+    const minis = m.minidungeons || [];
+
+    const soloItems = indexed.filter((x) => !x.sp.tier || x.sp.tier === "solo");
+    const partyItems = indexed.filter((x) => x.sp.tier === "party");
+    const extraItems = indexed.filter((x) => x.sp.tier === "extra");
+
+    const soloHtml = soloItems.length
+      ? `
+        <div class="tier-section tier-section-solo">
+          <div class="tier-header tier-header-solo">
+            <div>
+              <h3>🥇 الخطة الأساسية السولو (#1 Solo Best Path — امشي هنا على طول)</h3>
+              <p>أسرع وأربح طريق سولو متجرب لـ MapleLand 2.0 بدون تشتيت ولا انتظار بارتي.</p>
+            </div>
+          </div>
+          <div class="${soloItems.length === 1 ? "grid-1" : "grid-2"}" style="gap:16px;">
+            ${soloItems.map((x) => renderHuntingSpotCard(stage.id, x.sp, x.spIdx)).join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+    const partyHtml = partyItems.length
+      ? `
+        <div class="tier-section tier-section-party">
+          <div class="tier-header tier-header-party">
+            <div>
+              <h3>👥 لو حابب تلعب في جروب / بارتي (خيار ثانوي بعد السولو)</h3>
+              <p>السولو فوق دايماً مفضّل عشان الحرية والميزو، لكن لو معاك صحاب أو بارتي جاهز فده أفضل خيار جماعي للمرحلة:</p>
+            </div>
+          </div>
+          <div class="${partyItems.length === 1 ? "grid-1" : "grid-2"}" style="gap:16px;">
+            ${partyItems.map((x) => renderHuntingSpotCard(stage.id, x.sp, x.spIdx)).join("")}
+          </div>
+        </div>
+      `
+      : "";
 
     const minisHtml = minis.length
       ? `
-      <div class="panel-box" style="margin-top:16px;">
+      <div class="panel-box" style="margin-top:16px;margin-bottom:0;">
         <h3>🌀 بوابات الـ Minidungeon (☆ — الغرف الخاصة 30~35 غرفة بدون زحمة)</h3>
         <div class="table-wrap">
           <table>
@@ -591,15 +627,40 @@
     `
       : "";
 
+    const extraCount = extraItems.length + (minis.length ? 1 : 0);
+    const extrasHtml =
+      extraItems.length || minis.length
+        ? `
+        <details class="alt-spots-details">
+          <summary class="alt-spots-summary">
+            <div>
+              <strong>🗂️ خيارات إضافية وبدائل (لو الماب السولو زحمة أو عايز فارم معين)</strong>
+              <span>مخفية هنا عشان متتشتتش — افتحها بس لو احتجت بديل</span>
+            </div>
+            <span class="q-tag q-opt">عرض ${extraCount} إضافات ▾</span>
+          </summary>
+          <div class="alt-spots-body">
+            ${
+              extraItems.length
+                ? `<div class="${extraItems.length === 1 ? "grid-1" : "grid-2"}" style="gap:16px;">
+                    ${extraItems.map((x) => renderHuntingSpotCard(stage.id, x.sp, x.spIdx)).join("")}
+                  </div>`
+                : ""
+            }
+            ${minisHtml}
+          </div>
+        </details>
+      `
+        : "";
+
     return `
       <div class="callout callout-info">
-        <strong>🗺️ خلاصة خطة التحرك بين الخرائط:</strong>
+        <strong>🗺️ القرار النهائي في المرحلة دي (السولو أولاً):</strong>
         <div>${rich(m.moveRuleSummary)}</div>
       </div>
-      <div class="grid-2" style="gap:16px;">
-        ${spotsHtml}
-      </div>
-      ${minisHtml}
+      ${soloHtml}
+      ${partyHtml}
+      ${extrasHtml}
     `;
   }
 

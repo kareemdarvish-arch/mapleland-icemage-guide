@@ -59,7 +59,7 @@ window.IL_TRAVEL_ATLAS = [
             toMinimap: "assets/maps/malaysia_trend_minimap.png",
             portalHint: "3,000 ميزو فقط",
             toKr: "말레이시아 / 태국 / 일본", toEn: "Malaysia / Thailand / Zipangu",
-            npcImg: "assets/npcs/spinel.png", npcName: "Spinel (스피넬)",
+            npcImg: "assets/npcs/spinel.png", npcName: "Spinel",
             text: "ماليزيا (85–120) وتايلاند (+3 Fame) واليابان (Showa + Neo Tokyo) بتروحلهم من أي مدينة بكلام **Spinel** بـ 3,000 ميزو رايح جاي."
           }
         ]
@@ -109,14 +109,14 @@ window.IL_TRAVEL_ATLAS = [
       }
     ],
     extraImages: [
-      { src: "assets/blog/1014_1.png", caption: "فتحة الشجرة في 솟아오른나무 1 المؤدية لـ مدرب التحول التاني" },
-      { src: "assets/blog/868_2.png", caption: "أعلى 솟아오른나무 3 — فتحة الشجرة عند Elmos (Wand/Earring INT 100%)" },
+      { src: "assets/blog/1014_1.png", caption: "فتحة الشجرة في Forest Up North 1 (شمال Ellinia) المؤدية لـ مدرب التحول التاني" },
+      { src: "assets/blog/868_2.png", caption: "أعلى Forest Up North 3 — فتحة الشجرة عند Elmos (Wand/Earring INT 100%)" },
       { src: "assets/blog/552_1.png", caption: "مسار الخروج من شرق Ellinia لـ Evil Energy Forest 1 & 2" },
       { src: "assets/blog/552_2.png", caption: "مكان Dimension Door للتحول التالت جوه Evil Energy Forest 2" }
     ],
     routes: [
       {
-        title: "طريق تاجر السحرة السري Elmos + طريق التحول التاني (솟아오른나무)",
+        title: "طريق تاجر السحرة السري Elmos + طريق التحول التاني (Forest Up North)",
         summaryTime: "مخرج شمال Ellinia ← شجرة عمودية 1 لـ 3",
         steps: [
           {
@@ -125,7 +125,7 @@ window.IL_TRAVEL_ATLAS = [
             toMinimap: "assets/maps/slime_tree_minimap.png",
             portalHint: "اطلع أقصى الشمال في Ellinia",
             toKr: "솟아오른나무 1 → 3", toEn: "The Tree That Grew 1 → 3",
-            text: "اخرج من بوابة شمال Ellinia تدخل Tree Dungeon ← ادخل 솟아오른나무 1 (التحول التاني في فتحة الدور التاني!) ← كمل لفوق لـ 2 ← 3 وادخل الفتحة العلوية خالص بالضغط على (↑) تلاقي **Elmos** (Wand M.ATT 100% بـ 70k و Earring INT 100% بـ 35k!)."
+            text: "اخرج من بوابة شمال Ellinia تدخل Tree Dungeon ← ادخل Forest Up North 1 (شمال Ellinia) (التحول التاني في فتحة الدور التاني!) ← كمل لفوق لـ 2 ← 3 وادخل الفتحة العلوية خالص بالضغط على (↑) تلاقي **Elmos** (Wand M.ATT 100% بـ 70k و Earring INT 100% بـ 35k!)."
           },
           {
             fromKr: "엘리니아 / 리스항구", fromEn: "Ellinia أو Lith Harbor",
@@ -166,7 +166,7 @@ window.IL_TRAVEL_ATLAS = [
         ]
       },
       {
-        title: "خريطة 2: الجرف الجليدي — Sharp Cliff 2 و باب 설원의 성지 (امتحان الـ 3rd Job!)",
+        title: "خريطة 2: الجرف الجليدي — Sharp Cliff 2 و باب Holy Ground at the Snowfield (امتحان الـ 3rd Job!)",
         subtitle: "اتأكد معاك Eisen Speed (ممنوع الزحلقة!) و 2 Refined Dark Crystals قبل ما تدخل عند Jeff",
         image: "assets/worldmaps/WorldMap021.png",
         width: 640,
@@ -276,7 +276,7 @@ window.IL_TRAVEL_ATLAS = [
   },
   {
     id: "tr-nihal-aqua-herb",
-    region: "5. صحراء Ariant/Magatia (103, B-1, C-2, 201, 202) + قاع البحر (깊바협2 & 빨코2·3)",
+    region: "5. صحراء Ariant/Magatia (103, B-1, C-2, 201, 202) + قاع البحر (Deep Sea Gorge 2 &)",
     krRegion: "마가티아 (103호 · B-1 · C-2 · 201 · 202 · 로미오) · 아쿠아리움 (스퀴드 · 깊바협2) · 백초마을 (빨코2·3)",
     annotatedMaps: [
       {
@@ -299,7 +299,7 @@ window.IL_TRAVEL_ATLAS = [
         ]
       },
       {
-        title: "خريطة 2: Aqua Road (WorldMap040) — طريق Squids & Deep Sea Gorge 2 (깊바협2!)",
+        title: "خريطة 2: Aqua Road (WorldMap040) — طريق Squids & Deep Sea Gorge 2",
         subtitle: "من Orbis Tower B2 تنزل للميه لحد Aquarium ومن البوابة اللي تحت يمين لـ Gorge 1 ← 2!",
         image: "assets/worldmaps/WorldMap040.png",
         width: 640,
@@ -351,7 +351,7 @@ window.IL_TRAVEL_ATLAS = [
             toMinimap: "assets/maps/red_nose_2_minimap.png",
             portalHint: "Dolphin (10,000 ميزو) ← يمين 3 خرائط",
             toKr: "빨코 2·3 / 깊바협 2", toEn: "Red-Nose 2·3 & Deep Sea Gorge 2",
-            text: "لـ **Red-Nose 2·3**: ادفع 10k للدولفين ينزلك Herb Town ← امشي لحد Red-Nose 2 & 3! ولـ **Deep Sea Gorge 2 (깊바협2)**: من Aquarium اطلع يمين تحت ← East Sea ← Gorge 1 ← **Gorge 2** (Squids عند 100+ و Gobies بـ BB20 عند 120+)."
+            text: "لـ **Red-Nose 2·3**: ادفع 10k للدولفين ينزلك Herb Town ← امشي لحد Red-Nose 2 & 3! ولـ **Deep Sea Gorge 2**: من Aquarium اطلع يمين تحت ← East Sea ← Gorge 1 ← **Gorge 2** (Squids عند 100+ و Gobies بـ BB20 عند 120+)."
           }
         ]
       }
@@ -417,7 +417,7 @@ window.IL_TRAVEL_ATLAS = [
             toMinimap: "assets/maps/sky_nest_2_minimap.png",
             portalHint: "West Border ← Entrance of Sky Nest ← Sky Nest 1 → 2",
             toKr: "하늘 둥지 2 (하둥2)", toEn: "Sky Nest 2 (M.ATT 626+)",
-            text: "للـ **Sky Nest 2 (하둥2)** (Lv.73–88): اخرج من يمين فوق Leafre ← West Border ← اطلع منصة الخشب فوق في Entrance to Sky Nest ← 1 ← **2**! (ولـ **Antelope**: كمل في نفس الغابة لتحت يمين)."
+            text: "للـ **Sky Nest 2** (Lv.73–88): اخرج من يمين فوق Leafre ← West Border ← اطلع منصة الخشب فوق في Entrance to Sky Nest ← 1 ← **2**! (ولـ **Antelope**: كمل في نفس الغابة لتحت يمين)."
           },
           {
             fromKr: "산양의 골짜기", fromEn: "Valley of the Antelope",
@@ -480,7 +480,7 @@ window.IL_TRAVEL_ATLAS = [
             toMinimap: "assets/maps/malaysia_fantasy_3_minimap.png",
             portalHint: "يمين لـ Kampung ← انزل تحت يسار",
             toKr: "테마파크 3 / 스푸키 월드 입구", toEn: "Baichrola (87) & Gallopera (94)",
-            npcImg: "assets/npcs/spinel.png", npcName: "Spinel (스피넬)",
+            npcImg: "assets/npcs/spinel.png", npcName: "Spinel",
             text: "كلم **Spinel** واختار ماليزيا ← امشي يمين عبر Muddy Banks (خُد +10 Fame عند Malek في 95!) لـ Kampung Village ← انزل يمين تحت Hibiscus ← يسار لـ **Fantasy Theme Park 3 (Baichrola)** و **Spooky World Ent. (Gallopera)**!"
           },
           {

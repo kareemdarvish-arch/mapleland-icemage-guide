@@ -58,10 +58,59 @@
       .replace(/'/g, "&#39;");
   }
 
+  function wrapBdiRuns(escapedHtml) {
+    if (!escapedHtml) return "";
+    const parts = String(escapedHtml).split(/(<[^>]+>)/g);
+    let inIsolated = false;
+    return parts
+      .map((part) => {
+        if (!part) return "";
+        if (part[0] === "<") {
+          const low = part.toLowerCase();
+          if (low.startsWith("<code") || low.startsWith("<bdi")) inIsolated = true;
+          else if (low.startsWith("</code") || low.startsWith("</bdi")) inIsolated = false;
+          return part;
+        }
+        if (inIsolated) return part;
+        const seg = part
+          .replace(/&#39;/g, "\uE001")
+          .replace(/&quot;/g, "\uE002")
+          .replace(/&lt;/g, "\uE003")
+          .replace(/&gt;/g, "\uE004")
+          .replace(/&amp;/g, "\uE005");
+        const w =
+          "(?:[A-Za-z\\uac00-\\ud7af](?:[A-Za-z0-9\\uac00-\\ud7af%+#\\uE001]|\\.(?=[A-Za-z0-9]))*|[+#\\-]?\\d+(?:[.,:]\\d+)*(?:[A-Za-z%+#]+)?)";
+        const tok =
+          "(?:\\uE003" +
+          w +
+          "(?:\\s+" +
+          w +
+          ")*\\uE004|" +
+          w +
+          "(?:\\s*\\([A-Za-z0-9\\uac00-\\ud7af%+#.,/\\-\\s–·&\\uE001\\uE005]+\\))?)";
+        const sep =
+          "(?:\\s*[\\-–~·/+→]\\s*|\\s*,\\s*(?=[A-Za-z0-9\\uac00-\\ud7af+#])|\\s*\\uE005\\s*|\\s+)";
+        const pat = new RegExp("(" + tok + "(?:" + sep + tok + ")*)", "g");
+        return seg
+          .replace(pat, '<bdi dir="ltr">$1</bdi>')
+          .replace(/\uE001/g, "&#39;")
+          .replace(/\uE002/g, "&quot;")
+          .replace(/\uE003/g, "&lt;")
+          .replace(/\uE004/g, "&gt;")
+          .replace(/\uE005/g, "&amp;");
+      })
+      .join("");
+  }
+
+  function bidiText(val) {
+    return wrapBdiRuns(esc(val));
+  }
+
   function rich(val) {
-    return esc(val)
+    const html = esc(val)
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/`([^`]+)`/g, '<code class="kr-tag">$1</code>');
+    return wrapBdiRuns(html);
   }
 
   function formatNum(n) {
@@ -310,14 +359,14 @@
                 <span class="step-num">${idx + 1}</span>
                 <div style="flex:1;min-width:0;">
                   <div class="route-transition-bar">
-                    <span class="map-name-chip">${esc(st.fromKr)} (${esc(st.fromEn)})</span>
-                    <span class="portal-dir-pill">◀ ${esc(st.portalHint)} ◀</span>
-                    <span class="map-name-chip target-chip">${esc(st.toKr)} (${esc(st.toEn)})</span>
+                    <span class="map-name-chip">${bidiText(st.fromEn)}${st.fromKr ? `<small class="kr-sub" dir="ltr">${esc(st.fromKr)}</small>` : ""}</span>
+                    <span class="portal-dir-pill">◀ ${bidiText(st.portalHint)} ◀</span>
+                    <span class="map-name-chip target-chip">${bidiText(st.toEn)}${st.toKr ? `<small class="kr-sub" dir="ltr">${esc(st.toKr)}</small>` : ""}</span>
                   </div>
                   <div>${rich(st.text)}</div>
                   ${
                     st.npcImg
-                      ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${esc(st.npcName)}</strong><span style="font-size:0.77rem;color:var(--text-muted);">اضغط على الشخصية أو ادخل البوابة</span></div></div>`
+                      ? `<div class="npc-inline-card"><img src="${esc(st.npcImg)}" alt="${esc(st.npcName)}" class="pixel-art" /><div><strong>${bidiText(st.npcName)}</strong><span style="font-size:0.77rem;color:var(--text-muted);">اضغط على الشخصية أو ادخل البوابة</span></div></div>`
                       : ""
                   }
                   ${
@@ -326,13 +375,13 @@
                         <div class="step-minimap-pair">
                           ${
                             st.fromMinimap
-                              ? `<div class="mini-map-thumb" data-src="${esc(st.fromMinimap)}" data-title="خريطة الانطلاق: ${esc(st.fromKr)}" data-caption="${esc(st.fromEn)} — اضغط للتكبير"><img src="${esc(st.fromMinimap)}" alt="${esc(st.fromEn)}" /><span>من: ${esc(st.fromKr)} 🔍</span></div>`
+                              ? `<div class="mini-map-thumb" data-src="${esc(st.fromMinimap)}" data-title="خريطة الانطلاق: ${esc(st.fromEn)}" data-caption="${esc(st.fromKr || st.fromEn)} — اضغط للتكبير"><img src="${esc(st.fromMinimap)}" alt="${esc(st.fromEn)}" /><span>من: ${bidiText(st.fromEn)} 🔍</span></div>`
                               : ""
                           }
-                          <span class="mini-arrow-mid">◀ ${esc(st.portalHint)} ◀</span>
+                          <span class="mini-arrow-mid">◀ ${bidiText(st.portalHint)} ◀</span>
                           ${
                             st.toMinimap
-                              ? `<div class="mini-map-thumb" data-src="${esc(st.toMinimap)}" data-title="الخريطة التالية: ${esc(st.toKr)}" data-caption="${esc(st.toEn)} — اضغط للتكبير"><img src="${esc(st.toMinimap)}" alt="${esc(st.toEn)}" /><span>إلى: ${esc(st.toKr)} 🔍</span></div>`
+                              ? `<div class="mini-map-thumb" data-src="${esc(st.toMinimap)}" data-title="الخريطة التالية: ${esc(st.toEn)}" data-caption="${esc(st.toKr || st.toEn)} — اضغط للتكبير"><img src="${esc(st.toMinimap)}" alt="${esc(st.toEn)}" /><span>إلى: ${bidiText(st.toEn)} 🔍</span></div>`
                               : ""
                           }
                         </div>
@@ -622,9 +671,9 @@
         <summary class="map-route-summary">
           <div class="map-route-title-wrap">
             <span class="map-route-kicker">🧭 الطريق التفصيلي لهنا من المكان اللي انت فيه حالياً (خطوة بخطوة بالصور):</span>
-            <strong>${esc(routeGuide.fromWhere)}</strong>
+            <strong>${bidiText(routeGuide.fromWhere)}</strong>
           </div>
-          ${routeGuide.timeNote ? `<span class="q-tag q-must">${esc(routeGuide.timeNote)}</span>` : ""}
+          ${routeGuide.timeNote ? `<span class="q-tag q-must">${bidiText(routeGuide.timeNote)}</span>` : ""}
         </summary>
         <div class="map-route-body">
           ${renderRouteStepsHtml(routeGuide.steps || [])}
@@ -724,17 +773,80 @@
     const partyItems = indexed.filter((x) => x.sp.tier === "party");
     const extraItems = indexed.filter((x) => x.sp.tier === "extra");
 
+    const extractStepMeta = (sp, idx) => {
+      const rawName = String(sp.name || "");
+      const mName = rawName.match(/^([^:]+):\s*(.+)$/);
+      const rangeLabel = mName ? mName[1].trim() : String(sp.recommendedLevels || "");
+      const shortTitle = mName ? mName[2].trim() : rawName;
+      return { num: idx + 1, rangeLabel, shortTitle };
+    };
+
+    const soloRoadmapHtml =
+      soloItems.length > 0
+        ? `
+          <div class="solo-roadmap-bar">
+            <div class="solo-roadmap-title">${
+              soloItems.length > 1
+                ? "🧭 خطوات التلفيل السولو بالترتيب داخل هذه المرحلة (اضغط على الخطوة للنزول إليها مباشرة):"
+                : "🧭 الخطوة السولو الأساسية والوحيدة لهذه المرحلة:"
+            }</div>
+            <div class="solo-roadmap-steps">
+              ${soloItems
+                .map((x, idx) => {
+                  const meta = extractStepMeta(x.sp, idx);
+                  const arrow = idx < soloItems.length - 1 ? '<span class="roadmap-arrow">◀</span>' : "";
+                  return `<button type="button" class="roadmap-pill-btn" data-target-id="solo-step-${esc(stage.id)}-${x.spIdx}"><span class="roadmap-pill-num">خطوة ${meta.num}</span><span class="roadmap-pill-lv">${bidiText(meta.rangeLabel)}</span><span class="roadmap-pill-name">${bidiText(meta.shortTitle)}</span></button>${arrow}`;
+                })
+                .join("")}
+            </div>
+            ${
+              stage.id === "stage-4"
+                ? `<div style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fde68a;font-size:0.84rem;">⚡ <strong>بداية المرحلة (من لفل 70 إلى 74):</strong> لو الماجيك أتاك أقل من 626 عند التحول التالت، اقعد بس 3–4 لفلات في <bdi dir="ltr">Magatia Lab 201</bdi> وبعدها اطلع فوراً على <bdi dir="ltr">Sky Nest 2</bdi> بالأسفل.</div>`
+                : ""
+            }
+          </div>
+        `
+        : "";
+
+    const soloTimelineHtml = soloItems
+      .map((x, idx) => {
+        const meta = extractStepMeta(x.sp, idx);
+        const isLast = idx === soloItems.length - 1;
+        const nextMeta = !isLast ? extractStepMeta(soloItems[idx + 1].sp, idx + 1) : null;
+        const stepTitleWord = soloItems.length === 1 ? "الخطوة الوحيدة الأفضل (#1)" : `الخطوة رقم (${meta.num}) في هذه المرحلة`;
+        const connectorHtml = nextMeta
+          ? `<div class="solo-step-connector">⬇️ لما تخلّص <strong>الخطوة (${meta.num})</strong> وتوصل للفل المطلوب ⇐ انقل فوراً إلى <strong>الخطوة رقم (${nextMeta.num})</strong>: ${bidiText(nextMeta.rangeLabel)} — ${bidiText(nextMeta.shortTitle)} ⬇️</div>`
+          : "";
+        return `
+          <div class="solo-timeline-item ${isLast ? "is-last" : ""}" id="solo-step-${esc(stage.id)}-${x.spIdx}">
+            <div class="solo-step-rail">
+              <span class="solo-step-circle" title="${esc(stepTitleWord)}">${meta.num}</span>
+            </div>
+            <div class="solo-timeline-content">
+              <div class="solo-step-banner">
+                <span>📍 ${bidiText(stepTitleWord)}: <strong>${bidiText(meta.shortTitle)}</strong></span>
+                <span class="step-lv-pill">${bidiText(meta.rangeLabel)}</span>
+              </div>
+              ${renderHuntingSpotCard(stage.id, x.sp, x.spIdx)}
+            </div>
+          </div>
+          ${connectorHtml}
+        `;
+      })
+      .join("");
+
     const soloHtml = soloItems.length
       ? `
         <div class="tier-section tier-section-solo">
           <div class="tier-header tier-header-solo">
             <div>
-              <h3>🥇 الخطة الأساسية السولو (#1 Solo Best Path — امشي هنا على طول)</h3>
-              <p>أسرع وأربح طريق سولو متجرب لـ MapleLand 2.0 بدون تشتيت ولا انتظار بارتي.</p>
+              <h3>🥇 خطة السولو الأفضل (بالترتيب من فوق لتحت بدون تشتيت)</h3>
+              <p>${rich("أسرع وأربح خطوات سولو مجربة لـ MapleLand 2.0 — امشي خطوة بخطوة بالترتيب من الخطوة 1 للآخرة.")}</p>
             </div>
           </div>
-          <div class="${soloItems.length === 1 ? "grid-1" : "grid-2"}" style="gap:16px;">
-            ${soloItems.map((x) => renderHuntingSpotCard(stage.id, x.sp, x.spIdx)).join("")}
+          ${soloRoadmapHtml}
+          <div class="solo-timeline">
+            ${soloTimelineHtml}
           </div>
         </div>
       `
@@ -1210,8 +1322,8 @@
                   (d) => `
                 <tr>
                   <td class="mono">${esc(d.level)}</td>
-                  <td><strong>${esc(d.item)}</strong></td>
-                  <td>${esc(d.monsters)}</td>
+                  <td><strong>${bidiText(d.item)}</strong></td>
+                  <td>${bidiText(d.monsters)}</td>
                   <td>${rich(d.source)}</td>
                 </tr>
               `
@@ -1366,9 +1478,9 @@
     const fiveMinNeed = expHr / 12;
     const permTip =
       curLv >= 140
-        ? "معيار Lv.140–200 الدائم: Oblivion 2·4 / Beyond Memory ☆ / 깊바협2 (Big Bang 20 + 940+ M.ATT)."
+        ? "معيار Lv.140–200 الدائم: Oblivion 2·4 / Beyond Memory ☆ / Deep Sea Gorge 2 (Big Bang 20 + 940+ M.ATT)."
         : curLv >= 120
-        ? "معيار Lv.120–140 الدائم: Regrets 3·4 (143 Magic Acc) أو Restoring Memory ☆ أو 깊바협2."
+        ? "معيار Lv.120–140 الدائم: Regrets 3·4 (143 Magic Acc) أو Restoring Memory ☆ أو Deep Sea Gorge 2."
         : curLv >= 85
         ? "معيار Lv.85–120 الدائم: Valley of the Antelope · Forest Crossroad · ماليزيا (Baichrola/Gallopera) · Squids."
         : curLv >= 70
@@ -1541,7 +1653,7 @@
             <button type="button" class="subtab-btn exp-preset" data-rate="2">Red-Nose 2 (~2M)</button>
             <button type="button" class="subtab-btn exp-preset" data-rate="4.5">Sky Nest 2 (~4.5M)</button>
             <button type="button" class="subtab-btn exp-preset" data-rate="12">Regrets 3 (~12M)</button>
-            <button type="button" class="subtab-btn exp-preset" data-rate="30">깊바협2 BB20 (~30M)</button>
+            <button type="button" class="subtab-btn exp-preset" data-rate="30">Deep Sea Gorge 2 BB20 (~30M)</button>
             <button type="button" class="subtab-btn exp-preset" data-rate="45">Oblivion 4 (~45M)</button>
           </div>
           <div id="expCalcResult" class="calc-result"></div>
@@ -1590,7 +1702,7 @@
         <!-- CALC 3: MAGIC ACCURACY FORMULA -->
         <div class="panel-box" style="margin:0;">
           <h3>🎯 حاسبة دقة السحر (Magic Accuracy 2.0)</h3>
-          <p style="margin:0 0 8px;color:var(--text-muted);font-size:0.84rem;">الصيغة: <code class="kr-tag">{ floor(Total INT / 10) + floor(Total LUK / 10) } × 5</code> (لازم 143 عند 후3 و 172 عند 망4!)</p>
+          <p style="margin:0 0 8px;color:var(--text-muted);font-size:0.84rem;">${rich("الصيغة: `{ floor(Total INT / 10) + floor(Total LUK / 10) } × 5` (لازم 143 عند **Regrets 3** و 172 عند **Oblivion 4**!)")}</p>
           <div class="grid-2" style="gap:10px;">
             <div class="calc-field">
               <label for="accTotalInt">إجمالي INT (Total INT باللبس والـ MW)</label>
@@ -1665,7 +1777,7 @@
         </div>
 
         <div class="panel-box" style="margin:0;">
-          <h3>💸 مقارنة الـ Leech (쩔) مقابل السولو للـ Mage</h3>
+          <h3>💸 مقارنة الـ Leech (التدريب المدفوع) مقابل السولو للساحر</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1874,6 +1986,19 @@
       const fig = e.target.closest(".zoomable-figure");
       if (fig) {
         openLightbox(fig.dataset.src, fig.dataset.title, fig.dataset.caption);
+        return;
+      }
+
+      const roadmapBtn = e.target.closest(".roadmap-pill-btn");
+      if (roadmapBtn) {
+        const targetId = roadmapBtn.dataset.targetId;
+        const cardEl = targetId ? document.getElementById(targetId) : null;
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          cardEl.classList.remove("step-pulse");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("step-pulse");
+        }
         return;
       }
 

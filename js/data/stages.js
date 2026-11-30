@@ -9,13 +9,13 @@ window.IL_STAGES = [
     maxLevel: 8,
     shortTitle: "المرحلة 0: جزيرة المبتدئين (0→8)",
     fullTitle: "من لفل 0 لحد لفل 8 — بداية الساحر على Maple Island والتحول الأول بدري في Ellinia!",
-    jobTitle: "Beginner (초보자 → 마법사 준비)",
+    jobTitle: "Beginner (التجهيز للتحول الأول)",
     krJob: "초보자 → Lv.8 마법사 전직",
     icon: "assets/items/wand_wood.png",
     kpis: [
       { label: "أهم رقم مطلوب", val: "Lv.8 + INT 20+ (أول تحول في اللعبة!)" },
       { label: "مكان البداية", val: "Maple Island → Southperry" },
-      { label: "وجهة التحول", val: "Ellinia Magic Library (하인즈)" }
+      { label: "وجهة التحول", val: "Ellinia Magic Library" }
     ],
     build: {
       statRule: "على عكس كل الوظائف التانية اللي بتستنى لـ Lv.10، الساحر بيتحوّل بدري عند **Lv.8**! عشان كده من لفل 1 لحد لفل 8: أول ما توصل لفل 8 اتأكد إن الـ **INT الأساسي (Base INT) بتاعك 20 على الأقل** (ولو ماشي All-INT حط كل نقطك في INT وسيب STR و DEX على 4 و LUK على 4!). خد بالك متضغطش Auto-Assign عشان ميحطلكش في STR أو DEX!",
@@ -40,12 +40,12 @@ window.IL_STAGES = [
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 الخطة السولو الوحيدة (Lv.0 → Lv.8): امشي يمين على طول من Mushroom Town لحد Southperry واقتل Snails/Shrooms، وأول ما تجيب Lv.8 + Base INT 20 اركب السفينة فوراً لـ Ellinia!",
+      moveRuleSummary: "🥇 خطة البداية السولو الوحيدة (من لفل 0 إلى لفل 8): امشي يمين على طول من Mushroom Town لحد Southperry واقتل القواقع والعيش الغراب، وأول ما توصل لفل 8 ومعاك Base INT 20 اركب السفينة فوراً!",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "🥇 الخطة الوحيدة (Lv.1–8 سولو)",
-          name: "حقول Amherst وغرب Southperry",
+          soloOrder: "الخطوة رقم (1) الوحيدة — من لفل 1 إلى لفل 8 (أول مرحلة سولو)",
+          name: "من لفل 1 إلى 8: حقول Amherst وغرب Southperry",
           krName: "암허스트 / 사우스페리 서쪽 필드",
           levelRec: "Lv.1 – Lv.8",
           badge: "بداية سريعة",
@@ -60,7 +60,7 @@ window.IL_STAGES = [
       minidungeons: []
     },
     travel: {
-      overview: "رحلة البداية المصورة من Mushroom Village لميناء Southperry، ثم السفينة لقارة Victoria Island، ثم التاكسي لمدينة السحرة Ellinia (엘리니아) للتحول الأول عند Lv.8!",
+      overview: "رحلة البداية المصورة من Mushroom Village لميناء Southperry، ثم السفينة لقارة Victoria Island، ثم التاكسي لمدينة السحرة Ellinia للتحول الأول عند Lv.8!",
       annotatedMaps: [
         {
           title: "خريطة جزيرة المبتدئين (WorldMap000) — دايماً اتحرك لليمين لحد Southperry!",
@@ -80,7 +80,7 @@ window.IL_STAGES = [
         }
       ],
       extraImages: [
-        { src: "assets/blog/827_1.jpg", caption: "مدخل مكتبة السحرة Magic Library (마법도서관) أعلى شجرة Ellinia عند Grendel" }
+        { src: "assets/blog/827_1.jpg", caption: "مدخل مكتبة السحرة Magic Library أعلى شجرة Ellinia عند Grendel" }
       ],
       routes: [
         {
@@ -94,7 +94,7 @@ window.IL_STAGES = [
               portalHint: "البوابات اليمين على طول ← الميناء",
               toKr: "사우스페리 (사선항구)", toEn: "Southperry Port (عند Lv.8)",
               npcImg: "assets/npcs/shanks.png", npcName: "Shanks (قبطان السفينة في Southperry)",
-              text: "اقتل القواقع وانت ماشي لليمين لحد Amherst ← كمّل يمين لميناء Southperry. أول ما توصل **Lv.8 + Base INT 20+** كلّم الكابتن Shanks واركب السفينة لـ Lith Harbor (리스항구)!"
+              text: "اقتل القواقع وانت ماشي لليمين لحد Amherst ← كمّل يمين لميناء Southperry. أول ما توصل **Lv.8 + Base INT 20+** كلّم الكابتن Shanks واركب السفينة لـ Lith Harbor!"
             },
             {
               fromKr: "리스항구", fromEn: "Lith Harbor",
@@ -103,7 +103,7 @@ window.IL_STAGES = [
               portalHint: "Regular Cab (التاكسي العادي الأصفر)",
               toKr: "엘리니아 (마법도서관)", toEn: "Ellinia Magic Library (Grendel)",
               npcImg: "assets/npcs/regular_cab.png", npcName: "Regular Cab (في نص Lith Harbor)",
-              text: "أول ما تنزل الميناء كلّم التاكسي العادي واختار **Ellinia (엘리니아)**. جوه المدينة اطلع فوق قمة الشجرة في النص وادخل **Magic Library** ← كلّم **Grendel (하인즈)** وتحوّل لـ Magician!"
+              text: "أول ما تنزل الميناء كلّم التاكسي العادي واختار **Ellinia**. جوه المدينة اطلع فوق قمة الشجرة في النص وادخل **Magic Library** ← كلّم **Grendel** وتحوّل لـ Magician!"
             }
           ]
         }
@@ -113,7 +113,7 @@ window.IL_STAGES = [
       priorityTip: "ماتشتريش أي لبس من المتاجر في الجزيرة! أول ما تتحول Magician عند Lv.8 هتاخد أول Wood Wand (أو اشتريه من متجر Ellinia بـ ~500 ميزو) وأول HP/MP Potions.",
       items: [
         { slot: "سلاح Lv.8", name: "Wooden Wand / Hardwood Wand", icon: "assets/items/wand_wood.png", desc: "أول سلاح ساحر عند Lv.8 — تقدر تشتريه من متجر Ellinia وتسيبه معاك لحد Lv.30–40 لو مسكرل M.ATT 100% عند Elmos." },
-        { slot: "الدرع الواقي", name: "معدات المبتدئين → Pan Lid (عند Lv.10+)", icon: "assets/items/shield_pan_lid.png", desc: "أول ما تنزل Victoria ابدأ جمع/اشتري Pan Lid (냄비 뚜껑 — Lv.10 Common Shield بدون شروط!)." }
+        { slot: "الدرع الواقي", name: "معدات المبتدئين → Pan Lid (عند Lv.10+)", icon: "assets/items/shield_pan_lid.png", desc: "أول ما تنزل Victoria ابدأ جمع/اشتري Pan Lid (Lv.10 Common Shield بدون شروط!)." }
       ]
     },
     questIds: ["q-maple-island-start", "q-1st-job-mage"]
@@ -129,7 +129,7 @@ window.IL_STAGES = [
     maxLevel: 30,
     shortTitle: "المرحلة 1: Magician (8→30)",
     fullTitle: "من لفل 8 لحد لفل 30 — تأسيس الساحر (MP Increase قبل Claw)، خطة All-INT، وأول أرباح",
-    jobTitle: "Magician (매지션 · 1차 전직)",
+    jobTitle: "Magician (الساحر — التحول الأول)",
     krJob: "1차 전직 매지션 (67 SP)",
     icon: "assets/items/weapon_paintbrush.png",
     kpis: [
@@ -157,7 +157,7 @@ window.IL_STAGES = [
       skillExplanations: [
         "ليه بنبدأ بـ Energy Bolt 1 بس؟ عشان نفتح بيها Lv.8–14 بسرعة لحد ما نمكس Improved MaxMP Increase 10 وبعدها Magic Claw 20 (الضربة المزدوجة اللي هتعوّضك عن أي تأخير!).",
         "إزاي تشغّل Magic Guard بذكاء (مقالة 827): Magic Guard بيحمي دمك بنسبة 80% على حساب الـ MP. في الخرائط اللي بتموت فيها الوحوش بضربة واحدة وسهلة، **اطفِ Magic Guard** عشان متصرفش MP Potions غالية على الفاضي؛ وشغّله دايماً قدام الوحوش التقيلة وفي الـ Bosses وفي التحولات!",
-        "قبل ما توصل Lv.30 لازم تصرف الـ **67 SP كلهم (الباقي = 0)** عشان Grendel (하인즈) يرضى يديك رسالة التحول التاني!"
+        "قبل ما توصل Lv.30 لازم تصرف الـ **67 SP كلهم (الباقي = 0)** عشان Grendel يرضى يديك رسالة التحول التاني!"
       ],
       patch20Alerts: [
         "صيغة دقة السحر (Magic Accuracy) في MapleLand 2.0: `{ trunc(Total INT / 10) + trunc(Total LUK / 10) } × 5`. بفضل الـ INT العالي في All-INT، الساحر تقريباً مش بيجيب MISS على Evil Eye حتى عند Lv.25!",
@@ -165,12 +165,12 @@ window.IL_STAGES = [
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 خطة السولو الأسرع (1→2→3 بالترتيب بدون تشتيت): من Lv.8–15 اقعد في Slime Tree ← من Lv.15–20 اطلع Caution Falling Down ← من Lv.20–30 استقر في Ant Tunnel 2 / Mushroom Cave ☆! (خيار الجروب KPQ وخيار Pig Farm/Sahel موجودين تحت لو حبيت).",
+      moveRuleSummary: "🥇 خطة السولو بالترتيب الصحيح (خطوة 1 ← 2 ← 3 بدون أي تشتيت): أول خطوة من لفل 8 لـ 15 اقعد في **Slime Tree** ← أول ما توصل لفل 15 انقل لـ **Caution Falling Down** لحد لفل 20 ← ومن لفل 20 لـ 30 استقر في **Ant Tunnel 2 / Mushroom Cave ☆** لحد التحول الثاني! (خيار البارتي Kerning PQ تحت لو معاك 4 أفراد).",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "1️⃣ الخطوة الأولى السولو (Lv.8–15)",
-          name: "Lv.8–15: Slime Tree (남쪽숲 나무던전 1)",
+          soloOrder: "الخطوة رقم (1) — من لفل 8 إلى لفل 15 (ابدأ هنا فور التحول الأول)",
+          name: "من لفل 8 إلى 15: Slime Tree (بداية الساحر)",
           krName: "남쪽숲 나무던전 1 (슬라임굴) — البداية السولو الأفضل",
           levelRec: "Lv.8 – Lv.15",
           badge: "سولو #1 (Lv.8–15)",
@@ -196,8 +196,8 @@ window.IL_STAGES = [
         },
         {
           tier: "solo",
-          soloOrder: "2️⃣ الخطوة التانية السولو (Lv.15–21)",
-          name: "Lv.15–21: Caution Falling Down (추락주의)",
+          soloOrder: "الخطوة رقم (2) — من لفل 15 إلى لفل 21 (انقل هنا أول ما توصل لفل 15)",
+          name: "من لفل 15 إلى 21: Caution Falling Down",
           krName: "추락주의 (히든스트리트)",
           levelRec: "Lv.15 – Lv.21",
           badge: "سولو #1 (Lv.15–21)",
@@ -210,8 +210,8 @@ window.IL_STAGES = [
         },
         {
           tier: "solo",
-          soloOrder: "3️⃣ الخطوة التالتة السولو الأفضل (Lv.20–30)",
-          name: "Lv.20–30: Ant Tunnel 2 & Mushroom Growing Cave (☆) — الأفضل للـ Mage!",
+          soloOrder: "الخطوة رقم (3) — من لفل 20 إلى لفل 30 (الخطوة الأخيرة للتحول الثاني)",
+          name: "من لفل 20 إلى 30: Ant Tunnel 2 وميني دنجن Mushroom Cave ☆",
           krName: "개미굴 2 / 버섯이 자라는 굴 (☆ — 30 غرفة!)",
           levelRec: "Lv.20 – Lv.30",
           badge: "أفضل Solo لـ Lv.20–30",
@@ -228,7 +228,7 @@ window.IL_STAGES = [
         },
         {
           tier: "party",
-          name: "Lv.21–30: Kerning City PQ (커닝 파퀘 — 4 أفراد)",
+          name: "Lv.21–30: Kerning City PQ (4 أفراد — خيار جروب)",
           krName: "커닝시티 파티 퀘스트 (من Lv.21 لحد 30)",
           levelRec: "Lv.21 – Lv.30",
           badge: "خيار الجروب (Lv.21+)",
@@ -254,9 +254,9 @@ window.IL_STAGES = [
         }
       ],
       minidungeons: [
-        { name: "Henesys Pig Farm (돼지 농장 ☆)", entrance: "Henesys East Grass", level: "7 / 10", rooms: "30 غرفة", verdict: "ممتاز Lv.13–20 — بتلم Pig's Head & Mithril Ore" },
-        { name: "Mushroom Growing Cave (버섯이 자라는 굴 ☆)", entrance: "Ant Tunnel 2", level: "22 / 24", rooms: "30 غرفة", verdict: "ممتاز جداً للسحرة (الزومبي بيتجمع تحت وتنزل تمسحهم بـ Magic Claw!)" },
-        { name: "Hill of Sandstorms (모래바람 부는 언덕 ☆)", entrance: "Sahel 2", level: "24 / 29", rooms: "35 غرفة", verdict: "3 أدوار، ممتاز كبديل لما Ant Tunnel تكون زحمة" }
+        { name: "Henesys Pig Farm ☆", entrance: "Henesys East Grass", level: "7 / 10", rooms: "30 غرفة", verdict: "ممتاز Lv.13–20 — بتلم Pig's Head & Mithril Ore" },
+        { name: "Mushroom Growing Cave ☆", entrance: "Ant Tunnel 2", level: "22 / 24", rooms: "30 غرفة", verdict: "ممتاز جداً للسحرة (الزومبي بيتجمع تحت وتنزل تمسحهم بـ Magic Claw!)" },
+        { name: "Hill of Sandstorms ☆", entrance: "Sahel 2", level: "24 / 29", rooms: "35 غرفة", verdict: "3 أدوار، ممتاز كبديل لما Ant Tunnel تكون زحمة" }
       ]
     },
     travel: {
@@ -299,7 +299,7 @@ window.IL_STAGES = [
         }
       ],
       extraImages: [
-        { src: "assets/blog/868_2.png", caption: "فتحة الشجرة في قمة 솟아오른나무 3 المؤدية لتاجر السحرة السري Elmos" },
+        { src: "assets/blog/868_2.png", caption: "فتحة الشجرة في قمة Forest Up North 3 المؤدية لتاجر السحرة السري Elmos" },
         { src: "assets/blog/1160_1.jpg", caption: "فرق المشي 9 خرائط مقابل VIP Cab بـ 10k لـ Ant Tunnel Park و Evil Eye 99" }
       ],
       routes: [
@@ -313,7 +313,7 @@ window.IL_STAGES = [
               toMinimap: "assets/maps/slime_tree_minimap.png",
               portalHint: "شمال Ellinia ← Tree Dungeon 1 → Slime Tree",
               toKr: "남쪽숲 나무던전 1 / 솟아오른나무 3", toEn: "Slime Tree & Elmos",
-              text: "لـ **Slime Tree**: اخرج من بوابة Ellinia الشمال وادخل فتحة الشجرة في Tree Dungeon Forest Up North 1. ولـ **Elmos**: كمل لفوق داخل 솟아오른나무 1 ← 2 ← **3**، في القمة فوق خالص ادخل الفتحة واضغط (↑) تشتري Wand M.ATT 100% (70k) و Earring INT 100% (35k)!"
+              text: "لـ **Slime Tree**: اخرج من بوابة Ellinia الشمال وادخل فتحة الشجرة في Tree Dungeon Forest Up North 1. ولـ **Elmos**: كمل لفوق داخل Forest Up North 1 (شمال Ellinia) ← 2 ← **3**، في القمة فوق خالص ادخل الفتحة واضغط (↑) تشتري Wand M.ATT 100% (70k) و Earring INT 100% (35k)!"
             },
             {
               fromKr: "엘리니아 / 슬리피우드", fromEn: "Ellinia أو Sleepywood",
@@ -341,10 +341,10 @@ window.IL_STAGES = [
       priorityTip: "مقولة مقالة 685 و 711: وأنت All-INT في Lv.8–30 ركّز فلوسك على سلاح بدون LUK (Wood Wand مسكرل +5~7 M.ATT) + أي حلق مسكرل 5x Earring INT 100% (+5 M.ATT بـ 175k عند Elmos) + Brown Bamboo Hat (+3 INT) + Pan Lid!",
       items: [
         { slot: "Wand Lv.8–39", name: "Wooden Wand (مسكرل 100% عند Elmos)", icon: "assets/items/wand_wood.png", desc: "أول سلاح للـ All-INT — تسكيرله بـ 7x Wand M.ATT 100% بيكلف ~490k (أو اشتري جاهز رخيص من السوق) ويكمل معاك لـ Lv.30–40!" },
-        { slot: "Wand Lv.30 (اختياري)", name: "Paintbrush (붓 — Lv.30, +45 M.ATT!)", icon: "assets/items/weapon_paintbrush.png", desc: "سلاح سري ممتاز جداً لـ Lv.30 بدون شرط LUK (محتاج 5 STR بس — تعوضه بـ +1 All Stat أو قليل جداً، والماركة 45 M.ATT عالية!)." },
-        { slot: "Hat Lv.15–25", name: "Metal Gear / Brown Bamboo Hat (갈색 삿갓)", icon: "assets/items/hat_brown_bamboo.png", desc: "Brown Bamboo Hat عند Lv.25 بيدّيك +3 INT/+3 LUK من غير شروط وبتجيبه من كويست Showa أو السوق!" },
+        { slot: "Wand Lv.30 (اختياري)", name: "Paintbrush (Lv.30, +45 M.ATT!)", icon: "assets/items/weapon_paintbrush.png", desc: "سلاح سري ممتاز جداً لـ Lv.30 بدون شرط LUK (محتاج 5 STR بس — تعوضه بـ +1 All Stat أو قليل جداً، والماركة 45 M.ATT عالية!)." },
+        { slot: "Hat Lv.15–25", name: "Metal Gear / Brown Bamboo Hat", icon: "assets/items/hat_brown_bamboo.png", desc: "Brown Bamboo Hat عند Lv.25 بيدّيك +3 INT/+3 LUK من غير شروط وبتجيبه من كويست Showa أو السوق!" },
         { slot: "Overall Lv.20–30", name: "Blue/Red Sauna Robe أو Bathrobe", icon: "assets/items/robe_blue_sauna.png", desc: "بدل DEX، ابحث في السوق عن Sauna Robe / Bathrobe فيه INT أو Speed، أو خليك بـ Bathrobe +10 Speed للحركة!" },
-        { slot: "Shield Lv.10", name: "Pan Lid (냄비 뚜껑) أو Maple Shield (20)", icon: "assets/items/shield_pan_lid.png", desc: "بدون شروط Stats، أفضل درع مجاني لـ Lv.10–60 لحد ما تشتري مسكرل INT." },
+        { slot: "Shield Lv.10", name: "Pan Lid أو Maple Shield", icon: "assets/items/shield_pan_lid.png", desc: "بدون شروط Stats، أفضل درع مجاني لـ Lv.10–60 لحد ما تشتري مسكرل INT." },
         { slot: "Gloves", name: "Work Gloves (نوجادا — INT مسكرل أو عادي)", icon: "assets/items/gloves_work.png", desc: "ماتصرفش في Gloves غالية دلوقتي — وأجّل بيع سكرولات GFA بتاعت الكويستات عشان تمول بيها جيرك!" },
         { slot: "Earrings Lv.15–30", name: "أي حلق + 5x Earring INT 100% (+5 M.ATT!)", icon: "assets/items/scroll_ear_int.png", desc: "أهم ترقية رخيصة في 2026: حلق رخيص + 5 سكرولات من Elmos (175k) أو Mirgel (170k) = +5 M.ATT ثابتة!" }
       ]
@@ -362,17 +362,17 @@ window.IL_STAGES = [
     maxLevel: 45,
     shortTitle: "المرحلة 2: Wizard I/L (30→45)",
     fullTitle: "من لفل 30 لحد لفل 45 — التحول لـ Wizard (Ice/Lightning)، صواعق Thunderbolt الجماعية وموسم الكويستات!",
-    jobTitle: "Wizard (Ice/Lightning) (위자드 썬·콜)",
+    jobTitle: "Wizard (Ice/Lightning — التحول الثاني)",
     krJob: "2차 전직 위자드(썬·콜)",
     icon: "assets/items/weapon_yellow_umbrella.png",
     kpis: [
       { label: "الضربة الملكة", val: "Thunderbolt 30 (ضرب 6 وحوش في 2.0!)" },
-      { label: "الـ M.ATT المطلوب", val: "350–450 M.ATT لـ 103호 و B-1" },
+      { label: "الـ M.ATT المطلوب", val: "350–450 M.ATT لـ Unit 103 و B-1" },
       { label: "سلاح Lv.40", val: "Yellow Umbrella (0 LUK, +52 M.ATT!)" }
     ],
     build: {
-      statRule: "كمّل على خطة **All-INT** في Lv.30–45: كل الـ AP في **INT**! عند Lv.40 بتلبس **Yellow Umbrella (노란색 우산)** الدائمة (بتقع من Lunar Pixie أو تشتريها من الماركت، 0 LUK و +52 M.ATT!). (خيار جانبي من الماركت لو لقيت سعر حلو: **Maple Staff Lv.35** اللي باتش 27 أكتوبر نزّل شرط الـ LUK بتاعها من 33 لـ 23، لكن لو مش في الماركت أو مش عايز تضيع LUK بدري خليك Paintbrush ثم Yellow Umbrella!).",
-      allLukWarning: "تحذير من مقالة 827: إوعى تمكس Cold Beam قبل Thunderbolt إلا لو عايز تتعب! و في Monster Carnival 1 (Lv.30–50) خد بالك إن وحوش الكارنيفال في MapleStory عندها **مقاومة للكهرباء (Lightning Resistance)** فـ Thunderbolt ضربها بيقل جامد هناك — الصيد الفردي في 103호 و Eos 100F و B-1 أسرع وأضمن للـ Ice/Lightning!",
+      statRule: "كمّل على خطة **All-INT** في Lv.30–45: كل الـ AP في **INT**! عند Lv.40 بتلبس **Yellow Umbrella** الدائمة (بتقع من Lunar Pixie أو تشتريها من الماركت، 0 LUK و +52 M.ATT!). (خيار جانبي من الماركت لو لقيت سعر حلو: **Maple Staff Lv.35** اللي باتش 27 أكتوبر نزّل شرط الـ LUK بتاعها من 33 لـ 23، لكن لو مش في الماركت أو مش عايز تضيع LUK بدري خليك Paintbrush ثم Yellow Umbrella!).",
+      allLukWarning: "تحذير من مقالة 827: إوعى تمكس Cold Beam قبل Thunderbolt إلا لو عايز تتعب! و في Monster Carnival 1 (Lv.30–50) خد بالك إن وحوش الكارنيفال في MapleStory عندها **مقاومة للكهرباء (Lightning Resistance)** فـ Thunderbolt ضربها بيقل جامد هناك — الصيد الفردي في Unit 103 و Eos 100F و B-1 أسرع وأضمن للـ Ice/Lightning!",
       skillRoutes: [
         {
           name: "التوزيعة الذهبية الشاملة (Thunderbolt First — 121 SP)",
@@ -400,7 +400,7 @@ window.IL_STAGES = [
       skillExplanations: [
         "نقطة Teleport 1 عند لفل 30 هي اللي بتنقلك من ساحر بطيء لمحترف! بس استعملها بحذر متدخلش بيها جوة جسم الوحش وانت مطفي Magic Guard.",
         "في MapleLand 2.0 مدى **Thunderbolt** ممتاز جداً، وشرط الخريطة الصح إنك تموّت الوحوش في **2–3 ضربات بالكتير** — لو لقيت نفسك بتضرب 4 ضربات ارجع خريطة أقل لحد ما Thunderbolt يعلى.",
-        "متنساش تشغّل **Meditation (+20 M.ATT)** دايماً أول ما تمكسها عشان تقلل عدد الضربات في 103호 و B-1 و Red Light Garden 2."
+        "متنساش تشغّل **Meditation (+20 M.ATT)** دايماً أول ما تمكسها عشان تقلل عدد الضربات في Unit 103 و B-1 و Red Light Garden 2."
       ],
       patch20Alerts: [
         "رغم إن الساحر مش بيستعمل قفازات ATT لنفسه، اعمل كويستات الـ GFA (Subani Lv.36 + Jane Lv.40 + Marcel Lv.40 + Sakura Lv.45) وبيع السكرولات في السوق بـ 2M–6M عشان تموّل بيهم Yellow Umbrella مسكرلة، Sauna/Robe، و B. Potions!",
@@ -408,12 +408,12 @@ window.IL_STAGES = [
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 خطة السولو الأفضل #1 في MapleLand 2.0 (بدون أي تشتيت): من Lv.30–38 استقر في **Magatia Lab - Unit 103** (فيها نقطة آمنة + Earring INT 10%) ← ومن Lv.38–45 انقل نفس المدينة لـ **Lab Area B-1 / B-3**! (Ludi PQ كخيار جروب والبدائل الإضافية بالأسفل).",
+      moveRuleSummary: "🥇 خطة السولو بالترتيب الصحيح (خطوة 1 ← 2 بدون تشتيت): ابدأ من لفل 30 لـ 38 في **Magatia Lab - Unit 103** (فيها مكان آمن ودروب Earring INT 10%) ← أول ما توصل لفل 38 انقل للمعمل اللي جنبه **Area B-1 & B-3** وكمل فيه لحد لفل 45–50. خيار بارتي Ludi PQ تحت لو حابب.",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "1️⃣ الخطوة الأولى السولو الأفضل (Lv.30–38)",
-          name: "Lv.30–38: Magatia Lab - Unit 103 (연구소 103호 — الماب الذهبي!)",
+          soloOrder: "الخطوة رقم (1) — من لفل 30 إلى لفل 38 (ابدأ هنا بعد التحول الثاني)",
+          name: "من لفل 30 إلى 38: Magatia Lab - Unit 103 (الماب الذهبي!)",
           krName: "마가티아 제뉴미스트 연구소 103호",
           levelRec: "Lv.30 – Lv.42",
           badge: "الأفضل #1 سولو (30–38)",
@@ -425,12 +425,12 @@ window.IL_STAGES = [
             { name: "Earring INT 10%", krName: "귀 장식 지력 주문서 10%", icon: "assets/items/scroll_ear_int_10.png", note: "سعرها عالي جداً عشان بتدي INT + M.ATT للحلقان!" },
             { name: "Bow ATT 10%", krName: "활 공격력 주문서 10%", icon: "assets/items/scroll_gfa_10.png", note: "من Rumo العادي — يتباع في الماركت" }
           ],
-          why: "حسب مقالة 1192 (تحديث 29 نوفمبر 2026): أقوى خريطة سولو 30–38 للـ Ice/Lightning في 2.0! فيها Spawn ضخم من Rumo & Triple Rumo وكمان Safe Spot (낚시 자리) تضرب منه بـ Thunderbolt بأقل صرف بوشنات، ومع دروب Earring INT 10% الغالي!",
+          why: "حسب مقالة 1192 (تحديث 29 نوفمبر 2026): أقوى خريطة سولو 30–38 للـ Ice/Lightning في 2.0! فيها Spawn ضخم من Rumo & Triple Rumo وكمان Safe Spot تضرب منه بـ Thunderbolt بأقل صرف بوشنات، ومع دروب Earring INT 10% الغالي!",
           moveSignal: "شرطك هنا M.ATT 350–450 و Thunderbolt 2–3 ضربات (عند Lv.38–40 انقل لـ Lab B-1 في نفس المدينة!)."
         },
         {
           tier: "extra",
-          name: "بديل Lv.30–40: Eos Tower 100F & 94F (에오스탑 100층 / 94층)",
+          name: "بديل Lv.30–40: Eos Tower 100F & 94F",
           krName: "에오스탑 100층 (블록퍼스) · 94층 (트릭스터/블랙라츠)",
           levelRec: "Lv.30 – Lv.40",
           badge: "بديل + كويستات",
@@ -441,13 +441,13 @@ window.IL_STAGES = [
           expensiveDrops: [
             { name: "Cape LUK 10%", krName: "망토 행운 주문서 10%", icon: "assets/items/scroll_cape_int_10.png", note: "من Blockpus في 100F (غالي للـ Sin وللسحرة اللي محتاجين LUK!)" }
           ],
-          why: "استعملها فقط لو 103호 زحمة أوي أو وانت رايح Eos Tower تخلص كويستات Marcel & Doll's House و Mirgel 44F (فيها Blockpus و Black Ratz حلوين لـ Thunderbolt).",
+          why: "استعملها فقط لو Unit 103 زحمة أوي أو وانت رايح Eos Tower تخلص كويستات Marcel & Doll's House و Mirgel 44F (فيها Blockpus و Black Ratz حلوين لـ Thunderbolt).",
           moveSignal: "بعد كويستات Ludi ارجع سولو لـ Magatia B-1."
         },
         {
           tier: "solo",
-          soloOrder: "2️⃣ الخطوة التانية السولو الأفضل (Lv.38–45)",
-          name: "Lv.38–45: Magatia Lab Area B-1 & B-3 (아이언 뮤테)",
+          soloOrder: "الخطوة رقم (2) — من لفل 38 إلى لفل 45 (انقل هنا عند لفل 38)",
+          name: "من لفل 38 إلى 45: Magatia Lab Area B-1 & B-3",
           krName: "알카드노 연구소 B-1 · B-3 구역",
           levelRec: "Lv.38 – Lv.45",
           badge: "الأفضل #1 سولو (38–45)",
@@ -458,12 +458,12 @@ window.IL_STAGES = [
           expensiveDrops: [
             { name: "Cape DEX 60%", krName: "망토 민첩 주문서 60%", icon: "assets/items/scroll_cape_dex_60.png", note: "سعر ممتاز للـ Bowmen و الـ Thieves!" }
           ],
-          why: "حسب مقالة 1192 و 827: على بعد 30 ثانية مشي من 103호! في B-1 (وبديله B-3) الـ Iron Mutae بيترسبن بسرعة صاروخية في مسار مسطح مثالي لـ Thunderbolt ضربتين (M.ATT 350–420). انتبه بس من وحش Anti-Macro (Rurumo — 루루모)!",
-          moveSignal: "أول ما تجيب Lv.45–50 و M.ATT 450+ سافر Orbis على Red Light Garden 2 (붉정2) فوراً!"
+          why: "حسب مقالة 1192 و 827: على بعد 30 ثانية مشي من Unit 103! في B-1 (وبديله B-3) الـ Iron Mutae بيترسبن بسرعة صاروخية في مسار مسطح مثالي لـ Thunderbolt ضربتين (M.ATT 350–420). انتبه بس من وحش Anti-Macro (Rurumo)!",
+          moveSignal: "أول ما تجيب Lv.45–50 و M.ATT 450+ سافر Orbis على Red Light Garden 2 فوراً!"
         },
         {
           tier: "party",
-          name: "Lv.35–50: Ludibrium PQ (루디 파퀘 — 101F)",
+          name: "Lv.35–50: Ludibrium PQ (101F — خيار جروب)",
           krName: "루디브리엄 파티 퀘스트 (Broken Glasses!)",
           levelRec: "Lv.35 – Lv.50",
           badge: "خيار الجروب (Ludi PQ)",
@@ -487,12 +487,12 @@ window.IL_STAGES = [
           expensiveDrops: [
             { name: "Chaos Scroll 60%", krName: "혼돈의 주문서 60%", icon: "assets/items/scroll_chaos.png", note: "من غرف Drumming Bunny ☆ السرية" }
           ],
-          why: "East Rocky 6 غالباً زحمة من الـ 나무꾼، فخليك في Lab 103 & B-1 سولو. لو كل القنوات مليانة جرب Drumming Bunny ☆ (Eos 76–90F) فيها 25 غرفة فاضية وفرصة Chaos 60%.",
+          why: "East Rocky 6 غالباً زحمة من القاطعين والليش، فخليك في Lab 103 & B-1 سولو. لو كل القنوات مليانة جرب Drumming Bunny ☆ (Eos 76–90F) فيها 25 غرفة فاضية وفرصة Chaos 60%.",
           moveSignal: "عند Lv.45–50 روح المرحلة الجاية (Orbis Red Light 2 ثم Magatia 202)."
         }
       ],
       minidungeons: [
-        { name: "Drumming Bunny Hideout (북치는 토끼의 은신처 ☆)", entrance: "Eos Tower 76–90F", level: "30", rooms: "25 غرفة", verdict: "بديل هادي لـ 94F/100F وفيه Chaos Scroll 60%" }
+        { name: "Drumming Bunny Hideout ☆", entrance: "Eos Tower 76–90F", level: "30", rooms: "25 غرفة", verdict: "بديل هادي لـ 94F/100F وفيه Chaos Scroll 60%" }
       ]
     },
     travel: {
@@ -534,7 +534,7 @@ window.IL_STAGES = [
         }
       ],
       extraImages: [
-        { src: "assets/blog/1014_1.png", caption: "باب التحول التاني جوه 솟아오른나무 1 (بعد خروج شمال Ellinia)" },
+        { src: "assets/blog/1014_1.png", caption: "باب التحول التاني جوه Forest Up North 1 (شمال Ellinia) (بعد خروج شمال Ellinia)" },
         { src: "assets/blog/868_4.png", caption: "Mirgel في Eos Tower 44F (أرخص تاجر Shoes Speed 100% و Earring INT 100%!)" }
       ],
       routes: [
@@ -546,9 +546,9 @@ window.IL_STAGES = [
               fromKr: "엘리니아 마법도서관", fromEn: "Ellinia Library (Grendel)",
               fromMinimap: "assets/maps/ellinia_minimap.png",
               toMinimap: "assets/maps/slime_tree_minimap.png",
-              portalHint: "شمال Ellinia ← 솟아오른나무 1 ← فتحة الشجرة",
+              portalHint: "شمال Ellinia ← Forest Up North 1 (شمال Ellinia) ← فتحة الشجرة",
               toKr: "엘리니아 북쪽숲 (2차 전직)", toEn: "Ellinia North Forest (30 Marbles)",
-              text: "خد الرسالة من **Grendel** ← اخرج شمال Ellinia ← ادخل **솟아오른나무 1** ← فتحة الشجرة بالدور التاني ← جمع 30 Dark Marble ← ارجع لـ Grendel اختار **Wizard (Ice/Lightning)**!"
+              text: "خد الرسالة من **Grendel** ← اخرج شمال Ellinia ← ادخل **Forest Up North 1 (شمال Ellinia)** ← فتحة الشجرة بالدور التاني ← جمع 30 Dark Marble ← ارجع لـ Grendel اختار **Wizard (Ice/Lightning)**!"
             },
             {
               fromKr: "아리안트 / 사헬", fromEn: "Ariant أو Sahel",
@@ -574,8 +574,8 @@ window.IL_STAGES = [
     gear: {
       priorityTip: "عند Lv.35 لو معاك Maple Staff (بـ 23 LUK بعد باتش 27 أكتوبر) أو عند Lv.40 بتاخد **Yellow Umbrella (0 LUK, +52 M.ATT)** و **Icarus Cape**! وماتنساش تجيب **Eisen / Red Snowshoes** مسكرلة Speed 100% من Mirgel (44F) بـ 170k–238k عشان سرعتك تبقى طيارة مع Teleport!",
       items: [
-        { slot: "Weapon Lv.35 (اختياري من الماركت)", name: "Maple Staff (메이플 스태프 — 23 LUK!)", icon: "assets/items/staff_maple.png", desc: "باتش 27 أكتوبر نزّل شرطها من 33 LUK لـ 23 LUK — اختيارية لو لقيتها رخيصة في الماركت، بس مش أساسية!" },
-        { slot: "Weapon Lv.40 (الأساسي)", name: "Yellow Umbrella (노란색 우산 — 0 LUK!)", icon: "assets/items/weapon_yellow_umbrella.png", desc: "أهم سلاح All-INT: بدون شروط Stats، +52 M.ATT وسريعة! (خلي بالك: بتتلبس من Lv.40 وبتتباع غالية شوية — دور على سعر حلو في السوق)." },
+        { slot: "Weapon Lv.35 (اختياري من الماركت)", name: "Maple Staff (23 LUK!)", icon: "assets/items/staff_maple.png", desc: "باتش 27 أكتوبر نزّل شرطها من 33 LUK لـ 23 LUK — اختيارية لو لقيتها رخيصة في الماركت، بس مش أساسية!" },
+        { slot: "Weapon Lv.40 (الأساسي)", name: "Yellow Umbrella (0 LUK!)", icon: "assets/items/weapon_yellow_umbrella.png", desc: "أهم سلاح All-INT: بدون شروط Stats، +52 M.ATT وسريعة! (خلي بالك: بتتلبس من Lv.40 وبتتباع غالية شوية — دور على سعر حلو في السوق)." },
         { slot: "Overall Lv.20–40", name: "Blue/Red Sauna Robe (INT / Speed) أو Bathrobe", icon: "assets/items/bathrobe.png", desc: "Sauna Robe +INT أو Bathrobe +10 Speed عشان تلم الدروبات بسرعة." },
         { slot: "Shoes Lv.35–40", name: "Eisen / Snowshoes + 5x Speed 100%", icon: "assets/items/shoes_red_snowshoes.png", desc: "تتسكرل عند Mirgel (44F) بـ 170k — بتمنع الزحلقة في El Nath وبتزود +5~7 Speed!" },
         { slot: "Cape Lv.42", name: "Icarus Cape (+10 Speed / +INT)", icon: "assets/items/cape_icarus.png", desc: "مضمونة من كويست Icarus Lv.42 (جمع 20 Witchgrass من المجاري) — أروع نسخة للساحر هي +10 Speed!" },
@@ -599,7 +599,7 @@ window.IL_STAGES = [
     krJob: "위자드 후반 · 정석 전환 체크",
     icon: "assets/items/hat_zakum.png",
     kpis: [
-      { label: "أفضل خريطة مانا/ميزو", val: "Red Light Garden 2 (붉정2 — 450+ M.ATT)" },
+      { label: "أفضل خريطة مانا/ميزو", val: "Red Light Garden 2 (Red Light Garden 2 — 450+ M.ATT)" },
       { label: "أسرع بارتي دائم 45–70", val: "Poisonous Mist PQ (70k EXP + Altaire)" },
       { label: "نقطة التحول (Normal-INT)", val: "Zakum Helm (+15 All Stats) + حساب السلاح!" }
     ],
@@ -621,21 +621,21 @@ window.IL_STAGES = [
         }
       ],
       skillExplanations: [
-        "في Lv.50–70 لما تمكس **Cold Beam 30** + **MP Eater 20** + **Meditation 20**، تقدر تجمّد الوحوش الغلسة وتسرق منها MP ببلاش — عشان كده Jr. Cellions في Red Light Garden 2 (붉정2) بتخلي الساحر يطلع بمكسب 100% من غير شراء مانا!",
-        "تذكير مهم في Lv.51–70: لو دخلت **Monster Carnival 2 (إضافة 13 نوفمبر)**، ممنوع تستعمل مهارات 3rd/4th Job ووحوش كتير عندها مقاومة كهرباء، فاعمل 5 دقايق اختبار وقارنه بـ Poisonous Mist PQ أو C-2/붉정2."
+        "في Lv.50–70 لما تمكس **Cold Beam 30** + **MP Eater 20** + **Meditation 20**، تقدر تجمّد الوحوش الغلسة وتسرق منها MP ببلاش — عشان كده Jr. Cellions في Red Light Garden 2 بتخلي الساحر يطلع بمكسب 100% من غير شراء مانا!",
+        "تذكير مهم في Lv.51–70: لو دخلت **Monster Carnival 2 (إضافة 13 نوفمبر)**، ممنوع تستعمل مهارات 3rd/4th Job ووحوش كتير عندها مقاومة كهرباء، فاعمل 5 دقايق اختبار وقارنه بـ Poisonous Mist PQ أو C-2/Red Light Garden 2."
       ],
       patch20Alerts: [
-        "استعمل **Free Market / 거래소 2.0** (باسم الأداة الكوري بالظبط!) عشان تقارن أسعار اللبس المسكرل قبل ما تتحول Normal-INT في Lv.50–70.",
+        "استعمل **سوق Free Market 2.0** (باسم الأداة الكوري بالظبط!) عشان تقارن أسعار اللبس المسكرل قبل ما تتحول Normal-INT في Lv.50–70.",
         "إياك تصرف فلوسك في Lv.50–70 على لبس متوسط — جمّع فلوسك لـ **Zakum Helmet (Lv.50 — متاحة دايماً!)** وسلاح 3rd Job قوي + دروب **Helm INT 60%** من Lab 202!"
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 خطة السولو الأفضل #1 في MapleLand 2.0 (45→70): من Lv.48–55 (ولو ميزانيتك محدودة كمل لـ 70) خليك في **Red Light Garden 2 (붉정2)** (أعلى مكسب صافي MP Eater) ← ومن Lv.53–70 انقل لـ **Magatia Lab 202 / C-2** (أسرع EXP + Helm INT 60% & GFA 60%)! (خيار جروب Poisonous Mist PQ تحت السولو).",
+      moveRuleSummary: "🥇 خطة السولو بالترتيب الصحيح (خطوة 1 ← 2 من لفل 45 لـ 70): ابدأ من لفل 48 لـ 55+ في **Red Light Garden 2** (أعلى مكسب صافي ومانا ببلاش، ولو ميزانيتك محدودة كمل فيها لـ 70) ← ومن لفل 53 لـ 70 انقل إلى **Magatia Lab Unit 202 / Area C-2** لأسرع خبرة ودروب GFA 60% و Helm INT 60%.",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "1️⃣ الخطوة الأولى السولو (Lv.48–55+ ربح مانا 100%)",
-          name: "Lv.48–55+: Red Light Garden 2 (붉은 빛의 정원 2 — 붉정2!)",
+          soloOrder: "الخطوة رقم (1) — من لفل 48 إلى لفل 55+ (مكسب ميزو ومانا ببلاش)",
+          name: "من لفل 48 إلى 55+: Red Light Garden 2 (Orbis)",
           krName: "오르비스: 붉은 빛의 정원 2 (붉정2 — 450~600 M.ATT)",
           levelRec: "Lv.48 – Lv.70",
           badge: "سولو #1 — المكسب الصافي",
@@ -643,12 +643,12 @@ window.IL_STAGES = [
           render: "assets/maps/red_light_2_render.png",
           minimap: "assets/maps/red_light_2_minimap.png",
           mobs: "Jr. Cellion (Lv.53 — MP عالي = MP Eater خرافي!), Cellion",
-          why: "حسب مقالة 1192 و 827: أشهر خريطة ربح (흑자) للـ Ice/Lightning في 50–70! الـ Jr. Cellion عندهم MaxMP عالي جداً فـ MP Eater 20 بيرجعلك مانا أكتر من اللي بتصرفها! وبتحقق 1–2 ضربة بـ Thunderbolt / Cold Beam عند M.ATT 450–600 بدون خسارة بوشنات تماماً.",
+          why: "حسب مقالة 1192 و 827: أشهر خريطة ربح (ربح صافي) للـ Ice/Lightning في 50–70! الـ Jr. Cellion عندهم MaxMP عالي جداً فـ MP Eater 20 بيرجعلك مانا أكتر من اللي بتصرفها! وبتحقق 1–2 ضربة بـ Thunderbolt / Cold Beam عند M.ATT 450–600 بدون خسارة بوشنات تماماً.",
           moveSignal: "أول ما تجيب Lv.53–55 ومعاك M.ATT حلو، انقل للخطوة السولو التانية (Magatia 202 / C-2) لسرعة EXP ودروبات أغلى!"
         },
         {
           tier: "extra",
-          name: "بديل Lv.45–53: Cloud Park 4 (구름공원 4 — 904) — وتجنّب Cloud Park 6!",
+          name: "بديل Lv.45–53: Cloud Park 4 (Map 904) — وتجنّب Cloud Park 6!",
           krName: "오르비스 구름공원 4 (루나픽시) — تحذير من 906!",
           levelRec: "Lv.45 – Lv.55",
           badge: "بديل أوائل 50 + Jump 10%",
@@ -660,13 +660,13 @@ window.IL_STAGES = [
             { name: "Yellow Umbrella (Lv.40)", krName: "노란색 우산", icon: "assets/items/weapon_yellow_umbrella.png", note: "سلاح All-INT الدائم الأشهر (+52 M.ATT, 0 LUK)!" },
             { name: "Shoes Jump 10%", krName: "신발 점프력 주문서 10%", icon: "assets/items/scroll_shoe_speed.png", note: "غالية جداً (~1.6M+!) ومطلوبة طول الوقت" }
           ],
-          why: "بديل ممتاز لو M.ATT لسه قليل في Lv.45–50 قبل Red Light 2 أو عايز تفرم Yellow Umbrella / Shoes Jump 10%. **تحذير مقالة 1192:** إياك تروح Cloud Park 6 (구름공원 6) عشان Luster Pixie مقاومة لكل العناصر!",
+          why: "بديل ممتاز لو M.ATT لسه قليل في Lv.45–50 قبل Red Light 2 أو عايز تفرم Yellow Umbrella / Shoes Jump 10%. **تحذير مقالة 1192:** إياك تروح Cloud Park 6 عشان Luster Pixie مقاومة لكل العناصر!",
           moveSignal: "أول ما توصل Lv.50 انقل Red Light Garden 2 أو Magatia 202."
         },
         {
           tier: "solo",
-          soloOrder: "2️⃣ الخطوة التانية السولو الأفضل (Lv.53–70)",
-          name: "Lv.53–70: Magatia Lab Unit 202 & Area C-2 (وفرع 201 بدون Anti-Macro)",
+          soloOrder: "الخطوة رقم (2) — من لفل 53 إلى لفل 70 (أسرع خبرة حتى التحول الثالث)",
+          name: "من لفل 53 إلى 70: Magatia Lab Unit 202 & Area C-2 (وفرع 201)",
           krName: "마가티아 202호 (투지 60%) · C-2 (장공 60%) · 201호 (آمنة)",
           levelRec: "Lv.53 – Lv.73",
           badge: "الأفضل #1 سولو (53–70)",
@@ -685,7 +685,7 @@ window.IL_STAGES = [
         },
         {
           tier: "party",
-          name: "Lv.45–70: Poisonous Mist Forest PQ (독안개의 숲 — ميتا 2.0 الدائمة!)",
+          name: "Lv.45–70: Poisonous Mist Forest PQ (ميتا 2.0 الدائمة!)",
           krName: "엘린숲 파티 퀘스트 (7만 EXP/Run + حلق Altaire دائم!)",
           levelRec: "Lv.45 – Lv.70",
           badge: "خيار الجروب (بارتي 2.0)",
@@ -693,8 +693,8 @@ window.IL_STAGES = [
           render: "assets/maps/forest_golem_render.png",
           minimap: "assets/maps/forest_golem_minimap.png",
           mobs: "3–6 لاعبين (الـ Run بتاخد 5 دقايق — محتاجين Mage للوحوش الـ Physical Immune!)",
-          why: "خيار الجروب المفضل في MapleLand 2.0 (70,000 EXP/Run + Altaire Earrings الدائمة من 20/30 Fragment). بس السولو في 붉정2 و Magatia 202 أحسن وأضمن لو بتحب تلفّل لوحدك من غير انتظار بارتي!",
-          moveSignal: "لو لقيت بارتي جاهز ادخله — لو استنيت أكتر من 5 دقايق ارجع سولو 202 أو 붉정2."
+          why: "خيار الجروب المفضل في MapleLand 2.0 (70,000 EXP/Run + Altaire Earrings الدائمة من 20/30 Fragment). بس السولو في Red Light Garden 2 و Magatia 202 أحسن وأضمن لو بتحب تلفّل لوحدك من غير انتظار بارتي!",
+          moveSignal: "لو لقيت بارتي جاهز ادخله — لو استنيت أكتر من 5 دقايق ارجع سولو 202 أو Red Light Garden 2."
         },
         {
           tier: "extra",
@@ -709,20 +709,20 @@ window.IL_STAGES = [
           expensiveDrops: [
             { name: "Gloves ATT 60% (GFA 60%)", krName: "장갑 공격력 주문서 60%", icon: "assets/items/scroll_gfa_60.png", note: "دروب ذهبي من Mix Golem جوه غرفة خاصة فاضية!" }
           ],
-          why: "حسب مقالة 670: Mix Golem بتوقع **GFA 60%** و Collapsed Golem Castle (☆) فيها **40 غرفة** دايماً فاضية! تنفع فقط لما كل غرف Magatia C-2/202/201 و 붉정2 تكون مقفولة.",
+          why: "حسب مقالة 670: Mix Golem بتوقع **GFA 60%** و Collapsed Golem Castle (☆) فيها **40 غرفة** دايماً فاضية! تنفع فقط لما كل غرف Magatia C-2/202/201 و Red Light Garden 2 تكون مقفولة.",
           moveSignal: "انتبه من ضربة الـ Golem القوية — شغّل Magic Guard 20 هناك!"
         }
       ],
       minidungeons: [
-        { name: "Collapsed Golem Castle (무너진 골렘의 성터 ☆)", entrance: "Sleepy Dungeon 4", level: "55 / 59", rooms: "40 غرفة", verdict: "واسعة وفاضية دايماً وممتازة لدروب GFA 60%" },
-        { name: "Fatal Error (치명적 오류 ☆)", entrance: "Magatia Area C-1", level: "54", rooms: "1 غرفة", verdict: "غرفة واحدة بس — لو فاضية ممتازة، لو مليانة روح C-2" }
+        { name: "Collapsed Golem Castle ☆", entrance: "Sleepy Dungeon 4", level: "55 / 59", rooms: "40 غرفة", verdict: "واسعة وفاضية دايماً وممتازة لدروب GFA 60%" },
+        { name: "Fatal Error ☆", entrance: "Magatia Area C-1", level: "54", rooms: "1 غرفة", verdict: "غرفة واحدة بس — لو فاضية ممتازة، لو مليانة روح C-2" }
       ]
     },
     travel: {
       overview: "ازاي توصل Orbis (Red Light Garden 2 & Cloud Park 4) و Magatia (C-2/201/202) و El Nath (Alcaster) و Elin Forest PQ بالصور:",
       annotatedMaps: [
         {
-          title: "خريطة 1: Orbis و El Nath (WorldMap020) — Red Light 2 (붉정2) و Cloud Park 4 (904) و Alcaster",
+          title: "خريطة 1: Orbis و El Nath (WorldMap020) — Red Light 2 (Red Light Garden 2) و Cloud Park 4 و Alcaster",
           subtitle: "اضغط للتكبير: Orbis فيها حدائق السحاب فوق، وبرج 20F→1F ينزلك لـ El Nath عند Alcaster!",
           image: "assets/worldmaps/WorldMap020.png",
           width: 640,
@@ -762,7 +762,7 @@ window.IL_STAGES = [
       ],
       routes: [
         {
-          title: "طريق Red Light Garden 2 (붉정2) و المعامل (C-2/202) و Alcaster & Elin PQ",
+          title: "طريق Red Light Garden 2 و المعامل (C-2) و Alcaster & Elin PQ",
           summaryTime: "Orbis في النص للوصول لكل أماكن 45–70",
           steps: [
             {
@@ -797,9 +797,9 @@ window.IL_STAGES = [
     gear: {
       priorityTip: "في Lv.45–70 القرار كله حوالين **Zakum Helmet (Lv.50 — +15 All Stats)**: لو جبتها (أو ناوي تجيبها)، مع White Belt/Cracked Glasses تقدر تنزل شرط الـ LUK المطلوب لأسلحة 48–68 LUK بأقل خسارة INT! ولو معكش ميزو لـ Zakum، خليك بالـ Yellow Umbrella أو Maple Staff (23 LUK) لحد 3rd Job!",
       items: [
-        { slot: "Hat Lv.50 (الأهم!)", name: "Zakum Helmet (자쿰의 투구 — +15 All Stats)", icon: "assets/items/hat_zakum.png", desc: "أهم نقطة تحول في 2026: بيدّيك +15 INT و +15 LUK في نفس الوقت! وبتوفر لك 15 AP كاملة لو حولت Normal-INT!" },
+        { slot: "Hat Lv.50 (الأهم!)", name: "Zakum Helmet (+15 All Stats)", icon: "assets/items/hat_zakum.png", desc: "أهم نقطة تحول في 2026: بيدّيك +15 INT و +15 LUK في نفس الوقت! وبتوفر لك 15 AP كاملة لو حولت Normal-INT!" },
         { slot: "Weapon (All-INT)", name: "Yellow Umbrella (+52 M.ATT, 0 LUK)", icon: "assets/items/weapon_yellow_umbrella.png", desc: "تكمل معاك لحد 60–70 مرتاح لو لسه محوّلتش Normal-INT." },
-        { slot: "Staff Lv.45–58 (Normal-INT)", name: "Arc Staff (48) / Golden Staff (55) / Bane Wings (68)", icon: "assets/items/staff_golden.png", desc: "Golden Staff (황금석장 — Lv.51, 55 LUK, 67 M.ATT) بتتباع في متجر Showa بـ 2M! و Bane Wings (Lv.58 — 0 INT, 68 LUK, 82 M.ATT, Fast) ممتازة بس نادرة." },
+        { slot: "Staff Lv.45–58 (Normal-INT)", name: "Arc Staff / Golden Staff / Bane Wings", icon: "assets/items/staff_golden.png", desc: "Golden Staff (Lv.51, 55 LUK, 67 M.ATT) بتتباع في متجر Showa بـ 2M! و Bane Wings (Lv.58 — 0 INT, 68 LUK, 82 M.ATT, Fast) ممتازة بس نادرة." },
         { slot: "Wand/Staff Lv.55–65", name: "Thorns (55) / Evil Tailor (60) / Evil Wings (65)", icon: "assets/items/staff_evil_wings.png", desc: "Evil Wings (Lv.65 — 68 LUK, 80 M.ATT, Fast) هي السلاح الشعبي للـ Normal-INT عند 65–75!" },
         { slot: "Overall Lv.58–68", name: "Starlight / Moonlight / Anakamoon", icon: "assets/items/overall_blue_starlight.png", desc: "للـ Normal-INT اللي حوّل: Starlight/Moonlight بتتبدّل مع LUK Scrolls لتقليل Base LUK." },
         { slot: "Accessories", name: "Altaire Earrings (PQ) / Cracked Glasses (Ludi PQ)", icon: "assets/items/ear_holy_crossring.png", desc: "من Poisonous Mist PQ (30 قطعة = Shining Altaire) ومن 55 تقدر تاخد Holy Crossring من Foxes!" }
@@ -818,13 +818,13 @@ window.IL_STAGES = [
     maxLevel: 85,
     shortTitle: "المرحلة 4: Mage I/L (70→85)",
     fullTitle: "من لفل 70 لحد لفل 85 — التحول التالت، عصر Ice Strike الذهبي، Sky Nest 2 (Ilbi!) و Red-Nose 2·3 و Romeo PQ!",
-    jobTitle: "Mage (Ice/Lightning) (메이지 썬·콜)",
+    jobTitle: "Mage (Ice/Lightning — التحول الثالث)",
     krJob: "3차 전직 메이지(썬·콜) (151 SP)",
     icon: "assets/items/staff_evil_wings.png",
     kpis: [
       { label: "مقياس الضرب (مقالة 1192)", val: "Sky Nest 2: 626+ | Red-Nose 2: 650+" },
       { label: "أسرع بارتي دائم 71–100", val: "Romeo & Juliet PQ (1.8M–2.2M EXP/ساعة)" },
-      { label: "أقوى دروب في المرحلة", val: "Steely (뇌전) + Chaos Scroll!" }
+      { label: "أقوى دروب في المرحلة", val: "Steely + Chaos Scroll!" }
     ],
     build: {
       statRule: "في Lv.70–85 الساحر يبدأ يدخل مرحلة الأسلحة القوية (Evil Wings 68 LUK / Raydon Staff 78 LUK / Phoenix Wand 80 LUK / Kage 88 LUK). احسب دايماً: `Base LUK = شرط السلاح - (Zakum +15 + Necklace + Cape/Shoes/Overall LUK)`. وخد بالك: لو أسلحة +70 LUK هتكلفك LUK زيادة من غير ما ترفع الـ **Total M.ATT** أكتر من سلاحك الحالي + INT المفقود، استنى شوية لحد Lv.85 (Kage) أو Lv.100 (Crimson Arcanon)!",
@@ -850,34 +850,34 @@ window.IL_STAGES = [
       ],
       skillExplanations: [
         "ليه بنوقف Ice Strike لحظة عند 29 عشان نجيب Element Amp 3 + Spell Booster 11؟ لأن في MapleLand (نفس نظام F/P في 436.txt) لو رفعت Ice Strike لـ 30 على طول هتتأخر نقطة على Booster 11 اللي بيفرّق في سرعة الصيد بنسبة 20%+! (وطبعاً تقدر ترفع Ice Strike 30 وبعدين Amp 3 ← Booster 11 برضه شغال!).",
-        "**قوة Ice Strike (아이스 스트라이크):** بتضرب 6 وحوش وتجمّدهم مكانهم! في Sky Nest 2 و Red-Nose 2 ده معناه إن الوحوش مبتتحركش ومبتلمسكش — يعني صيد نضيف ومكسب صافي!",
-        "**ليه بنبعد عن Saitgil 1 (사잇길 1)؟** مذكور صراحة في مقالة 1192: الـ Yellow Bubbletea عنده مقاومة للكهرباء و Ice Strike ضربتها لسه أضعف على الـ Yeti Machines فالبارتي مش بيحب ياخد Ice/Lightning هناك — روح Sky Nest 2 أو Red-Nose 2 أو Romeo PQ أسرع بمراحل!"
+        "**قوة Ice Strike:** بتضرب 6 وحوش وتجمّدهم مكانهم! في Sky Nest 2 و Red-Nose 2 ده معناه إن الوحوش مبتتحركش ومبتلمسكش — يعني صيد نضيف ومكسب صافي!",
+        "**ليه بنبعد عن Saitgil 1؟** مذكور صراحة في مقالة 1192: الـ Yellow Bubbletea عنده مقاومة للكهرباء و Ice Strike ضربتها لسه أضعف على الـ Yeti Machines فالبارتي مش بيحب ياخد Ice/Lightning هناك — روح Sky Nest 2 أو Red-Nose 2 أو Romeo PQ أسرع بمراحل!"
       ],
       patch20Alerts: [
-        "نسبة السقوط في Sky Nest 2 (하둥2): Blood Harp و Harp الاتنين بيوقعوا **Ilbi Throwing-Stars (뇌전 수리검)** و Blood Harp بيوقع **Raydon Staff** و **Earring DEX 100%** و **Helm INT 10%** — منجم ذهب حرفياً!",
+        "نسبة السقوط في Sky Nest 2: Blood Harp و Harp الاتنين بيوقعوا **Steely Throwing-Knives** و Blood Harp بيوقع **Raydon Staff** و **Earring DEX 100%** و **Helm INT 10%** — منجم ذهب حرفياً!",
         "تعديل 2.0 على **Element Amplification**: بقى بيدي 150% ومهارة **ON/OFF** — خليه ON طول الوقت في 3rd Job مع Ice Strike لأنها رخيصة نسبياً و MP Eater بيعوّضها."
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 خطة السولو الأفضل #1 في MapleLand 2.0 (70→85): طريقك السولو الرئيسي هو **Sky Nest 2 (하둥2)** (1.5M–1.8M EXP/hr + Steely 뇌전 수리검! ولو عند Lv.70 لسه M.ATT تحت 626، افتح البدائل تحت وكمل 3 لفلات بس في Lab 201 قبل ما تطلع ها둥2!). خيار الجروب (Romeo PQ) والبدائل تحت.",
+      moveRuleSummary: "🥇 خطة السولو الأفضل (من لفل 70 لـ 85): طريقك السولو الوحيد الأفضل هو **Sky Nest 2** (من 1.5M لـ 1.8M خبرة في الساعة + دروب Steely Throwing-Knives!). ولو عند لفل 70 الماجيك أتاك لسه أقل من 626، الفلف 3–4 لفلات أولاً في Magatia Lab 201 ثم اطلع فوراً على Sky Nest 2.",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "🥇 الأفضل بلا منازع للتلفيل السولو (Lv.73–85+)",
-          name: "Lv.73–85+: Sky Nest 2 (하늘 둥지 2 — 하둥2!)",
+          soloOrder: "الخطوة رقم (1) الوحيدة — من لفل 73 إلى لفل 85+ (الماب السولو رقم #1)",
+          name: "من لفل 73 إلى 85+: Sky Nest 2 (Leafre)",
           krName: "리프레: 하늘 둥지 2 (M.ATT 626+ للـ 2-hit Ice Strike!)",
           levelRec: "Lv.73 – Lv.88",
           badge: "الأفضل #1 سولو (73–85)",
           badgeType: "primary",
           render: "assets/maps/sky_nest_2_render.png",
           minimap: "assets/maps/sky_nest_2_minimap.png",
-          mobs: "Harp (Lv.80), Blood Harp (Lv.83 — الاتنين بيوقعوا 뇌전 수리검! + Raydon Staff + Helm DEX 10%)",
+          mobs: "Harp (Lv.80), Blood Harp (Lv.83 — الاتنين بيوقعوا Steely Throwing-Knives! + Raydon Staff + Helm DEX 10%)",
           expensiveDrops: [
             { name: "Steely Throwing-Knives", krName: "뇌전 수리검", icon: "assets/items/star_steely.png", note: "من Harp & Blood Harp — ملايين الميزو في الماركت!" },
             { name: "Raydon Staff (Lv.75)", krName: "레이든 스태프", icon: "assets/items/staff_raydon.png", note: "من Blood Harp — تقدر تلبسه أو تبيعه!" },
             { name: "Helmet DEX 10% (투지 10%)", krName: "투구 민첩 주문서 10%", icon: "assets/items/scroll_helm_int_60.png", note: "دروب غالي من Blood Harp في ها둥2" }
           ],
-          why: "حسب مقالة 1192: جنة الـ Ice/Lightning Solo بدون أي منافسة! عند M.ATT ~626+ و Ice Strike بتجيب 1–2 ضربة وتجمّدهم في الجو قبل ما يعملولك Darkness أو Weak! بتطلع **1.5M–1.8M EXP/ساعة** لوحدك ومعاها أرباح 뇌전 수리검 (Steely) وسكرولات تغطي كل مصاريفك وزيادة!",
+          why: "حسب مقالة 1192: جنة الـ Ice/Lightning Solo بدون أي منافسة! عند M.ATT ~626+ و Ice Strike بتجيب 1–2 ضربة وتجمّدهم في الجو قبل ما يعملولك Darkness أو Weak! بتطلع **1.5M–1.8M EXP/ساعة** لوحدك ومعاها أرباح Steely Throwing-Knives (Steely) وسكرولات تغطي كل مصاريفك وزيادة!",
           moveSignal: "حط All Cure في الاختصارات (لو الـ Harp عملك Darkness). ولو لسه M.ATT تحت 626 وبتضرب 3–4 ضربات، خلّص 3 لفلات الأول في Lab 201 (تحت في البدائل) ثم ارجع هنا!"
         },
         {
@@ -899,7 +899,7 @@ window.IL_STAGES = [
         },
         {
           tier: "party",
-          name: "Lv.71–100: Romeo & Juliet PQ (로미오와 줄리엣 파퀘)",
+          name: "Lv.71–100: Romeo & Juliet PQ (Magatia — خيار جروب)",
           krName: "마가티아: 로미오와 줄리엣 파티 퀘스트 (4 أفراد)",
           levelRec: "Lv.71 – Lv.100",
           badge: "خيار الجروب (1.8M–2.2M/hr)",
@@ -925,7 +925,7 @@ window.IL_STAGES = [
         }
       ],
       minidungeons: [
-        { name: "Plunder of Treasure Island (보물섬의 약탈 ☆)", entrance: "Red-Nose Pirate Den 2", level: "70", rooms: "1 غرفة", verdict: "Captains فقط لفرصة Chaos Scroll — لو فاضية ممتازة، بس غرفة واحدة!" }
+        { name: "Plunder of Treasure Island ☆", entrance: "Red-Nose Pirate Den 2", level: "70", rooms: "1 غرفة", verdict: "Captains فقط لفرصة Chaos Scroll — لو فاضية ممتازة، بس غرفة واحدة!" }
       ]
     },
     travel: {
@@ -946,8 +946,8 @@ window.IL_STAGES = [
           ]
         },
         {
-          title: "خريطة 2: Leafre (WorldMap050) — طريق Sky Nest 2 (하둥2) & Mu Lung/Herb Town (WorldMap060)",
-          subtitle: "من Orbis Station رصيف <To Leafre> ← يمين فوق توصل Entrance of Sky Nest ← Sky Nest 1 ← 2 (뇌전 수리검!)",
+          title: "خريطة 2: Leafre (WorldMap050) — طريق Sky Nest 2 & Mu Lung/Herb Town (WorldMap060)",
+          subtitle: "من Orbis Station رصيف <To Leafre> ← يمين فوق توصل Entrance of Sky Nest ← Sky Nest 1 ← 2 (Steely Throwing-Knives!)",
           image: "assets/worldmaps/WorldMap050.png",
           width: 640,
           height: 470,
@@ -977,7 +977,7 @@ window.IL_STAGES = [
       ],
       extraImages: [
         { src: "assets/blog/552_1.png", caption: "1) طريق الخروج من شرق Ellinia لـ Evil Energy Forest 1 ← 2" },
-        { src: "assets/blog/552_2.png", caption: "2) مكان Dimension Door (차원의 문) في Evil Energy Forest 2 لقتال Grendel Clone!" },
+        { src: "assets/blog/552_2.png", caption: "2) مكان Dimension Door في Evil Energy Forest 2 لقتال Grendel Clone!" },
         { src: "assets/blog/848_1.jpg", caption: "3) الباب الخشبي في Sharp Cliff 2 فوق يمين المؤدي لـ Holy Ground!" },
         { src: "assets/blog/868_5.png", caption: "مكان Norman في مدخل Sky Nest وانت طالع لـ Sky Nest 2" }
       ],
@@ -1009,7 +1009,7 @@ window.IL_STAGES = [
               toMinimap: "assets/maps/sky_nest_2_minimap.png",
               portalHint: "Leafre يمين فوق ← Sky Nest 2 | Dolphin 10k ← Red-Nose 2",
               toKr: "하늘 둥지 2 / 빨코 2·3", toEn: "Sky Nest 2 & Red-Nose Pirates",
-              text: "لـ **Sky Nest 2 (ها둥2)**: من Leafre يمين فوق ← West Border ← Entrance to Sky Nest ← 1 ← **2**! ولـ **Red-Nose 2·3**: ادفع 10k للدولفين من Aquarium ينزلك Herb Town ← امشي يسار/يمين الكهوف لحد Den 2·3!"
+              text: "لـ **Sky Nest 2**: من Leafre يمين فوق ← West Border ← Entrance to Sky Nest ← 1 ← **2**! ولـ **Red-Nose 2·3**: ادفع 10k للدولفين من Aquarium ينزلك Herb Town ← امشي يسار/يمين الكهوف لحد Den 2·3!"
             }
           ]
         }
@@ -1043,12 +1043,12 @@ window.IL_STAGES = [
     icon: "assets/items/staff_crimson_arcanon.png",
     kpis: [
       { label: "ملوك الثلج (85–100)", val: "Valley of the Antelope & Forest Crossroad" },
-      { label: "ميتا 100–120 الدائمة", val: "Gallopera (94) & Squids (깊바협 초입)" },
+      { label: "ميتا 100–120 الدائمة", val: "Gallopera & Squids (مدخل Deep Sea Gorge)" },
       { label: "أغلى الدروبات (85–120)", val: "Ilbi · Steely · Daimon · GFA 60%!" }
     ],
     build: {
-      statRule: "في المرحلة دي السحرة الـ Normal-INT بيستعدوا لأقوى سلاح شعبي قبل Lv.120: **Crimson Arcanon (크림슨 아르카논 — Lv.100, 98 LUK)** أو **Kage / Magicoras (Lv.85–88, 88–90 LUK)**! خد بالك من **باتش 27 أكتوبر (توسيع الـ Pendant لـ 2 Slots):** لما تركب **Horntail Necklace (+22 All Stats)** مع **Mark of Naricain (+5 All Stats)** هتاخد +27 LUK زيادة، فاحسب الـ Base LUK بدقة عشان ميجيلكش Over-LUK يضيع INT!",
-      allLukWarning: "تحذير مقالة 1192 & 436 بخصوص **Battlefield of Fire & Water / Round Table (☆)**: خريطة Red Kentaurus كلها **ضعف ثلج** وممتازة، لكن في **Round Table (☆) الدور التاني** بيظهر **Blue Kentaurus (مقاومة ثلج!)** فلو السبيك بتاعك لسه متوسط، خليك في **Valley of the Antelope** و **Forest of Crossroad (숲갈)** أحسن وأريح!",
+      statRule: "في المرحلة دي السحرة الـ Normal-INT بيستعدوا لأقوى سلاح شعبي قبل Lv.120: **Crimson Arcanon (Lv.100, 98 LUK)** أو **Kage / Magicoras (Lv.85–88, 88–90 LUK)**! خد بالك من **باتش 27 أكتوبر (توسيع الـ Pendant لـ 2 Slots):** لما تركب **Horntail Necklace (+22 All Stats)** مع **Mark of Naricain (+5 All Stats)** هتاخد +27 LUK زيادة، فاحسب الـ Base LUK بدقة عشان ميجيلكش Over-LUK يضيع INT!",
+      allLukWarning: "تحذير مقالة 1192 & 436 بخصوص **Battlefield of Fire & Water / Round Table (☆)**: خريطة Red Kentaurus كلها **ضعف ثلج** وممتازة، لكن في **Round Table (☆) الدور التاني** بيظهر **Blue Kentaurus (مقاومة ثلج!)** فلو السبيك بتاعك لسه متوسط، خليك في **Valley of the Antelope** و **Forest of Crossroad** أحسن وأريح!",
       skillRoutes: [
         {
           name: "استكمال الـ 151 SP بتاعة 3rd Job قبل Lv.120",
@@ -1066,20 +1066,20 @@ window.IL_STAGES = [
       ],
       skillExplanations: [
         "**Seal 20** في خرائط Leafre وماليزيا و Temple of Time مهم جداً لأن فيه وحوش بتضرب Magic Attack عالي — لما تعملها Seal و Freeze بـ Ice Strike بتاخد صفر ضرر تقريباً!",
-        "في **Valley of the Antelope (산양의 골짜기)**: وحش Dual Birk لما تضربه بيعمل Buff رفع دفاع فيزيائي، بس انت بتجمّده بـ Ice Strike وبتضرب بسحر ملوش علاقة بالدفاع الفيزيائي — يعني الـ Ice/Lightning ملوك الماب ده (وبيقع منه **Ilbi** و **Daimon's Wand**!)."
+        "في **Valley of the Antelope**: وحش Dual Birk لما تضربه بيعمل Buff رفع دفاع فيزيائي، بس انت بتجمّده بـ Ice Strike وبتضرب بسحر ملوش علاقة بالدفاع الفيزيائي — يعني الـ Ice/Lightning ملوك الماب ده (وبيقع منه **Ilbi** و **Daimon's Wand**!)."
       ],
       patch20Alerts: [
-        "من Lv.90 بيفتحلك **Temple of Time (시간의 신전)** عند **Corba (코르바)** في Leafre! ابدأ خلّص كويستات الـ **999 وحش** بالتدريج في بارتي عشان عند Lv.120 تدخل Road of Regrets فوراً.",
+        "من Lv.90 بيفتحلك **Temple of Time** عند **Corba** في Leafre! ابدأ خلّص كويستات الـ **999 وحش** بالتدريج في بارتي عشان عند Lv.120 تدخل Road of Regrets فوراً.",
         "كويست **Nanuk (Lv.95)** في Aquarium + كويستات **Ram الـ 5** في ماليزيا لبوس **Targa/Scarlion** يرفعوا الميزانية والخوذة بشكل دائم طول السنة!"
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 خطة السولو الأفضل #1 في MapleLand 2.0 (85→120): من Lv.85–100 استقر سولو في **Valley of the Antelope (산양의 골짜기)** (ضعف ثلج + Ilbi!) ← ومن Lv.94–120 انقل لـ **ماليزيا: Spooky World Ent. (Gallopera Lv.94) / Baichrola** لأسرع EXP + مكسب في 2.0! (بارتي Crossroad 숲갈 والبدائل تحت).",
+      moveRuleSummary: "🥇 خطة السولو بالترتيب الصحيح (خطوة 1 ← 2 من لفل 85 لـ 120): أول خطوة من لفل 85 لـ 100 استقر سولو في **Valley of the Antelope** (ضعف ثلج + دروب نجوم Ilbi الغالية!) ← الخطوة التانية من لفل 94 لـ 120 روح ماليزيا **Gallopera و Baichrola** لأعلى خبرة ودروبات حتى التحول الرابع.",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "1️⃣ الخطوة الأولى السولو الأفضل (Lv.85–100)",
-          name: "Lv.85–100: Valley of the Antelope (산양의 골짜기 — ضعف ثلج + Ilbi!)",
+          soloOrder: "الخطوة رقم (1) — من لفل 85 إلى لفل 100 (ضعف ثلج + دروب Ilbi الغالي)",
+          name: "من لفل 85 إلى 100: Valley of the Antelope (Leafre)",
           krName: "리프레: 산양의 골짜기 (버크 & 듀얼 버크)",
           levelRec: "Lv.85 – Lv.100",
           badge: "سولو #1 (Lv.85–100)",
@@ -1097,7 +1097,7 @@ window.IL_STAGES = [
         },
         {
           tier: "party",
-          name: "Lv.85–105: Forest of Crossroad (숲의 갈림길 — 숲갈 بارتي!)",
+          name: "Lv.85–105: Forest of Crossroad (بارتي)",
           krName: "숲의 갈림길 (1.6M~2.45M/hr بارتي متكامل)",
           levelRec: "Lv.85 – Lv.105",
           badge: "خيار الجروب (2.45M EXP/hr)",
@@ -1110,8 +1110,8 @@ window.IL_STAGES = [
         },
         {
           tier: "solo",
-          soloOrder: "2️⃣ الخطوة التانية السولو الأفضل (Lv.94–120)",
-          name: "Lv.94–120: ماليزيا — Gallopera (Lv.94) & Baichrola (Lv.87)!",
+          soloOrder: "الخطوة رقم (2) — من لفل 94 إلى لفل 120 (ماليزيا لحد التحول الرابع)",
+          name: "من لفل 94 إلى 120: ماليزيا — Gallopera & Baichrola",
           krName: "말레이시아: 스푸키 월드 입구 (갤러페라) / 판타지 테마파크 3 (바이크롤라)",
           levelRec: "Lv.87 – Lv.120",
           badge: "الأفضل #1 سولو (94–120)",
@@ -1146,7 +1146,7 @@ window.IL_STAGES = [
         },
         {
           tier: "extra",
-          name: "بديل Minidungeon 88–110: The Round Table of Kentaurus (원탁 ☆)",
+          name: "بديل Minidungeon 88–110: The Round Table of Kentaurus (Round Table ☆)",
           krName: "켄타우로스의 원탁 (☆ — 30 غرفة خاصة لـ Red Kentaurus!)",
           levelRec: "Lv.88 – Lv.112",
           badge: "Minidungeon 30 غرفة",
@@ -1159,9 +1159,9 @@ window.IL_STAGES = [
         }
       ],
       minidungeons: [
-        { name: "The Round Table of Kentaurus (켄타우로스의 원탁 ☆)", entrance: "Battlefield of Fire & Water", level: "88", rooms: "30 غرفة", verdict: "ممتاز لو تمسك Red/Black Kentaurus — انتبه إن الدور التاني فيه Blue Kentaurus مقاوم للثلج!" },
-        { name: "Newt Secured Zone (뉴트 보호구역 ☆)", entrance: "Destroyed Dragon Nest", level: "100 / 105 / 110", rooms: "30 غرفة", verdict: "خيار جيد لـ 105+ لو رايح بارتي" },
-        { name: "The Restoring Memory (부활하는 기억 ☆)", entrance: "Dragon Nest Left Behind", level: "110 / 113", rooms: "30 غرفة", verdict: "Skelegons — ممتازة في 110+ أو 4th Job!" }
+        { name: "The Round Table of Kentaurus ☆", entrance: "Battlefield of Fire & Water", level: "88", rooms: "30 غرفة", verdict: "ممتاز لو تمسك Red/Black Kentaurus — انتبه إن الدور التاني فيه Blue Kentaurus مقاوم للثلج!" },
+        { name: "Newt Secured Zone (Newt Protected Zone ☆)", entrance: "Destroyed Dragon Nest", level: "100 / 105 / 110", rooms: "30 غرفة", verdict: "خيار جيد لـ 105+ لو رايح بارتي" },
+        { name: "The Restoring Memory ☆", entrance: "Dragon Nest Left Behind", level: "110 / 113", rooms: "30 غرفة", verdict: "Skelegons — ممتازة في 110+ أو 4th Job!" }
       ]
     },
     travel: {
@@ -1229,7 +1229,7 @@ window.IL_STAGES = [
               toMinimap: "assets/maps/valley_antelope_minimap.png",
               portalHint: "يمين/تحت ← Minar Forest ← Antelope / Crossroad",
               toKr: "산양의 골짜기 / 숲갈 / 원탁 ☆", toEn: "Antelope · Crossroad · Round Table ☆",
-              text: "من Leafre اخرج لـ **Forest of Crossroad (숲갈)** أو كمل للـ **Valley of the Antelope** (و من فوق تلاقي **Battlefield of Fire & Water** مدخل Round Table ☆)!"
+              text: "من Leafre اخرج لـ **Forest of Crossroad** أو كمل للـ **Valley of the Antelope** (و من فوق تلاقي **Battlefield of Fire & Water** مدخل Round Table ☆)!"
             },
             {
               fromKr: "أي مدينة (Spinel 3k)", fromEn: "Spinel → Malaysia",
@@ -1254,12 +1254,12 @@ window.IL_STAGES = [
       ]
     },
     gear: {
-      priorityTip: "في Lv.85–100 بتجهّز **Kage (Lv.85 — 88 LUK)** أو **Magicoras (Lv.88 — 90 LUK)** ثم القفزة الكبيرة عند Lv.100 بـ **Crimson Arcanon (크림슨 아르카논 — 98 LUK)** أو **Daimon's Wand**! وماتنساش تركب بوس Targa (Lv.90+) عشان خوذة Targa Hat أقوى من Zakum Helm!",
+      priorityTip: "في Lv.85–100 بتجهّز **Kage (Lv.85 — 88 LUK)** أو **Magicoras (Lv.88 — 90 LUK)** ثم القفزة الكبيرة عند Lv.100 بـ **Crimson Arcanon (98 LUK)** أو **Daimon's Wand**! وماتنساش تركب بوس Targa (Lv.90+) عشان خوذة Targa Hat أقوى من Zakum Helm!",
       items: [
         { slot: "Staff Lv.85–90", name: "Kage (88 LUK) / Magicoras (90 LUK)", icon: "assets/items/staff_kage.png", desc: "أسلحة 1.0/2.0 الشعبية ورخيصة نسبياً في السوق ومتوفرة بـ M.ATT عالي." },
-        { slot: "Staff Lv.100 (الأساسي!)", name: "Crimson Arcanon (98 LUK) / Daimon's Wand (100 LUK)", icon: "assets/items/staff_crimson_arcanon.png", desc: "حسب مقالة 436: Crimson Arcanon (Speed 6) هي السلاح الشعبي الأول للـ Lv.100–120! لو عملتله Crystal 작 (+5 LUK من Advanced Luck Crystal) بيفكلك قيود الدروع كمان!" },
+        { slot: "Staff Lv.100 (الأساسي!)", name: "Crimson Arcanon (98 LUK) / Daimon's Wand (100 LUK)", icon: "assets/items/staff_crimson_arcanon.png", desc: "حسب مقالة 436: Crimson Arcanon (Speed 6) هي السلاح الشعبي الأول للـ Lv.100–120! لو عملتله ترصيع الكريستالات (Maker) (+5 LUK من Advanced Luck Crystal) بيفكلك قيود الدروع كمان!" },
         { slot: "Hat Lv.90+", name: "Targa / Scarlion Hat (من ماليزيا!)", icon: "assets/items/hat_targa.png", desc: "أقوى من Zakum Helm العادية — افتح كويستات Ram من Lv.85 عشان تروح Raid كل 7 أيام من Lv.90!" },
-        { slot: "Armor Lv.88–100", name: "Chrysis (88) → Gyeonrangpo (견랑포 90–98) + Dark Pachone + Nelly Shoes", icon: "assets/items/overall_dark_gyeonrangpo.png", desc: "طقم Lv.98–100 الشهير: دايماً اتأكد إن `شرط LUK السلاح ≥ شرط LUK الدروع` عشان متقلعش فجأة لو بدلت حاجة!" },
+        { slot: "Armor Lv.88–100", name: "Chrysis → Gyeonrangpo (90–98) + Dark Pachone + Nelly Shoes", icon: "assets/items/overall_dark_gyeonrangpo.png", desc: "طقم Lv.98–100 الشهير: دايماً اتأكد إن `شرط LUK السلاح ≥ شرط LUK الدروع` عشان متقلعش فجأة لو بدلت حاجة!" },
         { slot: "Pendants (باتش 27 أكتوبر!)", name: "Horntail Necklace (+22 All Stats) + Mark of Naricain (+5)", icon: "assets/items/pendant_naricain.png", desc: "من 27 أكتوبر تقدر تلبس الاتنين سوا — احسب +27 LUK في حاسبة موقعنا قبل ما ترفع Base LUK!" }
       ]
     },
@@ -1276,20 +1276,20 @@ window.IL_STAGES = [
     maxLevel: 140,
     shortTitle: "المرحلة 6: Arch Mage (120→140)",
     fullTitle: "من لفل 120 لحد لفل 140 — التحول الرابع، اختيار مسار الـ 4th Job، دخول Road of Regrets 3·4 و Deep Sea Gorge 2!",
-    jobTitle: "Arch Mage (Ice/Lightning) (아크메이지 썬·콜)",
+    jobTitle: "Arch Mage (Ice/Lightning — التحول الرابع)",
     krJob: "4차 전직 아크메이지(썬·콜)",
     icon: "assets/items/staff_dragon.png",
     kpis: [
       { label: "أهم 3 أرقام (مقالة 1192)", val: "Regrets 3 Acc: 143 | Gorge 2: Big Bang 20 + 940 M.ATT" },
-      { label: "أغلى الدروبات هنا", val: "Piece of Time (시조) + Red Craven + Cape LUK 60%" },
+      { label: "أغلى الدروبات هنا", val: "Piece of Time + Red Craven + Cape LUK 60%" },
       { label: "أهم تنبيه 4th Job", val: "ابدأ من Robeira في El Nath (مش Leafre!)" }
     ],
     build: {
-      statRule: "في المرحلة الرابعة عند Lv.108–120 عندك ترقيتين كبار: **Dragon Staff/Wand (Lv.108–110 — 110/113 LUK، قابل للتبادل!)** ثم سلاح الـ End-Game **Reverse Aeas Hand (리버스 에아스 핸드 — Lv.120، 123 LUK، Speed 4 سريع، بس Untradeable أول ما يتصنع!)**. احسب بالظبط هتاخد كام LUK من `Maple Warrior 19 (+10% Base LUK)` + `Horntail Necklace (+22)` + `Naricain (+5)` + `Zakum/Targa` عشان متضيعش ولا نقطة INT!",
+      statRule: "في المرحلة الرابعة عند Lv.108–120 عندك ترقيتين كبار: **Dragon Staff/Wand (Lv.108–110 — 110/113 LUK، قابل للتبادل!)** ثم سلاح الـ End-Game **Reverse Aeas Hand (Lv.120، 123 LUK، Speed 4 سريع، بس Untradeable أول ما يتصنع!)**. احسب بالظبط هتاخد كام LUK من `Maple Warrior 19 (+10% Base LUK)` + `Horntail Necklace (+22)` + `Naricain (+5)` + `Zakum/Targa` عشان متضيعش ولا نقطة INT!",
       allLukWarning: "تحذير مهم عن **Blizzard** و **Element Amplification** في 2.0 (مقالة 1192): Blizzard بتستهلك MP ضخم جداً! ارفع Blizzard فقط للفل اللي يخليك تقتل وحوش **Road of Regrets 3·4** في **1–2 ضربة** واحسب تكلفة البوشنات! ولو المانا بتتشفط جامد ومش محتاج الزيادة، **اطفِ Element Amplification (ON/OFF)**! وكمان: **Road of Regrets 3 محتاجة Magic Accuracy 143** عشان متجيبش MISS!",
       skillRoutes: [
         {
-          name: "المسار A — للـ Power Leveling بأقصى سرعة (폭업 최우선형 — مقالة 1192)",
+          name: "المسار A — أسرع تلفيل ممكن بالـ Blizzard (مقالة 1192)",
           desc: "لو معاك ميزانية مانا وهدفك تلفّل طيارة في Regrets 3·4 و Oblivion 1·2:",
           sequence: [
             { skill: "Blizzard", sp: "20 → 30 (ارفعه على قد 1–2 ضربة وحافظ على ربح البوشن!)" },
@@ -1300,7 +1300,7 @@ window.IL_STAGES = [
           ]
         },
         {
-          name: "المسار B — للفارم الاقتصادي والـ Bosses (파밍·보스형 — مقالة 1192)",
+          name: "المسار B — توازن الفارم والبوسات (مقالة 1192)",
           desc: "لو معكش ميزانية حرق بوشنات Blizzard وعايز مكسب صافي 100% ومقاومة عناصر:",
           sequence: [
             { skill: "Chain Lightning", sp: "1 → 30 (MAX — كهرباء متسلسلة مجانية تقريباً!)" },
@@ -1311,8 +1311,8 @@ window.IL_STAGES = [
           ]
         },
         {
-          name: "المسار C — مخصص بارتي Deep Sea Gorge 2 (깊바협2 파티형 — مقالة 1192)",
-          desc: "لو هدفك تدخل بارتي Bonefish/Gobies في 깊바협2 بأقوى AOE اقتصادي:",
+          name: "المسار C — مخصص بارتي Deep Sea Gorge 2 بالـ Big Bang (مقالة 1192)",
+          desc: "لو هدفك تدخل بارتي Bonefish/Gobies في Deep Sea Gorge 2 بأقوى AOE اقتصادي:",
           sequence: [
             { skill: "Big Bang", sp: "20 (مع تجهيز 940+ M.ATT لـ 1–2 ضربة!)" },
             { skill: "Maple Warrior", sp: "19 (+10% Stats)" },
@@ -1327,16 +1327,16 @@ window.IL_STAGES = [
       ],
       patch20Alerts: [
         "نزل يوم **27 نوفمبر 2026** باتش **Neo Tokyo Part 1 (Lv.132–143+)** (Overload, Protoload, Afterload, Irubata, Maverick) — لكن مقالة 1192 بتحذر: معظم الوحوش هناك عندها Elemental Resistances و Debuffs غلسة، فمش مكان تلفيل سريع للـ Ice/Lightning، روحه بس لو داخل Boss Raids أو تجمّع Silver Coins & Materials.",
-        "في MapleLand 2.0 ربح **Piece of Time (시조)** من **Temple of Time (후3·4 و 망1·2·4)** بيغطي مصاريف بوشنات Blizzard ويزود أرباحك في Lv.120+!"
+        "في MapleLand 2.0 ربح **Piece of Time** من **Temple of Time (Regrets 3·4 و Oblivion 1·2·4)** بيغطي مصاريف بوشنات Blizzard ويزود أرباحك في Lv.120+!"
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 التوصية الأولى للتلفيل السولو (Lv.120–140): مكانك الأساسي الواحد هو **Road of Regrets 3 & 4 (후회의 길 3·4)** بـ Blizzard ودقة ≥ **143** (بتلم Piece of Time + Red Craven وتفتح طريق ToT للأبد!). لو جبت Big Bang 20 + 940 M.ATT وعايز بارتي: خيار الجروب 깊바협2 تحت، وباقي البدائل تحت خالص.",
+      moveRuleSummary: "🥇 خطة السولو الأفضل (من لفل 120 لـ 140): مكانك السولو الأساسي بضربة Blizzard هو **Road of Regrets 3 & 4** بشرط دقة سحر **143 فأكثر** (بتوقع Piece of Time و Red Craven). وعند لفل 135–140 ودقة **172** تفتح Oblivion. خيار بارتي Deep Sea Gorge 2 تحت لو معاك Big Bang 20 و 940 M.ATT.",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "🥇 الأفضل بلا منازع للتلفيل السولو (Lv.120–140)",
-          name: "Lv.120–140+: Temple of Time — Road of Regrets 3 & 4 (후회의 길 3·4)",
+          soloOrder: "الخطوة رقم (1) الوحيدة — من لفل 120 إلى لفل 140 (أفضل ماب Blizzard سولو)",
+          name: "من لفل 120 إلى 140+: Road of Regrets 3 & 4 (Temple of Time)",
           krName: "시간의 신전: 후회의 길 3·4 (دقة مطلوبة لـ 후3 = 143 Magic Acc!)",
           levelRec: "Lv.120 – Lv.145",
           badge: "الأفضل #1 سولو (120–140)",
@@ -1348,20 +1348,20 @@ window.IL_STAGES = [
             { name: "Piece of Time (시조)", krName: "시간의 조각", icon: "assets/items/item_piece_of_time.png", note: "أساس تصنيع طقم Reverse Lv.120 — أغلى فارم ثابت في 2.0!" },
             { name: "Red Craven (Lv.100 Claw)", krName: "레드 크리븐", icon: "assets/items/claw_red_craven.png", note: "سلاح Night Lord الأهم قبل Reverse — سعره ضخم!" }
           ],
-          why: "حسب مقالة 1192 و 1313: Road of Regrets 3 هي الماب الذهبي للـ Ice/Lightning Solo من 120–140+! بتجيب **Blizzard 2–3 ضربات** وتوقع **Piece of Time (시간의 조각)** اللي بيتباع غالي جداً! بس لازم تتأكد إن الـ **Magic Accuracy ≥ 143** قبل ما تدخل عشان متجبش MISS!",
+          why: "حسب مقالة 1192 و 1313: Road of Regrets 3 هي الماب الذهبي للـ Ice/Lightning Solo من 120–140+! بتجيب **Blizzard 2–3 ضربات** وتوقع **Piece of Time** اللي بيتباع غالي جداً! بس لازم تتأكد إن الـ **Magic Accuracy ≥ 143** قبل ما تدخل عشان متجبش MISS!",
           moveSignal: "انتبه من الضربة السحرية للـ Guardian — حافظ على Magic Guard 20 شغال لحد ما تفتح طريق Oblivion!"
         },
         {
           tier: "party",
-          name: "Lv.120–140+: Deep Sea Gorge 2 (깊은 바다 협곡 2 — 깊바협2!)",
+          name: "Lv.120–140+: Deep Sea Gorge 2",
           krName: "아쿠아로드: 깊은 바다 협곡 2 (Big Bang 20 + 940 M.ATT!)",
           levelRec: "Lv.120 – Lv.160+",
           badge: "خيار الجروب (بارتي BB20 + 940 M.ATT)",
           badgeType: "party",
           render: "assets/maps/dangerous_gorge_2_render.png",
           minimap: "assets/maps/dangerous_gorge_2_minimap.png",
-          mobs: "Gobies (망둥이), Goby House (망둥이집), Bonefish (본피쉬)",
-          why: "خيار الجروب الأعلى سرعة: لو معاك **Big Bang Lv.20 + M.ATT 940+** ولبس Speed تحت المية، تقدر تدخل بارتي 깊바협2 وتفرم Gobies بـ 1–2 ضربة؛ لكن السولو في Regrets 3 أحسن لأنه مفتوح من غير 940 M.ATT وبيديك Piece of Time وبيكمل كويستات ToT!",
+          mobs: "Gobies, Goby House, Bonefish",
+          why: "خيار الجروب الأعلى سرعة: لو معاك **Big Bang Lv.20 + M.ATT 940+** ولبس Speed تحت المية، تقدر تدخل بارتي Deep Sea Gorge 2 وتفرم Gobies بـ 1–2 ضربة؛ لكن السولو في Regrets 3 أحسن لأنه مفتوح من غير 940 M.ATT وبيديك Piece of Time وبيكمل كويستات ToT!",
           moveSignal: "لو معكش 940 M.ATT لسه، خليك في سولو Regrets 3·4."
         },
         {
@@ -1396,7 +1396,7 @@ window.IL_STAGES = [
         }
       ],
       minidungeons: [
-        { name: "The Restoring Memory (부활하는 기억 ☆)", entrance: "Dragon Nest Left Behind", level: "110 / 113", rooms: "30 غرفة", verdict: "بديل ممتاز وآمن لـ 110–135 من غير حجز ماب" }
+        { name: "The Restoring Memory ☆", entrance: "Dragon Nest Left Behind", level: "110 / 113", rooms: "30 غرفة", verdict: "بديل ممتاز وآمن لـ 110–135 من غير حجز ماب" }
       ]
     },
     travel: {
@@ -1477,7 +1477,7 @@ window.IL_STAGES = [
       ]
     },
     gear: {
-      priorityTip: "عند Lv.120 أرخص وأذكى استثمار: هات **Dragon Staff/Wand (108–110)** أو **Crimson Arcanon (Lv.100)** مسكرل كويس، وافتح **Blizzard / Chain Lightning / Big Bang**! وماتصنعش **Reverse Aeas Hand** غير لما تضمن الفلوس والـ Crystal 작 بتاعها لأنها بتقفل Untradeable أول ما تتصنع!",
+      priorityTip: "عند Lv.120 أرخص وأذكى استثمار: هات **Dragon Staff/Wand (108–110)** أو **Crimson Arcanon (Lv.100)** مسكرل كويس، وافتح **Blizzard / Chain Lightning / Big Bang**! وماتصنعش **Reverse Aeas Hand** غير لما تضمن الفلوس والـ ترصيع الكريستالات (Maker) بتاعها لأنها بتقفل Untradeable أول ما تتصنع!",
       items: [
         { slot: "Staff/Wand Lv.108–110", name: "Dragon Wand (110 LUK) / Dragon Staff (113 LUK)", icon: "assets/items/staff_dragon.png", desc: "أقوى أسلحة قابلة للتداول (Tradeable) قبل Reverse Aeas Hand — بس انتبه لـ +113 LUK." },
         { slot: "Overall & Gear Lv.100–120", name: "Gyeonrangpo → Baruna/Vajra + Siar + Var Shoes", icon: "assets/items/overall_blue_baruna.png", desc: "طقم Lv.120 النهائي للمشي مع Reverse Staff." },
@@ -1497,18 +1497,18 @@ window.IL_STAGES = [
     minLevel: 140,
     maxLevel: 200,
     shortTitle: "المرحلة 7: End-Game (140→200)",
-    fullTitle: "من لفل 140 لحد لفل 200 — مملكة Road to Oblivion 2·4 و Beyond Memory (☆)، Blizzard Leech (쩔)، وسلاح Reverse!",
+    fullTitle: "من لفل 140 لحد لفل 200 — مملكة Road to Oblivion 2·4 و Beyond Memory (☆)، Blizzard Leech (تدريب بفلوس)، وسلاح Reverse!",
     jobTitle: "Arch Mage I/L (End-Game · Lv.200)",
     krJob: "망각의 길 · 기억이 닿지 않는 곳(☆) · 만렙",
     icon: "assets/items/staff_reverse_aeas.png",
     kpis: [
       { label: "شرط Oblivion 4 (مقالة 1192)", val: "172 Magic Accuracy! (+ Magic Guard)" },
-      { label: "بيزنس الميزو (150+)", val: "Blizzard 30 쩔 في Oblivion 2·4!" },
+      { label: "بيزنس الميزو (150+)", val: "Blizzard 30 Leech (تدريب بفلوس) في Oblivion 2·4!" },
       { label: "السلاح النهائي", val: "Reverse Aeas Hand (123 LUK, Speed 4)" }
     ],
     build: {
-      statRule: "في Lv.140–200، سلاحك النهائي هو **Reverse Aeas Hand (리버스 에아스 핸드 — Lv.120، 123 LUK، Speed 4 سريع!)** مع طقم Lv.120 (`Baruna / Vajra + Siar + Var Shoes`) أو طقم لفل 100. دايماً اعمل حساب إن **Horntail Necklace (+22) + Naricain (+5) + Chaos Zakum Helm (+21) + MW 19 (+10% Base LUK)** ممكن يعلى لك الـ LUK جامد — فأي AP زيادة يتحط في **INT فقط**!",
-      allLukWarning: "تحذير الـ End-Game (مقالة 1192 و 1313): في **Road to Oblivion 4 (망각의 길 4)** ضرب الوحوش تقيل جداً واللفل بتاعها 131 وشرط الـ **Magic Accuracy = 172**! لازم Magic Guard 20 شغال طول الثانية ومعاك رصيد Potions عالي. ومن Lv.150+ تقدر تدفع تكاليف Blizzard 30 عن طريق عمل **Blizzard Leech (블리자드 쩔)** للاعبين في Oblivion 2·4 وكمان بتلم **Piece of Time (시조)** كل 10–15 ساعة!",
+      statRule: "في Lv.140–200، سلاحك النهائي هو **Reverse Aeas Hand (Lv.120، 123 LUK، Speed 4 سريع!)** مع طقم Lv.120 (`Baruna / Vajra + Siar + Var Shoes`) أو طقم لفل 100. دايماً اعمل حساب إن **Horntail Necklace (+22) + Naricain (+5) + Chaos Zakum Helm (+21) + MW 19 (+10% Base LUK)** ممكن يعلى لك الـ LUK جامد — فأي AP زيادة يتحط في **INT فقط**!",
+      allLukWarning: "تحذير الـ End-Game (مقالة 1192 و 1313): في **Road to Oblivion 4** ضرب الوحوش تقيل جداً واللفل بتاعها 131 وشرط الـ **Magic Accuracy = 172**! لازم Magic Guard 20 شغال طول الثانية ومعاك رصيد Potions عالي. ومن Lv.150+ تقدر تدفع تكاليف Blizzard 30 عن طريق عمل **Blizzard Leech** للاعبين في Oblivion 2·4 وكمان بتلم **Piece of Time** كل 10–15 ساعة!",
       skillRoutes: [
         {
           name: "اكتمال شجرة الـ Arch Mage (Lv.140 → Lv.200)",
@@ -1525,21 +1525,21 @@ window.IL_STAGES = [
         }
       ],
       skillExplanations: [
-        "**Cygnus Blessing (여제의 축복 — مقالة 1313):** لو عندك وقت فاضي، لفّل شخصية Flame Wizard لـ Lv.120 في نفس الحساب — هتديك **+24 M.ATT و +10% HP/MP** لكل شخصيات الحساب ومنهم ساحر الثلج بتاعك!",
-        "**استغلال Maker & Crystal 작 في 2.0 (مقالة 767 و 436):** تقدر تركب على الأسلحة واللبس أحجار الـ Maker (زي Advanced Wisdom/Luck Crystal) عشان تزوّد M.ATT و LUK، بس ركّز إن الحاجة أول ما تتعمل Maker/Reverse بتتحول Untradeable!"
+        "**Cygnus Blessing (Cygnus Blessing — مقالة 1313):** لو عندك وقت فاضي، لفّل شخصية Flame Wizard لـ Lv.120 في نفس الحساب — هتديك **+24 M.ATT و +10% HP/MP** لكل شخصيات الحساب ومنهم ساحر الثلج بتاعك!",
+        "**استغلال Maker & ترصيع الكريستالات (Maker) في 2.0 (مقالة 767 و 436):** تقدر تركب على الأسلحة واللبس أحجار الـ Maker (زي Advanced Wisdom/Luck Crystal) عشان تزوّد M.ATT و LUK، بس ركّز إن الحاجة أول ما تتعمل Maker/Reverse بتتحول Untradeable!"
       ],
       patch20Alerts: [
-        "أقوى مكان في Lv.140–200 هو **Road to Oblivion 2·4** والـ Minidungeon الخاص بتاعها **Beyond Memory (기억이 닿지 않는 곳 ☆)** اللي بتدخله من Oblivion 4!",
+        "أقوى مكان في Lv.140–200 هو **Road to Oblivion 2·4** والـ Minidungeon الخاص بتاعها **Beyond Memory ☆** اللي بتدخله من Oblivion 4!",
         "من Lv.143 الـ EXP للفل الواحد بيعدي 100 مليون (`101,367,883`) وعند Lv.186 بيعدي المليار (`1,005,114,529`) وعند Lv.199→200 محتاج **2,011,069,705 EXP** — شوف حاسبة الـ 1–200 في تبويب الأدوات!"
       ]
     },
     maps: {
-      moveRuleSummary: "🥇 التوصية الأولى لـ End-Game سولو (Lv.140→200): مكانك النهائي الأفضل هو **Road to Oblivion 2·4 & Beyond Memory (☆)**! كل الوحوش هناك عليها **ضعف ثلج (Ice Weakness)** لـ Blizzard + بوابة ☆ خاصة لو زحمة (بشرط دقة ≥ 172). خيار بارتي 깊바협2 و Lyka تحت.",
+      moveRuleSummary: "🥇 خطة السولو الأفضل للـ End-Game (من لفل 140 لـ 200): مقرك النهائي هو **Road to Oblivion 2·4** وميني دنجن **Beyond Memory ☆**! كل الوحوش هناك عليها ضعف ثلج وبتجمع Piece of Time و Mastery Books، ولو القنوات زحمة ادخل غرفتك الخاصة أو اعمل Blizzard Leech من لفل 150+!",
       huntingSpots: [
         {
           tier: "solo",
-          soloOrder: "🥇 المقر النهائي الأفضل حتى Lv.200 (سولو)",
-          name: "Lv.140–200: Road to Oblivion 2·4 & Beyond Memory (☆ Minidungeon!)",
+          soloOrder: "الخطوة رقم (1) الوحيدة — من لفل 140 إلى لفل 200 (المقر النهائي السولو)",
+          name: "من لفل 140 إلى 200: Road to Oblivion 2·4 & Beyond Memory ☆",
           krName: "시간의 신전: 망각의 길 2·4 / 기억이 닿지 않는 곳 (☆ — 172 Magic Acc!)",
           levelRec: "Lv.140 – Lv.200",
           badge: "الأفضل #1 سولو (حتى Lv.200)",
@@ -1551,12 +1551,12 @@ window.IL_STAGES = [
             { name: "Piece of Time (시조)", krName: "시간의 조각", icon: "assets/items/item_piece_of_time.png", note: "فارم ثابت كل 10–15 ساعة + بيع بسعر عالي!" },
             { name: "4th Job Mastery Books", krName: "마스터리북 20/30", icon: "assets/items/mastery_book.png", note: "ماستري بوكس الـ End-Game المطلوبة في الماركت" }
           ],
-          why: "حسب مقالة 1192 و 1313: حراس الـ Oblivion كلهم عندهم **ضعف ثلج (Ice Weakness)** فـ **Blizzard** بتضرب أرقام خرافية هناك! في Oblivion 2 & 4 تعمل أسرع EXP سولو (أو تفتح Blizzard Leech 쩔 وتكسب ملايين + **Piece of Time**!). ولو الماب زحمة، ادخل Minidungeon **Beyond Memory (☆)** من جوه Oblivion 4 والعب لوحدك 100%!",
+          why: "حسب مقالة 1192 و 1313: حراس الـ Oblivion كلهم عندهم **ضعف ثلج (Ice Weakness)** فـ **Blizzard** بتضرب أرقام خرافية هناك! في Oblivion 2 & 4 تعمل أسرع EXP سولو (أو تفتح Blizzard Leech Leech وتكسب ملايين + **Piece of Time**!). ولو الماب زحمة، ادخل Minidungeon **Beyond Memory (☆)** من جوه Oblivion 4 والعب لوحدك 100%!",
           moveSignal: "تأكد من Magic Accuracy ≥ 172 قبل Oblivion 4 وشغّل Magic Guard دايماً!"
         },
         {
           tier: "party",
-          name: "Lv.140–200: Deep Sea Gorge 2 (깊바협2 — Big Bang 20/30 + 940+ M.ATT!)",
+          name: "Lv.140–200: Deep Sea Gorge 2 (Deep Sea Gorge 2 — Big Bang 20/30 + 940+ M.ATT!)",
           krName: "위험한 바다 협곡 2 (망둥이·본피쉬 1–2방컷 파티!)",
           levelRec: "Lv.140 – Lv.200",
           badge: "خيار الجروب (توفير Elixir)",
@@ -1564,12 +1564,12 @@ window.IL_STAGES = [
           render: "assets/maps/dangerous_gorge_2_render.png",
           minimap: "assets/maps/dangerous_gorge_2_minimap.png",
           mobs: "Gobies, Goby House, Bonefish",
-          why: "خيار الجروب الهادي: لو عايز تلفّل في بارتي بمصاريف MP أقل بكتير من Blizzard، استعمل Big Bang 30 + M.ATT 940+ مع سرعة تحت المية في 깊바협2 — غير كده Oblivion 4 سولو أعلى قيمة ودروبات.",
+          why: "خيار الجروب الهادي: لو عايز تلفّل في بارتي بمصاريف MP أقل بكتير من Blizzard، استعمل Big Bang 30 + M.ATT 940+ مع سرعة تحت المية في Deep Sea Gorge 2 — غير كده Oblivion 4 سولو أعلى قيمة ودروبات.",
           moveSignal: "متنساش تفضل حافظ على سرعة المشي تحت المية."
         },
         {
           tier: "extra",
-          name: "إضافي Lv.140–200: Road to Oblivion 5 (망5 — بوس Lyka!) & Restoring Memory (☆)",
+          name: "إضافي Lv.140–200: Road to Oblivion 5 (Oblivion 5 — بوس Lyka!) & Restoring Memory (☆)",
           krName: "망각의 길 5 (라이카) / 부활하는 기억 (☆) / 뉴트 보호구역 (☆)",
           levelRec: "Lv.140 – Lv.200",
           badge: "بوس Lyka (Chaos 60%) + بدائل ☆",
@@ -1586,8 +1586,8 @@ window.IL_STAGES = [
         }
       ],
       minidungeons: [
-        { name: "Beyond Memory (기억이 닿지 않는 곳 ☆)", entrance: "Road to Oblivion 4", level: "128 / 131", rooms: "Instance خاص", verdict: "المقر النهائي للـ End-Game (Lv.140–200) من غير منافسة على المكان!" },
-        { name: "The Restoring Memory (부활하는 기억 ☆)", entrance: "Dragon Nest Left Behind", level: "110 / 113", rooms: "30 غرفة", verdict: "بديل هادي وفارم GFA 10% في أي وقت" }
+        { name: "Beyond Memory ☆", entrance: "Road to Oblivion 4", level: "128 / 131", rooms: "Instance خاص", verdict: "المقر النهائي للـ End-Game (Lv.140–200) من غير منافسة على المكان!" },
+        { name: "The Restoring Memory ☆", entrance: "Dragon Nest Left Behind", level: "110 / 113", rooms: "30 غرفة", verdict: "بديل هادي وفارم GFA 10% في أي وقت" }
       ]
     },
     travel: {
@@ -1643,7 +1643,7 @@ window.IL_STAGES = [
               toMinimap: "assets/maps/dangerous_gorge_2_minimap.png",
               portalHint: "يمين تحت East Sea ← Gorge 1 → 2 (بسرعة تحت المية)",
               toKr: "위험한 바다 협곡 2 (깊바협2)", toEn: "Deep Sea Gorge 2 (Big Bang 20)",
-              text: "لـ **깊바협2**: البس Speed Gear واسبح من Aquarium يمين لتحت لحد Deep Sea Gorge 2 واستمتع بالبارتي لو معاك **Big Bang 20 + 940 M.ATT**!"
+              text: "لـ **Deep Sea Gorge 2**: البس Speed Gear واسبح من Aquarium يمين لتحت لحد Deep Sea Gorge 2 واستمتع بالبارتي لو معاك **Big Bang 20 + 940 M.ATT**!"
             }
           ]
         }
@@ -1654,7 +1654,7 @@ window.IL_STAGES = [
       items: [
         { slot: "End-Game Staff (Lv.120)", name: "Reverse Aeas Hand (123 LUK, Speed 4 Fast!)", icon: "assets/items/staff_reverse_aeas.png", desc: "أقوى سلاح في MapleLand 2.0 (سرعة Fast بتفرّق جامد في Big Bang و Chain Lightning!). تحذير: Untradeable بمجرد التصنيع!" },
         { slot: "End-Game Hat", name: "Chaos Zakum Helmet (+21 All Stats, +10% HP/MP)", icon: "assets/items/hat_zakum.png", desc: "أقوى خوذة للـ HP و M.ATT و LUK في End-Game 2026!" },
-        { slot: "End-Game Armor (Lv.120)", name: "Baruna/Vajra + Siar Gloves + Var Shoes", icon: "assets/items/overall_blue_baruna.png", desc: "طقم Lv.120 مع Maker Crystal 작 و Pink Cape +INT/M.ATT." },
+        { slot: "End-Game Armor (Lv.120)", name: "Baruna/Vajra + Siar Gloves + Var Shoes", icon: "assets/items/overall_blue_baruna.png", desc: "طقم Lv.120 مع Maker ترصيع الكريستالات (Maker) و Pink Cape +INT/M.ATT." },
         { slot: "Pendants (Dual Slot)", name: "Horntail Necklace + Mark of Naricain", icon: "assets/items/pendant_horntail.png", desc: "الاتنين مع بعض بيغطوا 27 LUK تلقائياً ويزودوا الـ M.ATT والـ HP!" },
         { slot: "Account Buff", name: "Empress's Blessing Lv.24 (شخصية Cygnus Lv.120)", icon: "assets/items/shield_esther.png", desc: "ارفع Flame Wizard لـ Lv.120 في نفس الحساب تاخد +24 M.ATT و +10% HP/MP مجانية!" }
       ]

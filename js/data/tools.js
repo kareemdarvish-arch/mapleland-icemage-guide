@@ -272,7 +272,7 @@ window.IL_TOOLS_DATA = {
       "matt": "+82 / +80"
     },
     {
-      "label": "Lv.75 Raydon Staff (بيقع في 하둥2!) — 78 LUK",
+      "label": "Lv.75 Raydon Staff (بيقع في Sky Nest 2!) — 78 LUK",
       "luk": 78,
       "reqInt": 225,
       "matt": "+90"
@@ -321,12 +321,12 @@ window.IL_TOOLS_DATA = {
       "note": "ساحر All-INT عند Lv.27 بيكون دقته 85+ — صفر MISS!"
     },
     {
-      "map": "Temple of Time: Road of Regrets 3 (후3 — Ice/Frozen)",
+      "map": "Temple of Time: Road of Regrets 3 (Ice / Frozen)",
       "reqAcc": 143,
       "note": "أول عقبة للـ 3rd/4th Job (تحتاج (floor(INT/10)+floor(LUK/10)) ≥ 29، يعني مجموع Total INT + LUK ≈ 290+!)"
     },
     {
-      "map": "Temple of Time: Road to Oblivion 4 (망4 — Chief Oblivion)",
+      "map": "Temple of Time: Road to Oblivion 4 (Chief Oblivion)",
       "reqAcc": 172,
       "note": "تحتاج مجموع (floor(INT/10) + floor(LUK/10)) ≥ 35 (يعني Total INT+LUK ≈ 350+ بدون Miss)!"
     }
@@ -334,45 +334,45 @@ window.IL_TOOLS_DATA = {
   "leechBenchmarks": [
     {
       "level": "Lv.36–41",
-      "spot": "Sigil 1 (시간의 길 1 — لو التندرج بطيء)",
+      "spot": "Sigil 1 (لو الـ Thunderbolt بطيء)",
       "costHr": "300k–600k ميزو",
       "expHr": "180k–250k EXP",
       "note": "الساحر بـ Thunderbolt غالباً مبيحتاجهاش إلا لو معندوش جير"
     },
     {
       "level": "Lv.41–52",
-      "spot": "Sigil 4 / Ghost Pirates (시길 4)",
+      "spot": "Sigil 4 / Ghost Pirates",
       "costHr": "400k–700k ميزو",
       "expHr": "300k–350k EXP",
       "note": "بديل ممتاز لو Ludibrium PQ أو C-2 زحمة"
     },
     {
       "level": "Lv.52–70",
-      "spot": "Dead Trees 2 (죽숲 2 — بارتي) / Charon (차벌)",
+      "spot": "Dead Trees 2 (بارتي) / Charon",
       "costHr": "400k–950k ميزو",
       "expHr": "500k–700k EXP",
       "note": "ساحر الـ I/L بيبدّل لـ Red-Nose 2 أو Magatia بـ Cold Beam ببلاش!"
     },
     {
       "level": "Lv.60–80",
-      "spot": "Ice Valley 2 (얼골2 — بارتي)",
+      "spot": "Ice Valley 2 (بارتي)",
       "costHr": "900k–1.4M ميزو",
       "expHr": "850k–1.05M EXP",
       "note": "اختبار 5–10 دقايق إجباري قبل الدفع بالساعة"
     },
     {
       "level": "Lv.77–100",
-      "spot": "Gobies / Deep Sea (망둥 쩔)",
+      "spot": "Gobies / Deep Sea (Leech مدفوع)",
       "costHr": "1.5M–3.0M ميزو",
       "expHr": "1.2M–2.5M EXP",
-      "note": "أعلى سعر في الوسط — تأكد من الشير مع 경쿠"
+      "note": "أعلى سعر في الوسط — تأكد من الاتفاق على البونص ومضاعفات الخبرة (EXP Coupons)"
     },
     {
       "level": "Lv.120–200",
-      "spot": "Deep Sea Gorge 2 (깊바협2) — إنت اللي بتأجّر للناس!",
+      "spot": "Deep Sea Gorge 2 — إنت اللي بتأجّر للناس!",
       "costHr": "دخل صافي للساحر!",
       "expHr": "أعلى EXP/hr باللعبة",
-      "note": "مع Big Bang 20 + 940 M.ATT إنت اللي بتبقى الـ Carry (쩔러) وتكسب الملايين!"
+      "note": "مع Big Bang 20 + 940 M.ATT إنت اللي بتبقى القائد (Carry) وتكسب الملايين!"
     }
   ],
   "top7Traps": [

@@ -1585,10 +1585,17 @@ tr:hover td {
 
 /* BiDi isolation & clean multilingual chips */
 bdi[dir="ltr"],
-[dir="rtl"] bdi[dir="ltr"],
+[dir="rtl"] bdi[dir="ltr"] {
+  unicode-bidi: isolate;
+}
 .kr-tag,
 .kr-sub {
+  direction: ltr;
   unicode-bidi: isolate;
+}
+.stage-icon-box {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24), rgba(255, 255, 255, 0.09)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
 }
 .kr-sub {
   display: inline-block;

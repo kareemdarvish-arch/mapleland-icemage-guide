@@ -87,7 +87,7 @@
           w +
           ")*\\uE004|" +
           w +
-          "(?:\\s*\\([A-Za-z0-9\\uac00-\\ud7af%+#.,/\\-\\s–·&\\uE001\\uE005]+\\))?)";
+          "(?:\\s*\\([A-Za-z0-9\\uac00-\\ud7af%+#.,!/\\-\\s–·&\\uE001\\uE005]+\\))?)";
         const sep =
           "(?:\\s*[\\-–~·/+→]\\s*|\\s*,\\s*(?=[A-Za-z0-9\\uac00-\\ud7af+#])|\\s*\\uE005\\s*|\\s+)";
         const pat = new RegExp("(" + tok + "(?:" + sep + tok + ")*)", "g");
@@ -325,8 +325,8 @@
       <div class="wm-annotated-card">
         <div class="wm-annotated-head">
           <div>
-            <h3>🗺️ ${esc(wm.title)}</h3>
-            ${wm.subtitle ? `<p style="margin:2px 0 0;font-size:0.86rem;color:var(--text-muted);">${esc(wm.subtitle)}</p>` : ""}
+            <h3>🗺️ ${bidiText(wm.title)}</h3>
+            ${wm.subtitle ? `<p style="margin:2px 0 0;font-size:0.86rem;color:var(--text-muted);">${bidiText(wm.subtitle)}</p>` : ""}
           </div>
           <span class="map-badge badge-primary">اضغط على الخريطة للتكبير بالأسهم</span>
         </div>
@@ -464,7 +464,7 @@
                 .map(
                   (c) => `
                 <div class="choice-guide-row">
-                  <div class="choice-npc">🗣️ ${esc(c.npc)}</div>
+                  <div class="choice-npc">🗣️ ${bidiText(c.npc)}</div>
                   <div class="choice-pick">${rich(c.pick)}</div>
                   ${c.note ? `<div class="choice-note">${rich(c.note)}</div>` : ""}
                 </div>
@@ -493,16 +493,16 @@
         <div class="quest-head">
           <label class="quest-check-label">
             <input type="checkbox" class="quest-toggle" data-qid="${esc(q.id)}" ${isDone ? "checked" : ""} />
-            <span>${esc(q.title)}</span>
+            <span>${bidiText(q.title)}</span>
           </label>
           <div class="quest-tags">
             <span class="q-tag q-lvl">${esc(q.level)}</span>
             <span class="q-tag ${prioClass}">${esc(q.priority)}</span>
-            <span class="q-tag q-npc">${esc(q.npc)}</span>
+            <span class="q-tag q-npc">${bidiText(q.npc)}</span>
           </div>
         </div>
         <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">
-          <span class="kr-tag">${esc(q.krTitle)}</span> · 📍 <strong>المكان:</strong> ${esc(q.location)}
+          <span class="kr-tag" dir="ltr">${esc(q.krTitle)}</span> · 📍 <strong>المكان:</strong> ${bidiText(q.location)}
           ${stageObj ? ` · ⏱️ ${esc(stageObj.levelRange)}` : ""}
         </div>
         ${q.image ? `<div style="margin:10px 0;">${renderFigure(q.image, q.imageCaption || q.title, q.title, q.title)}</div>` : ""}
@@ -582,13 +582,13 @@
             .map(
               (jq) => `
             <div style="margin-top:8px;">
-              <strong style="color:#fde68a;font-size:0.9rem;">${esc(jq.title)}</strong>
+              <strong style="color:#fde68a;font-size:0.9rem;">${bidiText(jq.title)}</strong>
               <div class="choice-guide-list" style="margin-top:6px;">
                 ${jq.dialogueChoices
                   .map(
                     (c) => `
                   <div class="choice-guide-row">
-                    <div class="choice-npc">🗣️ ${esc(c.npc)}</div>
+                    <div class="choice-npc">🗣️ ${bidiText(c.npc)}</div>
                     <div class="choice-pick">${rich(c.pick)}</div>
                     ${c.note ? `<div class="choice-note">${rich(c.note)}</div>` : ""}
                   </div>
@@ -709,13 +709,13 @@
 
     return `
       <div class="map-card tier-${esc(tier)}">
-        ${sp.soloOrder ? `<div class="solo-order-strip">${esc(sp.soloOrder)}</div>` : ""}
+        ${sp.soloOrder ? `<div class="solo-order-strip">${bidiText(sp.soloOrder)}</div>` : ""}
         <div class="map-card-head">
           <div>
-            <h4>${esc(sp.name)}</h4>
-            <span class="kr-tag">${esc(sp.krName)}</span> · <span style="font-size:0.8rem;color:var(--gold);font-weight:700;">${esc(sp.levelRec)}</span>
+            <h4>${bidiText(sp.name)}</h4>
+            <span class="kr-tag" dir="ltr">${esc(sp.krName)}</span> · <span style="font-size:0.8rem;color:var(--gold);font-weight:700;">${bidiText(sp.levelRec)}</span>
           </div>
-          <span class="map-badge ${badgeCls}">${esc(sp.badge)}</span>
+          <span class="map-badge ${badgeCls}">${bidiText(sp.badge)}</span>
         </div>
         ${
           sp.render || sp.minimap
@@ -888,8 +888,8 @@
                 .map(
                   (md) => `
                 <tr>
-                  <td><strong>${esc(md.name)}</strong></td>
-                  <td>${esc(md.entrance)}</td>
+                  <td><strong>${bidiText(md.name)}</strong></td>
+                  <td>${bidiText(md.entrance)}</td>
                   <td class="mono">${esc(md.level)}</td>
                   <td>${esc(md.rooms)}</td>
                   <td>${rich(md.verdict)}</td>
@@ -1049,8 +1049,8 @@
             <img src="${esc(stage.icon)}" alt="${esc(stage.shortTitle)}" class="pixel-art" />
           </div>
           <div>
-            <h2>${esc(stage.fullTitle)}</h2>
-            <p>${esc(stage.jobTitle)} · <span class="kr-tag">${esc(stage.krJob)}</span></p>
+            <h2>${bidiText(stage.fullTitle)}</h2>
+            <p>${bidiText(stage.jobTitle)} · <span class="kr-tag" dir="ltr">${esc(stage.krJob)}</span></p>
           </div>
         </div>
         <div class="stage-kpis">
@@ -1058,8 +1058,8 @@
             .map(
               (k) => `
             <div class="kpi-chip">
-              <span>${esc(k.label)}</span>
-              <strong>${esc(k.val)}</strong>
+              <span>${bidiText(k.label)}</span>
+              <strong>${bidiText(k.val)}</strong>
             </div>
           `
             )
@@ -1201,12 +1201,12 @@
         <td>
           <div style="display:flex;align-items:center;gap:8px;">
             <img src="${esc(w.icon)}" alt="${esc(w.name)}" class="pixel-art" style="width:28px;height:28px;object-fit:contain;" loading="lazy" />
-            <strong>${esc(w.name)}</strong>
+            <strong>${bidiText(w.name)}</strong>
           </div>
         </td>
-        <td class="mono" style="color:var(--gold);font-weight:700;">${esc(w.reqLuk)}</td>
-        <td class="mono" style="color:var(--ice);font-weight:700;">${esc(w.matt)}</td>
-        <td>${esc(w.source)}</td>
+        <td class="mono" style="color:var(--gold);font-weight:700;">${bidiText(w.reqLuk)}</td>
+        <td class="mono" style="color:var(--ice);font-weight:700;">${bidiText(w.matt)}</td>
+        <td>${bidiText(w.source)}</td>
         <td>${rich(w.note)}</td>
       </tr>
     `
@@ -1219,10 +1219,10 @@
       <div class="map-card">
         <div class="map-card-head">
           <div>
-            <h4>${esc(m.npc)}</h4>
-            <span class="kr-tag">${esc(m.region)}</span>
+            <h4>${bidiText(m.npc)}</h4>
+            <span class="kr-tag" dir="ltr">${esc(m.region)}</span>
           </div>
-          <span class="map-badge badge-primary">${esc(m.price)}</span>
+          <span class="map-badge badge-primary">${bidiText(m.price)}</span>
         </div>
         ${m.image ? `<div class="map-media-grid">${renderFigure(m.image, m.caption || m.npc, m.npc, m.npc)}</div>` : ""}
         <div class="map-card-body">
@@ -1548,7 +1548,7 @@
         const diff = magicAcc - t.reqAcc;
         const ok = diff >= 0;
         return `<div style="margin-top:4px;color:${ok ? "#6ee7b7" : "#fca5a5"};">
-          ${ok ? "✅ 100% HIT" : "❌ لسه في MISS"} — <strong>${esc(t.map)}</strong> (مطلوب ${t.reqAcc} · عندك ${magicAcc} · الفرق: ${diff >= 0 ? "+" + diff : diff})
+          ${ok ? "✅ 100% HIT" : "❌ لسه في MISS"} — <strong>${bidiText(t.map)}</strong> (مطلوب ${t.reqAcc} · عندك ${magicAcc} · الفرق: ${diff >= 0 ? "+" + diff : diff})
         </div>`;
       })
       .join("");
@@ -1794,9 +1794,9 @@
                     (l) => `
                   <tr>
                     <td class="mono">${esc(l.level)}</td>
-                    <td><strong>${esc(l.spot)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${esc(l.note)}</div></td>
+                    <td><strong>${bidiText(l.spot)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${bidiText(l.note)}</div></td>
                     <td>${esc(l.costHr)}</td>
-                    <td style="color:var(--ice);font-weight:700;">${esc(l.expHr)}</td>
+                    <td style="color:var(--ice);font-weight:700;">${bidiText(l.expHr)}</td>
                   </tr>
                 `
                   )
